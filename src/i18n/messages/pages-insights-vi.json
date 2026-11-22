@@ -394,6 +394,19 @@
       "sidebarCtaTitle": "Đội ngũ MeU sẵn sàng trao đổi về bài toán của bạn",
       "sidebarCtaButton": "Đặt lịch tư vấn"
     },
+    "search": {
+      "hero": {
+        "eyebrow": "Tìm kiếm",
+        "title": "Tìm kiếm bài viết",
+        "summary": "Nhập từ khóa để tìm các bài viết trên MeU Solutions."
+      },
+      "resultsEyebrow": "Kết quả tìm kiếm",
+      "resultCount": "{total} kết quả cho “{query}”",
+      "prompt": "Nhập từ khóa vào ô tìm kiếm ở header để tìm bài viết.",
+      "empty": "Không tìm thấy bài viết nào phù hợp với từ khóa của bạn.",
+      "error": "Không thể tải kết quả tìm kiếm, vui lòng thử lại.",
+      "loadMore": "Xem thêm"
+    },
     "jobDetail": {
       "deadline": "Hạn nộp",
       "applyNow": "Ứng tuyển ngay",
