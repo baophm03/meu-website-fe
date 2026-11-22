@@ -341,7 +341,7 @@
     "forgotTitle": "Recover password",
     "forgotDescription": "Submit a password reset request to the administration team.",
     "email": "Email",
-    "emailPlaceholder": "admin@vcci.com",
+    "emailPlaceholder": "email@example.com",
     "password": "Password",
     "passwordPlaceholder": "Enter password",
     "showPassword": "Show password",
@@ -366,8 +366,8 @@
     "forgotSuccessToast": "Password reset request sent",
     "forgotError": "Could not submit request. Please try again.",
     "forgotEmailRequired": "Please enter your admin email."
-  }
-  ,"admin": {
+  },
+  "admin": {
     "sidebar": {
       "subtitle": "Website administration",
       "systemSection": "System administration",
