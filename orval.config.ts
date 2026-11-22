@@ -1,4 +1,3 @@
-import 'dotenv/config'
 import { defineConfig } from "orval";
 import { links } from "./src/config/links";
 

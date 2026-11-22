@@ -341,7 +341,7 @@
     "forgotTitle": "Khôi phục mật khẩu",
     "forgotDescription": "Gửi yêu cầu reset mật khẩu cho ban quản trị.",
     "email": "Email",
-    "emailPlaceholder": "admin@vcci.com",
+    "emailPlaceholder": "email@example.com",
     "password": "Mật khẩu",
     "passwordPlaceholder": "Nhập mật khẩu",
     "showPassword": "Hiện mật khẩu",
@@ -366,8 +366,8 @@
     "forgotSuccessToast": "Đã gửi yêu cầu reset mật khẩu",
     "forgotError": "Không thể gửi yêu cầu. Vui lòng thử lại.",
     "forgotEmailRequired": "Vui lòng nhập email quản trị."
-  }
-  ,"admin": {
+  },
+  "admin": {
     "sidebar": {
       "subtitle": "Trang quản trị website",
       "systemSection": "Quản trị hệ thống",
