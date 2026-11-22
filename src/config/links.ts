@@ -1,5 +1,5 @@
-const apiEndpoint = process.env.NEXT_PUBLIC_BACKEND_HOST || "https://gateway.dev.meu-solutions.com/meu-website-backend";
-const siteURL = process.env.NEXT_PUBLIC_FRONTEND_HOST || "https://meu-website-demo.vercel.app";
+const apiEndpoint = process.env.NEXT_PUBLIC_BACKEND_HOST || "https://meu-solutions.com";
+const siteURL = process.env.NEXT_PUBLIC_FRONTEND_HOST || "https://meu-solutions.com";
 
 export const resolveImageUrl = (path?: string | null) => {
     const trimmed = path?.trim();

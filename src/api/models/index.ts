@@ -378,6 +378,8 @@ export * from './postApiV10PostTagPostIdBulk200';
 export * from './postApiV10PostTagPostIdBulk200AllOf';
 export * from './postApiV10PostTagPostIdBulk200AllOfResponseDataItem';
 export * from './postApiV10PostTagPostIdBulkBody';
+export * from './postApiV10RestoreBody';
+export * from './postApiV10RestoreBodyDryRun';
 export * from './postApiV10RoleBody';
 export * from './postApiV10RoleBulk200';
 export * from './postApiV10RoleBulk200AllOf';

@@ -1,9 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AlertCircle, CheckCircle2, DatabaseBackup, FileJson, Loader2, RotateCcw, Upload } from "lucide-react";
 import { toast } from "sonner";
-import { useCustomClient as apiClient, type ErrorType } from "@/api/mutator/custom-client";
+import { useGetApiV10RestoreId, usePostApiV10Restore } from "@/api/endpoints/restore";
+import type { ApiResponse } from "@/api/models/apiResponse";
+import type { PostApiV10RestoreBodyDryRun } from "@/api/models/postApiV10RestoreBodyDryRun";
+import type { ErrorType } from "@/api/mutator/custom-client";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -40,13 +43,6 @@ interface DryRunReport {
 	posts_per_path: Record<string, number>;
 }
 
-interface ResponseEnvelope<T> {
-	message?: string;
-	message_en?: string;
-	responseData?: T;
-	status?: string;
-}
-
 const POLL_INTERVAL_MS = 1500;
 
 const formatBytes = (bytes?: number) => {
@@ -56,19 +52,61 @@ const formatBytes = (bytes?: number) => {
 	return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 };
 
+const extractApiError = (error: unknown): string => {
+	const axiosError = error as ErrorType<ApiResponse>;
+	return axiosError?.response?.data?.message || axiosError?.message || "Lỗi không xác định";
+};
+
 export default function RestoreClient() {
 	const inputRef = useRef<HTMLInputElement | null>(null);
+	const notifiedJobRef = useRef<string | null>(null);
 	const [file, setFile] = useState<File | null>(null);
 	const [dryRun, setDryRun] = useState(false);
-	const [submitting, setSubmitting] = useState(false);
 	const [jobId, setJobId] = useState<string | null>(null);
-	const [job, setJob] = useState<RestoreJobState | null>(null);
+	// State job trả về ngay từ POST (hiển thị trước lần poll đầu tiên)
+	const [initialJob, setInitialJob] = useState<RestoreJobState | null>(null);
 	const [dryReport, setDryReport] = useState<DryRunReport | null>(null);
-	const [failedMessage, setFailedMessage] = useState<string | null>(null);
+	const [submitError, setSubmitError] = useState<string | null>(null);
 
-	const running = submitting || job?.status === "running";
+	// —— Hooks orval gen ——
+	const startRestore = usePostApiV10Restore();
+	const jobQuery = useGetApiV10RestoreId(jobId ?? "", {
+		query: {
+			enabled: !!jobId,
+			refetchInterval: (query) => {
+				const status = (query.state.data?.responseData as RestoreJobState | undefined)?.status;
+				return status === "running" ? POLL_INTERVAL_MS : false;
+			},
+		},
+	});
+
+	// —— State derive từ query — không copy vào state ——
+	const polledJob = jobQuery.data?.responseData as RestoreJobState | undefined;
+	const job = polledJob ?? (jobId ? initialJob : null);
 	const finished = job?.status === "completed" || job?.status === "failed";
+	const running = startRestore.isPending || job?.status === "running";
 	const progressPercent = job && job.total > 0 ? Math.round((job.processed / job.total) * 100) : 0;
+
+	const pollError = jobQuery.error as ErrorType<ApiResponse> | null;
+	const pollNotFound = !!pollError && pollError?.response?.status === 404;
+	const failedMessage = pollError
+		? pollNotFound
+			? "Không tìm thấy job restore (server có thể đã restart). Hãy upload lại — dữ liệu import an toàn nhờ cơ chế idempotent."
+			: extractApiError(pollError)
+		: submitError;
+
+	// —— Toast khi job kết thúc (chỉ 1 lần mỗi job) ——
+	useEffect(() => {
+		if (!job || (job.status !== "completed" && job.status !== "failed")) return;
+		const key = `${job.id}:${job.status}`;
+		if (notifiedJobRef.current === key) return;
+		notifiedJobRef.current = key;
+		if (job.status === "completed") {
+			toast.success(`Restore hoàn tất: tạo ${job.created}, bỏ qua ${job.skipped}${job.errors.length ? `, ${job.errors.length} lỗi` : ""}`);
+		} else {
+			toast.error("Restore job thất bại — xem chi tiết bên dưới.");
+		}
+	}, [job]);
 
 	const pickFile = (event: React.ChangeEvent<HTMLInputElement>) => {
 		const selected = event.target.files?.[0] ?? null;
@@ -79,93 +117,50 @@ export default function RestoreClient() {
 	const resetAll = () => {
 		setFile(null);
 		setJobId(null);
-		setJob(null);
+		setInitialJob(null);
 		setDryReport(null);
-		setFailedMessage(null);
+		setSubmitError(null);
+		notifiedJobRef.current = null;
 	};
 
-	const extractApiError = (error: unknown): string => {
-		const axiosError = error as ErrorType<ResponseEnvelope<unknown>>;
-		const payload = axiosError?.response?.data;
-		return payload?.message || axiosError?.message || "Lỗi không xác định";
-	};
-
-	// —— Poll tiến độ job ——
-	const pollJob = useCallback(async (id: string) => {
-		try {
-			const res = await apiClient<ResponseEnvelope<RestoreJobState>>({
-				url: `/api/v1.0/restore/${id}`,
-				method: "GET",
-			});
-			if (!res.responseData) {
-				setFailedMessage("Phản hồi không hợp lệ từ máy chủ.");
-				return;
-			}
-			setJob(res.responseData);
-			if (res.responseData.status === "completed") {
-				const { created, skipped, errors } = res.responseData;
-				toast.success(`Restore hoàn tất: tạo ${created}, bỏ qua ${skipped}${errors.length ? `, ${errors.length} lỗi` : ""}`);
-			} else if (res.responseData.status === "failed") {
-				toast.error("Restore job thất bại — xem chi tiết bên dưới.");
-			}
-		} catch (error) {
-			const axiosError = error as ErrorType<ResponseEnvelope<unknown>>;
-			if (axiosError?.response?.status === 404) {
-				setJobId(null);
-				setFailedMessage("Không tìm thấy job restore (server có thể đã restart). Hãy upload lại — dữ liệu import an toàn nhờ cơ chế idempotent.");
-				return;
-			}
-			setFailedMessage(extractApiError(error));
-		}
-	}, []);
-
-	useEffect(() => {
-		if (!jobId || finished || failedMessage) return;
-		const timer = setInterval(() => { void pollJob(jobId); }, POLL_INTERVAL_MS);
-		return () => clearInterval(timer);
-	}, [jobId, finished, failedMessage, pollJob]);
-
-	// —— Gửi file ——
+	// —— Gửi file (dry-run hoặc bắt đầu job) ——
 	const handleSubmit = async () => {
 		if (!file) {
 			toast.error("Vui lòng chọn file seed .json");
 			return;
 		}
-		setSubmitting(true);
-		setJob(null);
 		setJobId(null);
+		setInitialJob(null);
 		setDryReport(null);
-		setFailedMessage(null);
+		setSubmitError(null);
+		notifiedJobRef.current = null;
 
 		try {
-			const formData = new FormData();
-			formData.append("file", file);
-			formData.append("dry_run", String(dryRun));
-			const res = await apiClient<ResponseEnvelope<RestoreJobState | DryRunReport>>({
-				url: "/api/v1.0/restore",
-				method: "POST",
-				data: formData,
+			const res = await startRestore.mutateAsync({
+				data: {
+					file,
+					dry_run: (dryRun ? "true" : "false") as PostApiV10RestoreBodyDryRun,
+				},
 			});
 
 			const data = res.responseData;
 			if (!data) {
-				setFailedMessage(res.message || "Phản hồi không hợp lệ từ máy chủ.");
+				setSubmitError(res.message || "Phản hồi không hợp lệ từ máy chủ.");
 				return;
 			}
-			if ("dry_run" in data && data.dry_run === true) {
-				setDryReport(data);
+			if (data.dry_run === true) {
+				setDryReport(data as unknown as DryRunReport);
 				toast.success("Kiểm tra file thành công (dry-run, chưa ghi dữ liệu)");
 				return;
 			}
-			setJob(data as RestoreJobState);
-			setJobId((data as RestoreJobState).id);
+			const jobState = data as unknown as RestoreJobState;
+			setInitialJob(jobState);
+			setJobId(jobState.id);
 			toast.success("Đã bắt đầu job restore — đang import nền");
 		} catch (error) {
 			const message = extractApiError(error);
-			setFailedMessage(message);
+			setSubmitError(message);
 			toast.error(message);
-		} finally {
-			setSubmitting(false);
 		}
 	};
 
@@ -243,7 +238,7 @@ export default function RestoreClient() {
 							disabled={!file || running}
 							className="bg-[#063e8e] text-white hover:bg-[#063e8e]/90"
 						>
-							{submitting ? (
+							{startRestore.isPending ? (
 								<Loader2 className="mr-2 h-4 w-4 animate-spin" />
 							) : (
 								<Upload className="mr-2 h-4 w-4" />
