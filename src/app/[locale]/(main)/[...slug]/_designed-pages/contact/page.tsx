@@ -54,14 +54,14 @@ export default async function ContactPage() {
       <Section variant="light" className="lg:py-[96px]">
         {/* Contact form with API details in the sidebar */}
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(280px,0.8fr)]">
-          <div className="rounded-2xl border border-border bg-white p-7 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:p-10 lg:p-12">
+          <div className="border border-border bg-white p-7 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:p-10 lg:p-12">
             <span className={cn(label, "text-primary")}>{t("form.eyebrow")}</span>
             <h2 className={cn(displayHeading, "mt-4 text-[24px] leading-[1.12] sm:text-[28px]")}>{t("form.heading")}</h2>
             <ContactForm />
           </div>
 
           {contactInfos.length > 0 ? (
-            <aside className="h-fit rounded-2xl border border-border bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:sticky sm:top-24 sm:p-8">
+            <aside className="h-fit border border-border bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:sticky sm:top-24 sm:p-8">
               <h2 className={cn(displayHeading, "text-[20px] leading-[1.2] sm:text-[22px]")}>{t("offices.heading")}</h2>
               <ul className="mt-5 space-y-2">
                 {contactInfos.map((info) => {

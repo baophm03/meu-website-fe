@@ -394,6 +394,19 @@
       "sidebarCtaTitle": "The MeU team is ready to discuss your challenge",
       "sidebarCtaButton": "Book a consultation"
     },
+    "search": {
+      "hero": {
+        "eyebrow": "Search",
+        "title": "Search articles",
+        "summary": "Type a keyword to find articles across MeU Solutions."
+      },
+      "resultsEyebrow": "Search results",
+      "resultCount": "{total} results for “{query}”",
+      "prompt": "Type a keyword in the header search box to find articles.",
+      "empty": "No articles match your keyword.",
+      "error": "Couldn't load search results, please try again.",
+      "loadMore": "Load more"
+    },
     "jobDetail": {
       "deadline": "Apply by",
       "applyNow": "Apply now",

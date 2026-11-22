@@ -104,9 +104,8 @@ export default function PostDetailPage({ post,
           {/* Related — sticky sidebar */}
           {related.length > 0 ? (
             <aside className="lg:col-span-4">
-              <div className="rounded-xl border border-border bg-white p-5 sm:p-6 lg:sticky lg:top-28">
-                <p className={cn(label, "text-muted-foreground")}>{t("relatedEyebrow")}</p>
-                <h2 className={cn(displayHeading, "mt-3 text-[24px] leading-[1.2] text-foreground sm:text-[28px]")}>
+              <div className="border border-border bg-white p-5 sm:p-6 lg:sticky lg:top-28">
+                <h2 className={cn(displayHeading, "text-[24px] leading-[1.2] text-foreground sm:text-[28px]")}>
                   {t("relatedTitle")}
                 </h2>
                 <div className="mt-8 flex flex-col gap-5">
