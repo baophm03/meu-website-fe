@@ -59,9 +59,11 @@ import TrustPrivacyPage from "./privacy/page";
 import TrustResponsibleAiPage from "./responsible-ai/page";
 import TrustSecurityPage from "./security/page";
 import TrustTermsOfUsePage from "./terms-of-use/page";
+import SearchPage from "./search/page";
 
 export const DESIGNED_PAGE_COMPONENTS: Record<string, ComponentType<{ slug: string[] }>> = {
   about: AboutPage,
+  search: SearchPage,
   "careers": AboutCareersPage,
   "leadership": AboutLeadershipPage,
   "locations": AboutLocationsPage,
