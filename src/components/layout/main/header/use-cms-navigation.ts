@@ -13,7 +13,7 @@ import { type MegaColumn, type MegaLink, type NavItem } from "./nav-data";
 
 type CmsHeaderConfigTreeNode = ReturnType<typeof buildHeaderConfigTree>[number];
 
-/** Snapshot bảng header_configs — fallback khi API lỗi/rỗng. */
+/** Snapshot bảng header_configs - fallback khi API lỗi/rỗng. */
 const mockHeaderNodes = buildHeaderConfigTree(headerConfigs);
 
 function labelOf(node: CmsHeaderConfigTreeNode, locale: string) {

@@ -59,7 +59,7 @@ export function PageConfigFormDialog({
 						{formValues.id ? "Chỉnh sửa trang" : "Thêm trang"}
 					</DialogTitle>
 					<DialogDescription className="text-gray-700">
-						Cấu hình trang tĩnh trên website — tên, đường dẫn và trạng thái hiển thị.
+						Cấu hình trang tĩnh trên website - tên, đường dẫn và trạng thái hiển thị.
 					</DialogDescription>
 				</DialogHeader>
 

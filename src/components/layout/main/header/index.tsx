@@ -87,7 +87,7 @@ export default function Header() {
       <div className="container flex h-[68px] w-full items-center justify-between gap-4">
         <Link
           href="/"
-          aria-label="MeU Solutions — home"
+          aria-label="MeU Solutions - home"
           className="flex shrink-0 items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
         >
           <Image src="/logo.png" alt="" width={60} height={60} priority className="h-15 w-15 object-contain" />

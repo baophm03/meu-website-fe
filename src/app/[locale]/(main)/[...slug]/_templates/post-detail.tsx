@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import type { MockPost } from "@/mockdata/posts";
 
 /**
- * News-post detail template — an article rendered as a page of hardcoded
+ * News-post detail template - an article rendered as a page of hardcoded
  * sections: hero → body sections → related news → CTA.
  */
 export default function PostDetailPage({ post,
@@ -25,7 +25,7 @@ export default function PostDetailPage({ post,
 
   return (
     <>
-      {/* Article — 8-col content + 4-col related sidebar */}
+      {/* Article - 8-col content + 4-col related sidebar */}
       <div className="container pb-16 pt-20 sm:pt-30">
         <div className="mx-auto grid max-w-[1320px] gap-12 lg:grid-cols-12 lg:gap-10">
           <article className="lg:col-span-8">
@@ -87,7 +87,7 @@ export default function PostDetailPage({ post,
                 </section>
               ))}
 
-              {/* Inline CTA — one quiet box */}
+              {/* Inline CTA - one quiet box */}
               <div className="mt-14 rounded-lg border border-border bg-muted/40 p-7 sm:p-8">
                 <p className="text-[17px] font-semibold leading-[1.4] text-foreground">{t("sidebarCtaTitle")}</p>
                 <Link
@@ -101,7 +101,7 @@ export default function PostDetailPage({ post,
             </div>
           </article>
 
-          {/* Related — sticky sidebar */}
+          {/* Related - sticky sidebar */}
           {related.length > 0 ? (
             <aside className="lg:col-span-4">
               <div className="border border-border bg-white p-5 sm:p-6 lg:sticky lg:top-28">

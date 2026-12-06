@@ -13,7 +13,7 @@ import type { ReactNode } from "react";
 const GROUP_SIZE = 6;
 
 /**
- * Hub listing for the `/insights` parent page — shows a few posts from every
+ * Hub listing for the `/insights` parent page - shows a few posts from every
  * child page_config (resolved by their `path`), each group linking to the
  * child page where the full list lives.
  */
@@ -93,7 +93,7 @@ function Section({ id,
 		className?: string;
 		children: ReactNode;
 		labelledBy?: string;
-	}) { // All variants render transparent dark — the shared ambient backdrop
+	}) { // All variants render transparent dark - the shared ambient backdrop
 	// on the (main) layout carries the visual field across every page.
 	return (
 		<section id={id} aria-labelledby={labelledBy} data-variant={variant} className={cn("scroll-mt-20 py-16 sm:py-24 lg:py-[128px]", variant === "light" ? "text-foreground" : "text-white", className)}>

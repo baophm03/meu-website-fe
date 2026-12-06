@@ -9,7 +9,7 @@ import { PageHero, Section, SectionHead, displayHeading } from "../_components/p
 import { IndustryCaseStudies, IndustryDeploySection } from "../_components/industry-sections";
 
 /**
- * IndustriesEducationTrainingPage — "curriculum path" layout: ghost-number
+ * IndustriesEducationTrainingPage - "curriculum path" layout: ghost-number
  * challenge cards, timeline-style deliverables with a left rail, checklist
  * capabilities. Content lives in `pages.industries.education`.
  */

@@ -1,5 +1,5 @@
 ﻿
-Timeline 8 Tuần— MeU Solutions Website
+Timeline 8 Tuần- MeU Solutions Website
 Bắt đầu: 08/09/2026
 Go Live: 10/11/2026
 Tổng: 8 tuần (40 ngày)
@@ -85,7 +85,7 @@ Adapt Post/Category → 7 categories mới
 SEO sitemaps
 7 XML files + robots.txt + 301 redirects
 
-Tuần 1 — 08/09 → 12/09: Backend + Frontend Shell
+Tuần 1 - 08/09 → 12/09: Backend + Frontend Shell
 Ngày
 Đã có sẵn
 Xây mới
@@ -111,7 +111,7 @@ Header redesign + CTA + Footer 6 cột + Route groups + skeleton pages
 
 
 Deliverable: API sẵn sàng + Frontend shell
-Tuần 2 — 15/09 → 19/09: Homepage + Solution Pages
+Tuần 2 - 15/09 → 19/09: Homepage + Solution Pages
 Ngày
 Đã có sẵn
 Xây mới
@@ -132,7 +132,7 @@ Admin CRUD pattern sẵn (base-config, news)
 2 Talent pages + listing /solutions + Admin: Solutions management (CRUD)
 
 Deliverable: Homepage 11 sections + 17 Solution pages + Admin Solutions
-Tuần 3 — 22/09 → 26/09: Industry + Product + Case Study + Admin
+Tuần 3 - 22/09 → 26/09: Industry + Product + Case Study + Admin
 Ngày
 Đã có sẵn
 Xây mới
@@ -153,7 +153,7 @@ Seed script pattern
 Seed data: solutions + industries + products + case studies
 
 Deliverable: 6 Industry + Product + Case Study + Admin CMS hoàn chỉnh
-Tuần 4 — 29/09 → 03/10: About + Trust + Contact + Careers + Insights + SEO
+Tuần 4 - 29/09 → 03/10: About + Trust + Contact + Careers + Insights + SEO
 Ngày
 Đã có sẵn
 Xây mới
@@ -178,41 +178,41 @@ SEO: 7 XML sitemaps + robots.txt + 301 redirects + Performance: ISR/caching, im
 
 
 Deliverable: Tất cả pages hoàn chỉnh + SEO + Performance
-Tuần 5 — 06/10 → 10/10: Test Round 1 — Functional + Cross-browser + Responsive
+Tuần 5 - 06/10 → 10/10: Test Round 1 - Functional + Cross-browser + Responsive
 Ngày
 Task
 06/10
-Test toàn bộ pages: Home, 17 Solutions, 6 Industries — check content, layout, CTA, links
+Test toàn bộ pages: Home, 17 Solutions, 6 Industries - check content, layout, CTA, links
 07/10
-Test Product pages + Case Study (listing + filter + detail) — check structured content
+Test Product pages + Case Study (listing + filter + detail) - check structured content
 08/10
-Cross-browser test: Chrome, Firefox, Safari, Edge — log bugs
+Cross-browser test: Chrome, Firefox, Safari, Edge - log bugs
 09/10
-Responsive test: mobile (375px), tablet (768px), desktop (1440px) — log bugs
+Responsive test: mobile (375px), tablet (768px), desktop (1440px) - log bugs
 10/10
 Fix bugs Round 1: layout, styling, responsive issues
 
 Deliverable: Functional bugs phát hiện và fix
-Tuần 6 — 13/10 → 17/10: Test Round 2 — Admin CMS + API + Forms + Performance
+Tuần 6 - 13/10 → 17/10: Test Round 2 - Admin CMS + API + Forms + Performance
 Ngày
 Task
 13/10
 Test Admin CMS: CRUD tất cả 8 modules mới + 4 modules cũ (news, tags, media, ads)
 14/10
-Test API: 7 endpoints mới — edge cases, pagination, filter, error handling
+Test API: 7 endpoints mới - edge cases, pagination, filter, error handling
 15/10
-Test forms: Contact, Talk to an Expert, Newsletter — validation, submit, error states
+Test forms: Contact, Talk to an Expert, Newsletter - validation, submit, error states
 16/10
 Performance test: Lighthouse, Core Web Vitals, page load, API response time
 17/10
 Fix bugs Round 2: API errors, form validation, admin issues, performance
 
 Deliverable: Admin + API + Forms + Performance ổn định
-Tuần 7 — 20/10 → 24/10: Test Round 3 — Content + SEO + Edge Cases + Fix
+Tuần 7 - 20/10 → 24/10: Test Round 3 - Content + SEO + Edge Cases + Fix
 Ngày
 Task
 20/10
-Content review: đi qua từng page — check text, image, CTA, empty states
+Content review: đi qua từng page - check text, image, CTA, empty states
 21/10
 SEO audit: meta tags, canonical, sitemaps, robots.txt, structured data, OG tags
 22/10
@@ -223,7 +223,7 @@ Fix bugs Round 3: content, SEO, edge cases
 Final regression test: đi qua toàn bộ flows sau khi fix
 
 Deliverable: Content + SEO + Edge cases hoàn chỉnh
-Tuần 8 — 27/10 → 31/10: Final Polish + Deploy + Go Live
+Tuần 8 - 27/10 → 31/10: Final Polish + Deploy + Go Live
 Ngày
 Task
 27/10
@@ -265,20 +265,20 @@ Post/Category, Contact model, sitemap
 About + Trust + Contact + Careers + Insights adapt + XML sitemaps
 5
 Test R1: Functional + Browser + Responsive
-—
-—
+-
+-
 6
 Test R2: Admin + API + Forms + Performance
-—
-—
+-
+-
 7
 Test R3: Content + SEO + Edge cases + Fix
-—
-—
+-
+-
 8
 Polish + Deploy + Go Live
-—
-—
+-
+-
 
 Tỷ lệ tổng thể
 Pha
@@ -299,5 +299,5 @@ Xây mới
 ~12 components/systems
 ~30 pages + 7 APIs + 8 admin modules
 Tiết kiệm ~30% thời gian
-—
+-
 

@@ -557,14 +557,14 @@ export default function AdminNewsPage() {
                         <span className="line-clamp-2 text-sm text-gray-700">
                           {item.page_configs.length > 0
                             ? item.page_configs.map((pageConfig) => pageConfig.name).join(", ")
-                            : "—"}
+                            : "-"}
                         </span>
                       </TableCell>
 
                       <TableCell className="text-center text-sm text-gray-700">
                         <div className="flex flex-col gap-0.5">
-                          <span>{formatDateTime(item.published_at) || "—"}</span>
-                          <span className="text-gray-500">{formatDateTime(item.expired_at) || "—"}</span>
+                          <span>{formatDateTime(item.published_at) || "-"}</span>
+                          <span className="text-gray-500">{formatDateTime(item.expired_at) || "-"}</span>
                         </div>
                       </TableCell>
 
@@ -575,11 +575,11 @@ export default function AdminNewsPage() {
                               {item.creator.full_name}
                             </span>
                             <span className="text-gray-500">
-                              {formatDateTime(item.created_at) || "—"}
+                              {formatDateTime(item.created_at) || "-"}
                             </span>
                           </div>
                         ) : (
-                          <span className="text-gray-400">—</span>
+                          <span className="text-gray-400">-</span>
                         )}
                       </TableCell>
 
@@ -590,11 +590,11 @@ export default function AdminNewsPage() {
                               {item.editor.full_name}
                             </span>
                             <span className="text-gray-500">
-                              {formatDateTime(item.updated_at) || "—"}
+                              {formatDateTime(item.updated_at) || "-"}
                             </span>
                           </div>
                         ) : (
-                          <span className="text-gray-400">—</span>
+                          <span className="text-gray-400">-</span>
                         )}
                       </TableCell>
 

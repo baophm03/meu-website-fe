@@ -9,7 +9,7 @@ import { PageHero, Section, SectionHead, displayHeading, label } from "../_compo
 import { IndustryCaseStudies, IndustryDeploySection } from "../_components/industry-sections";
 
 /**
- * IndustriesPharmaceuticalLifeSciencesPage — "lab sheet" layout: data-sheet
+ * IndustriesPharmaceuticalLifeSciencesPage - "lab sheet" layout: data-sheet
  * challenge rows, two-column deliverables beside a sticky image, centered
  * bridge statement. Content lives in `pages.industries.pharma`.
  */

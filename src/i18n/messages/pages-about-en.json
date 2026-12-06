@@ -5,7 +5,7 @@
         "eyebrow": "About us",
         "heading1": "MeU Solutions",
         "heading2": "Technology for real-world needs",
-        "summary": "A software development and technology solutions company — from consulting and system development to testing, deployment and operations.",
+        "summary": "A software development and technology solutions company - from consulting and system development to testing, deployment and operations.",
         "stat1Value": "2016",
         "stat1Label": "Founded",
         "stat2Value": "100+",
@@ -19,7 +19,7 @@
         "body1": "MeU Solutions is a software development and technology solutions company focused on building systems that fit the practical needs of each organization. From consulting, requirement analysis and system development to testing, deployment and operations support, MeU walks alongside businesses through every step of their digital transformation.",
         "body2": "With a team experienced in software development and applied technologies such as AI, Cloud Computing and Big Data, MeU Solutions aims to create practical technology products that streamline processes, improve operational efficiency and open up new opportunities for growth.",
         "techLabel": "Core technologies",
-        "ai": "AI — Artificial Intelligence",
+        "ai": "AI - Artificial Intelligence",
         "cloud": "Cloud Computing",
         "bigdata": "Big Data"
       },
@@ -45,20 +45,35 @@
         "office2Body": "03 Song Thao, Tan Son Hoa Ward, Ho Chi Minh City, Vietnam",
         "phoneLabel": "Phone",
         "emailLabel": "Email",
-        "webLabel": "Website"
+        "webLabel": "Website",
+        "headingLead": "Get in touch with",
+        "headingAccent": "MeU Solutions",
+        "description": "We are always ready to listen, advise and work alongside you on digital transformation and technology projects.",
+        "ctaButton": "Contact us",
+        "labels": {
+          "website": "Website",
+          "email": "Email",
+          "phone": "Phone",
+          "hotline": "Support hotline",
+          "address": "Head office",
+          "address_2": "Transaction office",
+          "branch": "Branch office",
+          "tax_code": "Tax code",
+          "working_hours": "Working hours"
+        }
       },
       "partners": {
         "eyebrow": "Partners & Clients",
         "heading": "100+ partners across industries, growing together through technology",
         "body1": "MeU Solutions has partnered with more than 100 businesses, organizations and partners of all sizes, operating across many fields such as commerce, retail, F&B, logistics, education, healthcare, pharmaceuticals, associations and service industries.",
         "body2": "Every partner brings a unique challenge and set of requirements. Through each collaboration, MeU keeps accumulating experience, developing flexible solutions and building systems that fit each operating model.",
-        "closing": "100+ partners is not just a number — it is a journey of collaboration, connection and practical technology value created together."
+        "closing": "100+ partners is not just a number - it is a journey of collaboration, connection and practical technology value created together."
       },
       "join": {
         "eyebrow": "Careers",
         "heading": "Teammates are a vital part of MeU Solutions' journey",
         "body": "MeU values professional expertise, creative thinking and attitude at work. We are looking for teammates with a learning mindset, initiative and the desire to build technology solutions with real-world value together.",
-        "quote": "“We hire talented teammates — and we end partnerships over attitude.”",
+        "quote": "“We hire talented teammates - and we end partnerships over attitude.”",
         "ctaButton": "View all open positions",
         "openRolesLabel": "Open roles"
       },
@@ -73,14 +88,31 @@
         "bioLabel": "About",
         "bio1": "Having overcome many challenges in the technology industry, Mr. Tran Thanh Tuyen nurtured an intense passion for software testing and technology solutions. With a spirit of continuous learning, innovation and the ambition to deliver high-quality software development services, he founded MeU Solutions in 2016.",
         "bio2": "Under his leadership together with a dedicated team of experts, MeU Solutions grew rapidly to become one of the pioneering companies in software development, software testing and technology consulting in Vietnam.",
-        "bio3": "His passion and strategic vision are a great source of inspiration — proof that with persistence and continuous effort, anyone can create value and success in the technology field.",
+        "bio3": "His passion and strategic vision are a great source of inspiration - proof that with persistence and continuous effort, anyone can create value and success in the technology field.",
         "historyLabel": "Career history",
         "history1": "Software Engineer, CSC Vietnam Co., Ltd.",
         "history2": "Senior Manager / Senior Software Engineer, KMS Technology Co., Ltd., Vietnam",
         "history3": "M.Sc. in Engineering, Ho Chi Minh City University of Technology (2009)",
         "history4": "PMP (PMI, 2013) · PSM I (Scrum.org, 2014) · ISTQB (2011)",
         "history5": "Startup advisory expert, FPT University HCMC branch",
-        "history6": "Lecturer at Saigon International University (SIU), HUTECH University"
+        "history6": "Lecturer at Saigon International University (SIU), HUTECH University",
+        "headingLead": "The people who founded and lead",
+        "headingAccent": "MeU",
+        "intro": "Meet the founder and leader of MeU Solutions - a technology expert with a long-term vision and a passion for creating practical, high-quality digital solutions.",
+        "highlight1Title": "Strategic vision",
+        "highlight1Desc": "Long-term & practical",
+        "highlight2Title": "Continuous innovation",
+        "highlight2Desc": "Technology-driven",
+        "highlight3Title": "People & values",
+        "highlight3Desc": "Building a strong team",
+        "stat1Value": "10+",
+        "stat1Label": "Years Established",
+        "stat2Value": "100+",
+        "stat2Label": "Projects Delivered",
+        "stat3Value": "20+",
+        "stat3Label": "Featured Partners",
+        "stat4Value": "100+",
+        "stat4Label": "Talented People"
       },
       "cta": {
         "eyebrow": "Let's build what's next",
@@ -161,7 +193,7 @@
           "eyebrow": "Vision",
           "heading": "A world where technology serves the business",
           "summary": "We see a future where every organization can design, build and operate the systems it needs.",
-          "body": "We see a future where every organization can design, build and operate the systems it needs — without the gap between ambition and execution that wastes time, money and trust."
+          "body": "We see a future where every organization can design, build and operate the systems it needs - without the gap between ambition and execution that wastes time, money and trust."
         },
         "mission": {
           "eyebrow": "Mission",
@@ -234,14 +266,14 @@
         "clients": {
           "eyebrow": "Partners & Clients",
           "heading": "Trusted by leading brands",
-          "summary": "From banking and aviation to retail — organizations choose MeU for their most critical digital products.",
+          "summary": "From banking and aviation to retail - organizations choose MeU for their most critical digital products.",
           "note": ""
         },
         "cta": {
           "eyebrow": "Become a partner",
           "heading1": "Get in touch to become",
           "heading2": "one of our partners",
-          "description": "From idea to shipped product — the MeU team is ready to work with you.",
+          "description": "From idea to shipped product - the MeU team is ready to work with you.",
           "primaryButton": "Contact us now",
           "secondaryButton": "About us"
         }
@@ -316,7 +348,7 @@
         },
         "openRoles": "Open positions",
         "openRolesHeading": "Join the team",
-        "openRolesSummary": "Every role currently open — browse by department or open a posting for the full description.",
+        "openRolesSummary": "Every role currently open - browse by department or open a posting for the full description.",
         "location": "Location",
         "deadline": "Apply by",
         "apply": "Apply",

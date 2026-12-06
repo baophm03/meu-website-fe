@@ -20,7 +20,7 @@ async function fetchPartners(): Promise<Partner[]> {
 }
 
 /**
- * Staggered logo wall — logos are split into full-width offset rows so the
+ * Staggered logo wall - logos are split into full-width offset rows so the
  * marks feel abundant rather than boxed (the "trusted by" pattern used by
  * web3 / SaaS landing pages). Logos render large and in full color; on hover
  * each logo lifts and a primary underline sweeps in below it.

@@ -68,7 +68,7 @@ export default function RestoreClient() {
 	const [dryReport, setDryReport] = useState<DryRunReport | null>(null);
 	const [submitError, setSubmitError] = useState<string | null>(null);
 
-	// —— Hooks orval gen ——
+	// -- Hooks orval gen --
 	const startRestore = usePostApiV10Restore();
 	const jobQuery = useGetApiV10RestoreId(jobId ?? "", {
 		query: {
@@ -80,7 +80,7 @@ export default function RestoreClient() {
 		},
 	});
 
-	// —— State derive từ query — không copy vào state ——
+	// -- State derive từ query - không copy vào state --
 	const polledJob = jobQuery.data?.responseData as RestoreJobState | undefined;
 	const job = polledJob ?? (jobId ? initialJob : null);
 	const finished = job?.status === "completed" || job?.status === "failed";
@@ -91,11 +91,11 @@ export default function RestoreClient() {
 	const pollNotFound = !!pollError && pollError?.response?.status === 404;
 	const failedMessage = pollError
 		? pollNotFound
-			? "Không tìm thấy job restore (server có thể đã restart). Hãy upload lại — dữ liệu import an toàn nhờ cơ chế idempotent."
+			? "Không tìm thấy job restore (server có thể đã restart). Hãy upload lại - dữ liệu import an toàn nhờ cơ chế idempotent."
 			: extractApiError(pollError)
 		: submitError;
 
-	// —— Toast khi job kết thúc (chỉ 1 lần mỗi job) ——
+	// -- Toast khi job kết thúc (chỉ 1 lần mỗi job) --
 	useEffect(() => {
 		if (!job || (job.status !== "completed" && job.status !== "failed")) return;
 		const key = `${job.id}:${job.status}`;
@@ -104,7 +104,7 @@ export default function RestoreClient() {
 		if (job.status === "completed") {
 			toast.success(`Restore hoàn tất: tạo ${job.created}, bỏ qua ${job.skipped}${job.errors.length ? `, ${job.errors.length} lỗi` : ""}`);
 		} else {
-			toast.error("Restore job thất bại — xem chi tiết bên dưới.");
+			toast.error("Restore job thất bại - xem chi tiết bên dưới.");
 		}
 	}, [job]);
 
@@ -123,7 +123,7 @@ export default function RestoreClient() {
 		notifiedJobRef.current = null;
 	};
 
-	// —— Gửi file (dry-run hoặc bắt đầu job) ——
+	// -- Gửi file (dry-run hoặc bắt đầu job) --
 	const handleSubmit = async () => {
 		if (!file) {
 			toast.error("Vui lòng chọn file seed .json");
@@ -156,7 +156,7 @@ export default function RestoreClient() {
 			const jobState = data as unknown as RestoreJobState;
 			setInitialJob(jobState);
 			setJobId(jobState.id);
-			toast.success("Đã bắt đầu job restore — đang import nền");
+			toast.success("Đã bắt đầu job restore - đang import nền");
 		} catch (error) {
 			const message = extractApiError(error);
 			setSubmitError(message);
@@ -180,7 +180,7 @@ export default function RestoreClient() {
 				<AlertCircle className="h-4 w-4" />
 				<AlertTitle>Lưu ý trước khi chạy</AlertTitle>
 				<AlertDescription>
-					Import chỉ <strong>thêm mới</strong>, không xoá/sửa dữ liệu hiện có và <strong>idempotent</strong> — bài đã import
+					Import chỉ <strong>thêm mới</strong>, không xoá/sửa dữ liệu hiện có và <strong>idempotent</strong> - bài đã import
 					(trùng mã bài gốc) sẽ được bỏ qua nên bạn có thể upload lại nhiều lần. Nên chạy dry-run để kiểm tra file trước.
 				</AlertDescription>
 			</Alert>
@@ -281,7 +281,7 @@ export default function RestoreClient() {
 					<CardContent className="space-y-4 p-6">
 						<div className="flex items-center gap-2 text-lg font-semibold">
 							<CheckCircle2 className="h-5 w-5 text-green-600" />
-							File hợp lệ — chưa ghi dữ liệu (dry-run)
+							File hợp lệ - chưa ghi dữ liệu (dry-run)
 						</div>
 						<div className="grid gap-3 sm:grid-cols-3">
 							<StatBox label="Bài viết" value={dryReport.posts} />

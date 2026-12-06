@@ -5,7 +5,7 @@
         "eyebrow": "Insights",
         "heading1": "Ideas for leaders",
         "heading2": "building what's next",
-        "summary": "Practical perspective for leaders making technology decisions — field notes, frameworks and reports from the work we do with clients every day.",
+        "summary": "Practical perspective for leaders making technology decisions - field notes, frameworks and reports from the work we do with clients every day.",
         "primaryButton": "Contact MeU",
         "secondaryButton": "Browse by category"
       },
@@ -29,7 +29,7 @@
         "heading": "Find the perspective you need",
         "summary": "Six categories covering the technology decisions leaders return to most often.",
         "cat1Title": "AI & Automation",
-        "cat1Desc": "Where intelligence fits inside the workflow — and where it doesn't yet.",
+        "cat1Desc": "Where intelligence fits inside the workflow - and where it doesn't yet.",
         "cat2Title": "Digital Transformation",
         "cat2Desc": "From strategic ambition to sequenced roadmaps and measurable change.",
         "cat3Title": "Enterprise Technology",
@@ -54,7 +54,7 @@
           "eyebrow": "Insights · AI & Automation",
           "heading1": "Intelligence inside",
           "heading2": "the workflow",
-          "summary": "Where AI creates real value before it creates noise — field notes and frameworks for leaders selecting workflows that are ready for intelligent automation.",
+          "summary": "Where AI creates real value before it creates noise - field notes and frameworks for leaders selecting workflows that are ready for intelligent automation.",
           "primaryButton": "Contact MeU",
           "secondaryButton": "Assess an AI use case"
         },
@@ -107,7 +107,7 @@
         "featured": {
           "eyebrow": "Featured",
           "heading": "Transformation that lands in daily work",
-          "summary": "Perspective on keeping strategy, delivery and adoption connected — so change shows up in the operation, not just the slide deck.",
+          "summary": "Perspective on keeping strategy, delivery and adoption connected - so change shows up in the operation, not just the slide deck.",
           "card1Meta": "Guide · 11 min",
           "card1Title": "From transformation roadmap to working software",
           "card1Desc": "How leadership teams can keep strategy, delivery and adoption connected.",
@@ -122,7 +122,7 @@
         "topics": {
           "eyebrow": "Topics we cover",
           "heading": "The decisions that keep transformation on track",
-          "summary": "Where transformation programs stall — and the practices that keep them moving.",
+          "summary": "Where transformation programs stall - and the practices that keep them moving.",
           "item1Title": "Roadmap sequencing",
           "item1Desc": "Ordering initiatives so each one unlocks the next without freezing the business.",
           "item2Title": "Platform modernization",
@@ -161,14 +161,14 @@
           "card2Title": "One reconciled dataset, many dashboards",
           "card2Desc": "How a governed shared data layer keeps reports consistent across the operation.",
           "card3Meta": "Field note · 8 min",
-          "card3Title": "When to modernize a legacy core — and when not to",
+          "card3Title": "When to modernize a legacy core - and when not to",
           "card3Desc": "A decision framework for sequencing legacy modernization against risk and value.",
           "readMore": "Read more"
         },
         "topics": {
           "eyebrow": "Topics we cover",
           "heading": "Engineering the backbone of the business",
-          "summary": "The technical decisions that compound — for better or worse — over years.",
+          "summary": "The technical decisions that compound - for better or worse - over years.",
           "item1Title": "System integration",
           "item1Desc": "APIs, events and batch reconciliation that keep systems in sync.",
           "item2Title": "Data architecture",
@@ -182,7 +182,7 @@
           "eyebrow": "Architecture review",
           "heading1": "Stress-test",
           "heading2": "your architecture",
-          "description": "Bring us your current architecture and the change you need to absorb. We will identify where it will bend — and where it will break.",
+          "description": "Bring us your current architecture and the change you need to absorb. We will identify where it will bend - and where it will break.",
           "primaryButton": "Contact MeU",
           "secondaryButton": "Explore capabilities"
         }
@@ -192,7 +192,7 @@
           "eyebrow": "Insights · Software Engineering",
           "heading1": "Resilient software,",
           "heading2": "built around real work",
-          "summary": "How we design, build and operate software that stays useful — from product and UI/UX design to quality engineering and managed services.",
+          "summary": "How we design, build and operate software that stays useful - from product and UI/UX design to quality engineering and managed services.",
           "primaryButton": "Contact MeU",
           "secondaryButton": "Explore capabilities"
         },
@@ -228,7 +228,7 @@
           "eyebrow": "Build with us",
           "heading1": "Bring the product",
           "heading2": "you need to ship",
-          "description": "Tell us what you need to build. We will bring the design, engineering and quality practices to ship it — and operate it after.",
+          "description": "Tell us what you need to build. We will bring the design, engineering and quality practices to ship it - and operate it after.",
           "primaryButton": "Contact MeU",
           "secondaryButton": "Explore capabilities"
         }
@@ -238,7 +238,7 @@
           "eyebrow": "Insights · Industry",
           "heading1": "Domain depth you",
           "heading2": "can build on",
-          "summary": "Industry-specific perspective from delivery experience — healthcare, logistics, retail, life sciences, education and associations.",
+          "summary": "Industry-specific perspective from delivery experience - healthcare, logistics, retail, life sciences, education and associations.",
           "primaryButton": "Contact MeU",
           "secondaryButton": "Explore industries"
         },
@@ -284,7 +284,7 @@
           "eyebrow": "Insights · Reports",
           "heading1": "Reports & whitepapers",
           "heading2": "for technology leaders",
-          "summary": "Structured research and readiness frameworks — the artifacts we use with clients to align leadership before committing to delivery.",
+          "summary": "Structured research and readiness frameworks - the artifacts we use with clients to align leadership before committing to delivery.",
           "primaryButton": "Contact MeU",
           "secondaryButton": "Browse all insights"
         },
@@ -297,7 +297,7 @@
           "card1Desc": "The questions leadership should answer before greenlighting a platform build.",
           "card2Meta": "Whitepaper · 18 pages",
           "card2Title": "AI governance for operational workloads",
-          "card2Desc": "A governance model for AI that touches daily operations — traceability, review and exception handling.",
+          "card2Desc": "A governance model for AI that touches daily operations - traceability, review and exception handling.",
           "card3Meta": "Report · 16 pages",
           "card3Title": "Integration architecture patterns that scale",
           "card3Desc": "APIs, events and batch reconciliation compared against real delivery evidence.",
@@ -330,7 +330,7 @@
           "eyebrow": "Insights · News & Events",
           "heading1": "What's happening",
           "heading2": "at MeU",
-          "summary": "Company news, partnerships, events and announcements — the operational updates leaders ask us about.",
+          "summary": "Company news, partnerships, events and announcements - the operational updates leaders ask us about.",
           "primaryButton": "Contact MeU",
           "secondaryButton": "See client success"
         },
@@ -410,7 +410,7 @@
     "jobDetail": {
       "deadline": "Apply by",
       "applyNow": "Apply now",
-      "applyHint": "Send your CV with portfolio/GitHub — the hiring team replies within 3-5 business days.",
+      "applyHint": "Send your CV with portfolio/GitHub - the hiring team replies within 3-5 business days.",
       "apply": "Apply",
       "otherRoles": "Other open roles",
       "allRoles": "View all roles"

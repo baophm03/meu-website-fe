@@ -4,26 +4,26 @@ import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/shared/reveal";
 
 /**
- * Shared page chrome for every static (non-home) page — the single source of
+ * Shared page chrome for every static (non-home) page - the single source of
  * truth for the page hero, section headers and section shell. Pages import
  * these instead of carrying divergent local copies, so the typography and
  * composition stay identical across the site.
  *
- * Design language: quiet luxury — one dominant lightweight display face,
+ * Design language: quiet luxury - one dominant lightweight display face,
  * generous whitespace, hairline rules, a single primary-blue accent. Nothing
  * else competes with the headline.
  */
 
 export const shell = "container";
 
-/** Display type token — light weight, tight tracking; headings only. */
+/** Display type token - light weight, tight tracking; headings only. */
 export const displayHeading = "font-light tracking-[-0.035em] text-balance";
 
-/** Micro label token — small, uppercase, wide tracking. */
+/** Micro label token - small, uppercase, wide tracking. */
 export const label = "text-[10px] font-bold uppercase tracking-[0.16em] sm:text-[11px]";
 
 /**
- * Page hero — full-bleed dark band under the fixed header. Left-aligned,
+ * Page hero - full-bleed dark band under the fixed header. Left-aligned,
  * bottom-anchored, editorial: hairline + eyebrow, one large light-weight
  * headline, an optional short summary. Accent spans passed inside `title`
  * are given weight so the two-part headline reads as a deliberate pairing.
@@ -90,7 +90,7 @@ export function PageHero({ eyebrow,
 }
 
 /**
- * Section header — single-column, headline-first. Hairline + eyebrow on top,
+ * Section header - single-column, headline-first. Hairline + eyebrow on top,
  * the large light-weight title as the clear focal point, optional summary
  * constrained below, optional action aligned to the headline's baseline.
  * No multi-column split: hierarchy comes from type scale, not layout.
@@ -138,7 +138,7 @@ export function SectionHead({ id,
 }
 
 /**
- * Section shell — transparent so the shared ambient backdrop on the (main)
+ * Section shell - transparent so the shared ambient backdrop on the (main)
  * layout carries the visual field across every page.
  */
 export function Section({ id,

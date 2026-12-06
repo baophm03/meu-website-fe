@@ -14,7 +14,7 @@ import type { ReactNode } from "react";
 const PAGE_SIZE = 13;
 
 /**
- * "All posts" listing for the current page — resolves the page_config from the
+ * "All posts" listing for the current page - resolves the page_config from the
  * last pathname segment (with `parent-leaf` fallback for colliding slugs), then
  * lists every published post attached to it via the CMS. The newest post is
  * featured as a large hero card, the rest render in the grid below.
@@ -26,7 +26,7 @@ export default async function PagePostsSection({ slug,
 		slug: string[];
 		tone?: "light" | "dark";
 		eyebrowKey?: string;
-		/** Appended to each post link — e.g. "?type=case-studies" for case-study detail pages. */
+		/** Appended to each post link - e.g. "?type=case-studies" for case-study detail pages. */
 		linkSuffix?: string;
 	}) {
 	const dark = tone === "dark";
@@ -62,7 +62,7 @@ export default async function PagePostsSection({ slug,
 		<Section variant={dark ? "dark" : "light"} className={cn("py-12 sm:py-16 lg:py-20", dark && "bg-transparent")}>
 			<NewsSectionHead tone={tone} eyebrow={t(eyebrowKey)} title={title || t("heading")} />
 
-			{/* Latest post — full-width hero card */}
+			{/* Latest post - full-width hero card */}
 			<article
 				className={cn(
 					"group mb-12 grid overflow-hidden transition duration-300 lg:grid-cols-2",
@@ -139,7 +139,7 @@ function Section({ id,
 		className?: string;
 		children: ReactNode;
 		labelledBy?: string;
-	}) { // All variants render transparent dark — the shared ambient backdrop
+	}) { // All variants render transparent dark - the shared ambient backdrop
 	// on the (main) layout carries the visual field across every page.
 	return (
 		<section id={id} aria-labelledby={labelledBy} data-variant={variant} className={cn("scroll-mt-20 py-16 sm:py-24 lg:py-[128px]", variant === "light" ? "text-foreground" : "text-white", className)}>

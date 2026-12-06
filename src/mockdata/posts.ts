@@ -1,7 +1,7 @@
 /**
  * Mock news/post data for the public site.
  *
- * A "page" is a hardcoded layout made of sections — a news post is just one
+ * A "page" is a hardcoded layout made of sections - a news post is just one
  * kind of content that can appear inside those sections (or be resolved as a
  * standalone article detail). Posts created in `/admin/posts` will replace this
  * data once the API is wired up.
@@ -35,9 +35,9 @@ export const mockPosts: MockPost[] = [
     title: "AI trong vận hành: tự động hóa đúng chỗ, không tự động hóa mọi thứ",
     titleEn: "AI in operations: automate the right things, not everything",
     excerpt:
-      "AI tạo ra giá trị khi được đặt vào đúng điểm nghẽn — xử lý dữ liệu, gợi ý quyết định và tự động hóa tác vụ lặp lại — trong khi con người vẫn kiểm soát các bước then chốt.",
+      "AI tạo ra giá trị khi được đặt vào đúng điểm nghẽn - xử lý dữ liệu, gợi ý quyết định và tự động hóa tác vụ lặp lại - trong khi con người vẫn kiểm soát các bước then chốt.",
     excerptEn:
-      "AI creates value when placed at real bottlenecks — processing data, suggesting decisions and automating repetitive work — while people stay in control of critical steps.",
+      "AI creates value when placed at real bottlenecks - processing data, suggesting decisions and automating repetitive work - while people stay in control of critical steps.",
     image: "/images/insights/insight-1.jpg",
     publishedAt: "2025-08-12",
     sections: [
@@ -58,9 +58,9 @@ export const mockPosts: MockPost[] = [
       {
         heading: "Đo hiệu quả bằng giờ tiết kiệm và lỗi giảm",
         headingEn: "Measure in hours saved and errors reduced",
-        body: "Một automation tốt phải trả lời được hai câu hỏi: tiết kiệm bao nhiêu giờ mỗi tuần và giảm bao nhiêu lỗi dữ liệu. Nếu không đo được, đó là demo — không phải hệ thống vận hành.",
+        body: "Một automation tốt phải trả lời được hai câu hỏi: tiết kiệm bao nhiêu giờ mỗi tuần và giảm bao nhiêu lỗi dữ liệu. Nếu không đo được, đó là demo - không phải hệ thống vận hành.",
         bodyEn:
-          "A good automation answers two questions: how many hours saved per week, and how many data errors removed. If it cannot be measured, it is a demo — not an operating system.",
+          "A good automation answers two questions: how many hours saved per week, and how many data errors removed. If it cannot be measured, it is a demo - not an operating system.",
       },
     ],
   },
@@ -71,25 +71,25 @@ export const mockPosts: MockPost[] = [
     title: "Chuyển đổi số toàn diện cần lộ trình, không cần big bang",
     titleEn: "End-to-end digital transformation needs a roadmap, not a big bang",
     excerpt:
-      "Chuyển đổi số thành công khi được chia thành các giai đoạn nhỏ có kết quả đo được — từ số hóa quy trình lõi đến kết nối dữ liệu và mở rộng nền tảng.",
+      "Chuyển đổi số thành công khi được chia thành các giai đoạn nhỏ có kết quả đo được - từ số hóa quy trình lõi đến kết nối dữ liệu và mở rộng nền tảng.",
     excerptEn:
-      "Transformation succeeds when broken into small, measurable phases — from digitising core processes to connecting data and scaling the platform.",
+      "Transformation succeeds when broken into small, measurable phases - from digitising core processes to connecting data and scaling the platform.",
     image: "/images/insights/insight-3.jpg",
     publishedAt: "2025-07-28",
     sections: [
       {
         heading: "Giai đoạn một: số hóa quy trình lõi",
         headingEn: "Phase one: digitise the core process",
-        body: "Bắt đầu từ quy trình tạo ra giá trị lớn nhất — đơn hàng, hồ sơ, phê duyệt. Số hóa một quy trình tốt hơn là dàn trải mỏng trên mọi thứ. Kết quả đo được tạo niềm tin cho các giai đoạn tiếp theo.",
+        body: "Bắt đầu từ quy trình tạo ra giá trị lớn nhất - đơn hàng, hồ sơ, phê duyệt. Số hóa một quy trình tốt hơn là dàn trải mỏng trên mọi thứ. Kết quả đo được tạo niềm tin cho các giai đoạn tiếp theo.",
         bodyEn:
-          "Start with the highest-value process — orders, records, approvals. Digitising one process well beats spreading thin across everything. Measurable results buy trust for the next phases.",
+          "Start with the highest-value process - orders, records, approvals. Digitising one process well beats spreading thin across everything. Measurable results buy trust for the next phases.",
       },
       {
         heading: "Giai đoạn hai: kết nối dữ liệu",
         headingEn: "Phase two: connect the data",
-        body: "Khi các quy trình đã lên nền tảng số, bước tiếp theo là liên thông dữ liệu — một nguồn đúng cho đơn hàng, khách hàng và báo cáo. Đây là lúc giá trị tích lũy bắt đầu nhân lên.",
+        body: "Khi các quy trình đã lên nền tảng số, bước tiếp theo là liên thông dữ liệu - một nguồn đúng cho đơn hàng, khách hàng và báo cáo. Đây là lúc giá trị tích lũy bắt đầu nhân lên.",
         bodyEn:
-          "Once processes run on digital platforms, the next step is connecting data — one source of truth for orders, customers and reporting. This is where compounding value begins.",
+          "Once processes run on digital platforms, the next step is connecting data - one source of truth for orders, customers and reporting. This is where compounding value begins.",
       },
       {
         heading: "Giai đoạn ba: mở rộng và tối ưu",
@@ -109,23 +109,23 @@ export const mockPosts: MockPost[] = [
     excerpt:
       "Zalo Mini App và các nền tảng tương tự cho phép doanh nghiệp đưa bán hàng, loyalty và chăm sóc khách hàng lên điện thoại người dùng mà không yêu cầu tải ứng dụng.",
     excerptEn:
-      "Zalo Mini App and similar platforms let businesses deliver commerce, loyalty and customer care on the phone — no app install required.",
+      "Zalo Mini App and similar platforms let businesses deliver commerce, loyalty and customer care on the phone - no app install required.",
     image: "/images/insights/insight-2.jpg",
     publishedAt: "2025-07-10",
     sections: [
       {
         heading: "Tại sao Mini App phù hợp với thị trường Việt Nam",
         headingEn: "Why Mini Apps fit the Vietnamese market",
-        body: "Người dùng Việt Nam sống trong Zalo. Mini App đưa dịch vụ của doanh nghiệp đến đúng nơi khách hàng đã ở — đặt lịch, mua hàng, tích điểm và nhận thông báo trong một ứng dụng họ mở hàng chục lần mỗi ngày.",
+        body: "Người dùng Việt Nam sống trong Zalo. Mini App đưa dịch vụ của doanh nghiệp đến đúng nơi khách hàng đã ở - đặt lịch, mua hàng, tích điểm và nhận thông báo trong một ứng dụng họ mở hàng chục lần mỗi ngày.",
         bodyEn:
-          "Vietnamese users live inside Zalo. Mini Apps bring your services to where customers already are — booking, shopping, loyalty points and notifications inside an app they open dozens of times a day.",
+          "Vietnamese users live inside Zalo. Mini Apps bring your services to where customers already are - booking, shopping, loyalty points and notifications inside an app they open dozens of times a day.",
       },
       {
         heading: "Kết hợp bán hàng và chăm sóc",
         headingEn: "Combining commerce and care",
-        body: "Trong các dự án như Noni4x hay Y khoa Vạn Hạnh, Mini App không chỉ là kênh bán — nó là nơi khách hàng theo dõi đơn hàng, nhận voucher, tra sổ sức khỏe và tương tác với thương hiệu liên tục.",
+        body: "Trong các dự án như Noni4x hay Y khoa Vạn Hạnh, Mini App không chỉ là kênh bán - nó là nơi khách hàng theo dõi đơn hàng, nhận voucher, tra sổ sức khỏe và tương tác với thương hiệu liên tục.",
         bodyEn:
-          "In projects like Noni4x or Van Hanh Medical, the Mini App is not just a sales channel — it is where customers track orders, receive vouchers, check health records and keep interacting with the brand.",
+          "In projects like Noni4x or Van Hanh Medical, the Mini App is not just a sales channel - it is where customers track orders, receive vouchers, check health records and keep interacting with the brand.",
       },
       {
         heading: "Chi phí vận hành thấp hơn app native",
@@ -143,9 +143,9 @@ export const mockPosts: MockPost[] = [
     title: "Hệ sinh thái MeOS: một nền tảng, nhiều sản phẩm kết nối",
     titleEn: "The MeOS ecosystem: one platform, many connected products",
     excerpt:
-      "MeOS Ecommerce, MeOS MiniApp, MeOS Omni và MeOS HiCare được thiết kế để chia sẻ dữ liệu và quy trình — triển khai từng phần, mở rộng khi cần.",
+      "MeOS Ecommerce, MeOS MiniApp, MeOS Omni và MeOS HiCare được thiết kế để chia sẻ dữ liệu và quy trình - triển khai từng phần, mở rộng khi cần.",
     excerptEn:
-      "MeOS Ecommerce, MeOS MiniApp, MeOS Omni and MeOS HiCare are designed to share data and workflows — deploy incrementally, expand when needed.",
+      "MeOS Ecommerce, MeOS MiniApp, MeOS Omni and MeOS HiCare are designed to share data and workflows - deploy incrementally, expand when needed.",
     image: "/images/insights/insight-4.jpg",
     publishedAt: "2025-06-20",
     sections: [
@@ -159,16 +159,16 @@ export const mockPosts: MockPost[] = [
       {
         heading: "Triển khai theo từng module",
         headingEn: "Deploy module by module",
-        body: "Doanh nghiệp không cần mua cả hệ sinh thái. Bắt đầu với module sát bài toán nhất — quản trị nội bộ, thương mại hay mini app — rồi mở rộng khi quy mô tăng.",
+        body: "Doanh nghiệp không cần mua cả hệ sinh thái. Bắt đầu với module sát bài toán nhất - quản trị nội bộ, thương mại hay mini app - rồi mở rộng khi quy mô tăng.",
         bodyEn:
-          "Businesses do not buy the whole ecosystem. Start with the module closest to the problem — internal management, commerce or mini app — then expand as scale grows.",
+          "Businesses do not buy the whole ecosystem. Start with the module closest to the problem - internal management, commerce or mini app - then expand as scale grows.",
       },
       {
         heading: "Demo trực tiếp, lộ trình rõ ràng",
         headingEn: "Live demos, clear roadmaps",
-        body: "Mỗi sản phẩm trong MeOS có demo chạy thật và roadmap công khai — giúp khách hàng đánh giá trước khi cam kết triển khai.",
+        body: "Mỗi sản phẩm trong MeOS có demo chạy thật và roadmap công khai - giúp khách hàng đánh giá trước khi cam kết triển khai.",
         bodyEn:
-          "Every MeOS product ships with a real demo and a public roadmap — so customers can evaluate before committing to deployment.",
+          "Every MeOS product ships with a real demo and a public roadmap - so customers can evaluate before committing to deployment.",
       },
     ],
   },
@@ -202,9 +202,9 @@ export const mockPosts: MockPost[] = [
       {
         heading: "Báo cáo là hệ quả, không phải tính năng",
         headingEn: "Reporting is a consequence, not a feature",
-        body: "Khi dữ liệu được nhập đúng một lần ở nguồn, mọi báo cáo — doanh thu, tồn kho, hiệu suất — tự động đúng. Không còn tổng hợp tay, không còn phiên bản V2_final_final.",
+        body: "Khi dữ liệu được nhập đúng một lần ở nguồn, mọi báo cáo - doanh thu, tồn kho, hiệu suất - tự động đúng. Không còn tổng hợp tay, không còn phiên bản V2_final_final.",
         bodyEn:
-          "When data is entered correctly once at the source, every report — revenue, inventory, performance — is automatically right. No more manual consolidation, no more V2_final_final files.",
+          "When data is entered correctly once at the source, every report - revenue, inventory, performance - is automatically right. No more manual consolidation, no more V2_final_final files.",
       },
     ],
   },
@@ -215,32 +215,32 @@ export const mockPosts: MockPost[] = [
     title: "Số hóa tuyển sinh: từ biểu mẫu rời rạc đến một luồng dữ liệu",
     titleEn: "Digitising admissions: from scattered forms to one data flow",
     excerpt:
-      "Thông tin đăng ký từ website, mạng xã hội và tư vấn viên cần chảy về một hệ thống — thay vì được tổng hợp thủ công vào cuối ngày.",
+      "Thông tin đăng ký từ website, mạng xã hội và tư vấn viên cần chảy về một hệ thống - thay vì được tổng hợp thủ công vào cuối ngày.",
     excerptEn:
-      "Registrations from the website, social channels and consultants need to flow into one system — instead of being manually consolidated at the end of the day.",
+      "Registrations from the website, social channels and consultants need to flow into one system - instead of being manually consolidated at the end of the day.",
     image: "/images/insights/insight-6.jpg",
     publishedAt: "2025-05-22",
     sections: [
       {
         heading: "Một điểm tiếp nhận duy nhất",
         headingEn: "A single intake point",
-        body: "Dù học viên đăng ký từ landing page, fanpage hay gọi điện, thông tin đều vào cùng một hệ thống với trạng thái xử lý rõ ràng — không còn lead bị bỏ sót trong hộp chat.",
+        body: "Dù học viên đăng ký từ landing page, fanpage hay gọi điện, thông tin đều vào cùng một hệ thống với trạng thái xử lý rõ ràng - không còn lead bị bỏ sót trong hộp chat.",
         bodyEn:
-          "Whether a student registers via landing page, fanpage or phone call, information lands in one system with clear processing status — no more leads lost in chat inboxes.",
+          "Whether a student registers via landing page, fanpage or phone call, information lands in one system with clear processing status - no more leads lost in chat inboxes.",
       },
       {
         heading: "Tự động hóa phần lặp lại",
         headingEn: "Automate the repetitive parts",
-        body: "Xác nhận đăng ký, nhắc lịch tư vấn, thông báo khai giảng — các tác vụ có quy tắc rõ ràng được tự động hóa để đội tuyển sinh tập trung vào tư vấn thật.",
+        body: "Xác nhận đăng ký, nhắc lịch tư vấn, thông báo khai giảng - các tác vụ có quy tắc rõ ràng được tự động hóa để đội tuyển sinh tập trung vào tư vấn thật.",
         bodyEn:
-          "Registration confirmations, consultation reminders, class-start notifications — rule-based tasks are automated so the admissions team focuses on real counselling.",
+          "Registration confirmations, consultation reminders, class-start notifications - rule-based tasks are automated so the admissions team focuses on real counselling.",
       },
       {
         heading: "Dữ liệu học viên đi cùng hành trình",
         headingEn: "Student data follows the journey",
-        body: "Từ lead đến học viên chính thức, hồ sơ không được nhập lại mà chuyển trạng thái — kết nối tuyển sinh với quản lý lớp học và kết quả đào tạo.",
+        body: "Từ lead đến học viên chính thức, hồ sơ không được nhập lại mà chuyển trạng thái - kết nối tuyển sinh với quản lý lớp học và kết quả đào tạo.",
         bodyEn:
-          "From lead to enrolled student, the profile is not re-entered but transitions state — connecting admissions with class management and training outcomes.",
+          "From lead to enrolled student, the profile is not re-entered but transitions state - connecting admissions with class management and training outcomes.",
       },
     ],
   },
@@ -251,9 +251,9 @@ export const mockPosts: MockPost[] = [
     title: "Tích hợp API: đồng bộ đơn hàng qua nhiều đơn vị vận chuyển",
     titleEn: "API integration: syncing orders across multiple carriers",
     excerpt:
-      "Khi hệ thống quản lý kết nối trực tiếp với các đơn vị giao nhận, trạng thái đơn hàng tự cập nhật — nhân sự ngừng kiểm tra tay từng vận đơn.",
+      "Khi hệ thống quản lý kết nối trực tiếp với các đơn vị giao nhận, trạng thái đơn hàng tự cập nhật - nhân sự ngừng kiểm tra tay từng vận đơn.",
     excerptEn:
-      "When the management system connects directly to carriers, order status updates itself — staff stop checking each shipment by hand.",
+      "When the management system connects directly to carriers, order status updates itself - staff stop checking each shipment by hand.",
     image: "/images/industries/logistics.jpg",
     publishedAt: "2025-05-08",
     sections: [
@@ -267,16 +267,16 @@ export const mockPosts: MockPost[] = [
       {
         heading: "Kết nối nhiều đối tác qua một nền tảng",
         headingEn: "Many partners through one platform",
-        body: "Mỗi đơn vị giao nhận có cách kết nối riêng. Một lớp tích hợp chung chuẩn hóa khác biệt đó — doanh nghiệp thêm đối tác mới mà không phải viết lại hệ thống.",
+        body: "Mỗi đơn vị giao nhận có cách kết nối riêng. Một lớp tích hợp chung chuẩn hóa khác biệt đó - doanh nghiệp thêm đối tác mới mà không phải viết lại hệ thống.",
         bodyEn:
-          "Each carrier connects differently. A common integration layer normalises those differences — the business adds new partners without rewriting the system.",
+          "Each carrier connects differently. A common integration layer normalises those differences - the business adds new partners without rewriting the system.",
       },
       {
         heading: "Mở rộng theo quy mô",
         headingEn: "Scale with volume",
-        body: "Khi số lượng đơn tăng, chi phí vận hành không tăng theo — vì nhập liệu, đối soát và cập nhật trạng thái đã là việc của hệ thống, không còn của con người.",
+        body: "Khi số lượng đơn tăng, chi phí vận hành không tăng theo - vì nhập liệu, đối soát và cập nhật trạng thái đã là việc của hệ thống, không còn của con người.",
         bodyEn:
-          "As order volume grows, operating cost does not grow with it — because entry, reconciliation and status updates belong to the system, not to people.",
+          "As order volume grows, operating cost does not grow with it - because entry, reconciliation and status updates belong to the system, not to people.",
       },
     ],
   },
@@ -287,9 +287,9 @@ export const mockPosts: MockPost[] = [
     title: "Hội nghị y khoa: khi check-in ngàn người chỉ còn một thao tác",
     titleEn: "Medical conferences: when checking in a thousand people is one action",
     excerpt:
-      "Ứng dụng quản lý sự kiện số hóa toàn bộ chương trình, diễn giả, tài liệu và check-in — giảm thời gian xử lý từ hàng giờ xuống vài phút.",
+      "Ứng dụng quản lý sự kiện số hóa toàn bộ chương trình, diễn giả, tài liệu và check-in - giảm thời gian xử lý từ hàng giờ xuống vài phút.",
     excerptEn:
-      "An event management app digitises the whole program — speakers, documents, check-in — cutting processing time from hours to minutes.",
+      "An event management app digitises the whole program - speakers, documents, check-in - cutting processing time from hours to minutes.",
     image: "/images/industries/healthcare.jpg",
     publishedAt: "2025-04-15",
     sections: [
@@ -303,16 +303,16 @@ export const mockPosts: MockPost[] = [
       {
         heading: "Ứng dụng sự kiện như trung tâm điều hành",
         headingEn: "The event app as a control centre",
-        body: "Trong dự án cho Bệnh viện Bình Dân, app sự kiện quản lý chương trình, lịch trình, diễn giả, tài liệu và check-in trên một nền tảng — cập nhật phát sóng đến người tham dự tức thì.",
+        body: "Trong dự án cho Bệnh viện Bình Dân, app sự kiện quản lý chương trình, lịch trình, diễn giả, tài liệu và check-in trên một nền tảng - cập nhật phát sóng đến người tham dự tức thì.",
         bodyEn:
-          "In the Binh Dan Hospital project, the event app manages program, schedule, speakers, documents and check-in on one platform — updates broadcast to attendees instantly.",
+          "In the Binh Dan Hospital project, the event app manages program, schedule, speakers, documents and check-in on one platform - updates broadcast to attendees instantly.",
       },
       {
         heading: "Dữ liệu sau sự kiện",
         headingEn: "Data after the event",
-        body: "Điểm danh, tương tác và phản hồi được lưu trữ có cấu trúc — ban tổ chức có báo cáo thật thay vì chồng phiếu giấy.",
+        body: "Điểm danh, tương tác và phản hồi được lưu trữ có cấu trúc - ban tổ chức có báo cáo thật thay vì chồng phiếu giấy.",
         bodyEn:
-          "Attendance, interaction and feedback are stored in structured form — organisers get real reports instead of a stack of paper slips.",
+          "Attendance, interaction and feedback are stored in structured form - organisers get real reports instead of a stack of paper slips.",
       },
     ],
   },

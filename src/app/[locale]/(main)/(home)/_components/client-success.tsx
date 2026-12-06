@@ -12,7 +12,7 @@ import { resolveCmsFileUrl } from "@/utils/file";
 const shell = "container";
 const displayHeading = "font-barlow font-bold tracking-[-0.035em] text-balance";
 
-// Placeholder logos — replace with approved client names/logos.
+// Placeholder logos - replace with approved client names/logos.
 const CLIENTS = [
   { name: "Vingroup", logo: "/images/clients/vingroup.png" },
   { name: "FPT", logo: "/images/clients/fpt.png" },
@@ -69,28 +69,29 @@ function shuffle<T>(items: T[]): T[] {
 }
 
 /**
- * Split clients into 3 marquee rows with random order. Each row is repeated in
+ * Split clients into 4 marquee rows with random order. Each row is repeated in
  * shuffled chunks until it has at least MIN_ROW_ITEMS so the -50% marquee loop
  * always covers the viewport (~14 × 184px per cell ≈ 2.5k px).
  */
 const MIN_ROW_ITEMS = 14;
 
+const ROW_ANIMATION = [
+  "animate-[marquee_50s_linear_infinite]",
+  "animate-[marquee_65s_linear_infinite] [animation-direction:reverse]",
+  "animate-[marquee_58s_linear_infinite]",
+  "animate-[marquee_72s_linear_infinite] [animation-direction:reverse]",
+];
+
 function buildRows(clients: ClientLogo[]): ClientLogo[][] {
-  const source = clients.length > 0 ? clients.slice(0, 21) : FALLBACK_CLIENTS;
-  const rows: ClientLogo[][] = [[], [], []];
-  shuffle(source).forEach((client, index) => rows[index % 3].push(client));
+  const source = clients.length > 0 ? clients.slice(0, 28) : FALLBACK_CLIENTS;
+  const rows: ClientLogo[][] = Array.from({ length: ROW_ANIMATION.length }, () => []);
+  shuffle(source).forEach((client, index) => rows[index % rows.length].push(client));
   return rows.map((row) => {
     const padded: ClientLogo[] = [];
     while (row.length > 0 && padded.length < MIN_ROW_ITEMS) { padded.push(...shuffle(row)); }
     return padded;
   });
 }
-
-const ROW_ANIMATION = [
-  "animate-[marquee_50s_linear_infinite]",
-  "animate-[marquee_65s_linear_infinite] [animation-direction:reverse]",
-  "animate-[marquee_58s_linear_infinite]",
-];
 
 function Section({ id,
   variant = "white",
@@ -169,7 +170,7 @@ export async function ClientSuccess() {
         action={<ArrowLink href="/case-studies" tone="dark">{t("allCaseStudies")}</ArrowLink>}
       />
 
-      {/* Auto-scrolling client logo wall — 3 rows, logo swaps to name on hover */}
+      {/* Auto-scrolling client logo wall - 4 rows, logo swaps to name on hover */}
       <div className="group relative space-y-4 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)]">
         {rows.map((row, rowIndex) => (
           <ul

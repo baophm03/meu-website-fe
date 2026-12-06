@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 import type { MockPost } from "@/mockdata/posts";
 
 /**
- * Content-only news-post template — renders just the article body
+ * Content-only news-post template - renders just the article body
  * (no title, excerpt, header, image or CTA).
  */
 export default function PostDetailFullPage({ post,
