@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import type { MockPost } from "@/mockdata/posts";
 
 /**
- * Case-study detail template — resolved via `?type=case-studies`.
+ * Case-study detail template - resolved via `?type=case-studies`.
  * Quiet editorial layout: single centered column, restrained palette
  * (foreground / muted / border only), one inline CTA, related stories.
  */
@@ -33,7 +33,7 @@ export default function CaseStudyDetailPage({
 
   return (
     <>
-      {/* Header — quiet, centered, no colored bands */}
+      {/* Header - quiet, centered, no colored bands */}
       <header className="container pb-10 pt-20 sm:pt-30">
         <div className="mx-auto max-w-[1020px]">
           {headerConfig ? (
@@ -69,7 +69,7 @@ export default function CaseStudyDetailPage({
         </div>
       </div>
 
-      {/* Article — single column, clean prose */}
+      {/* Article - single column, clean prose */}
       <article className="container pb-16 pt-14">
         <div className="mx-auto max-w-[960px]">
           {post.sections.map((section, index) => (
@@ -99,7 +99,7 @@ export default function CaseStudyDetailPage({
             </section>
           ))}
 
-          {/* Inline CTA — one quiet box, no gradients */}
+          {/* Inline CTA - one quiet box, no gradients */}
           <div className="mt-14 rounded-lg border border-border bg-muted/40 p-7 sm:p-8">
             <p className="text-[17px] font-semibold leading-[1.4] text-foreground">{t("sidebarCtaTitle")}</p>
             <Link
@@ -113,7 +113,7 @@ export default function CaseStudyDetailPage({
         </div>
       </article>
 
-      {/* Related — minimal cards, no overlays */}
+      {/* Related - minimal cards, no overlays */}
       {related.length > 0 ? (
         <section className="border-t border-border bg-muted/30 py-16">
           <div className="container">

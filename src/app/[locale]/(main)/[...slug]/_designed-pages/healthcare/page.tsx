@@ -9,7 +9,7 @@ import { PageHero, Section, SectionHead, displayHeading, label } from "../_compo
 import { IndustryCaseStudies, IndustryDeploySection } from "../_components/industry-sections";
 
 /**
- * IndustriesHealthcarePage — "clinical split" layout: mirrored sticky image,
+ * IndustriesHealthcarePage - "clinical split" layout: mirrored sticky image,
  * deliverables as full-width editorial rows, capabilities as a bordered grid.
  * Content lives in `pages.industries.healthcare`.
  */

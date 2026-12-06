@@ -28,7 +28,7 @@ export default function Page() {
 
   return (
     <div>
-      {/* 01 — Hero */}
+      {/* 01 - Hero */}
       <section className="relative -mt-[68px] overflow-hidden pt-[68px] text-white" style={{ backgroundColor: NAVY }}>
         <div
           aria-hidden="true"
@@ -58,7 +58,7 @@ export default function Page() {
         </div>
       </section>
 
-      {/* 02 — Giá trị giải pháp */}
+      {/* 02 - Giá trị giải pháp */}
       <section className="bg-white py-20 sm:py-24 lg:py-28">
         <div className="container">
           <div className="max-w-[720px]">
@@ -82,7 +82,7 @@ export default function Page() {
         </div>
       </section>
 
-      {/* 03 — Tính năng nổi bật */}
+      {/* 03 - Tính năng nổi bật */}
       <section id="features" className="scroll-mt-20 py-20 sm:py-24 lg:py-28" style={{ backgroundColor: WARM }}>
         <div className="container">
           <div className="max-w-[720px]">
@@ -103,7 +103,7 @@ export default function Page() {
         </div>
       </section>
 
-      {/* 04 — Trải nghiệm sản phẩm */}
+      {/* 04 - Trải nghiệm sản phẩm */}
       <section className="bg-white py-20 sm:py-24 lg:py-28">
         <div className="container">
           <div className="max-w-[720px]">
@@ -137,7 +137,7 @@ export default function Page() {
         </div>
       </section>
 
-      {/* 05 — MeOS Ecosystem */}
+      {/* 05 - MeOS Ecosystem */}
       <section className="py-16 text-white sm:py-20" style={{ backgroundColor: NAVY }}>
         <div className="container grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:items-center lg:gap-16">
           <div className="flex items-start gap-5">
@@ -174,7 +174,7 @@ export default function Page() {
         </div>
       </section>
 
-      {/* 06 — CTA cuối trang + FAQ */}
+      {/* 06 - CTA cuối trang + FAQ */}
       <section className="relative overflow-hidden py-24 text-white" style={{ backgroundColor: NAVY }}>
         <div
           aria-hidden="true"

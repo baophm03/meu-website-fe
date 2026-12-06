@@ -6,7 +6,7 @@ const rowsOf = <T>(res: { responseData?: unknown }): { rows: T[]; count: number 
   return { rows: Array.isArray(data?.rows) ? data.rows : [], count: data?.count ?? 0 };
 };
 
-/** Public job board — active postings sorted newest first. */
+/** Public job board - active postings sorted newest first. */
 export async function fetchPublicJobs(page = 1, pageSize = 60): Promise<{ jobs: Job[]; total: number }> {
   try {
     const res = await getApiV10Job({

@@ -91,7 +91,7 @@ export function EditPermissionsDialog({
       <DialogContent className="max-h-[92vh] overflow-hidden rounded-3xl border-[#063e8e]/15 sm:max-w-4xl">
         <DialogHeader>
           <DialogTitle className="text-xl text-[#163b73]">
-            Phân quyền{selectedRole ? ` — ${selectedRole.name}` : ""}
+            Phân quyền{selectedRole ? ` - ${selectedRole.name}` : ""}
           </DialogTitle>
           <DialogDescription>
             Chọn các quyền hạn áp dụng cho vai trò này

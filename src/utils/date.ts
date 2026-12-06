@@ -1,10 +1,10 @@
 import dayjs from "dayjs";
 
 export const formatDateTime = (value?: string | null) =>
-  value ? dayjs(value).format("DD/MM/YYYY HH:mm") : "—";
+  value ? dayjs(value).format("DD/MM/YYYY HH:mm") : "-";
 
 export const formatDate = (value?: string | null) =>
-  value ? dayjs(value).format("DD/MM/YYYY") : "—";
+  value ? dayjs(value).format("DD/MM/YYYY") : "-";
 
 export const formatRelativeTime = (value?: string | null) => {
   if (!value) return "Chưa có";

@@ -12,14 +12,14 @@ export interface HeroBannerSlide {
 const FALLBACK_SLIDES: HeroBannerSlide[] = [
   {
     id: "fallback",
-    title: "MeU — Đối tác công nghệ cho tăng trưởng",
+    title: "MeU - Đối tác công nghệ & chuyển đổi số",
     description: "Tư vấn, phát triển phần mềm và ứng dụng AI để biến mục tiêu kinh doanh thành kết quả thực tế.",
     image: "/images/hero/hero-1.jpg",
   },
 ];
 
 /**
- * Fetch active hero banners (no-hook style — plain async function from orval).
+ * Fetch active hero banners (no-hook style - plain async function from orval).
  * Banners are ordered by display_order asc; inactive ones are filtered server-side.
  * Title/description are locale-aware: falls back to VI content when EN is empty.
  */

@@ -240,12 +240,12 @@ export async function refreshAdminAccessToken() {
 export async function ensureValidAdminAccessToken() {
   const store = useAuthStore.getState();
 
-  // No access token at all — try refresh if we have a usable refresh token
+  // No access token at all - try refresh if we have a usable refresh token
   if (!store.appAccessToken) {
     if (store.appRefreshToken && isRefreshTokenUsable(store.appSession)) {
       return refreshAdminAccessToken();
     }
-    // No usable refresh token — logout
+    // No usable refresh token - logout
     if (store.appIsLoggedIn) {
       useAuthStore.getState().resetStore();
       useProfileStore.getState().clearProfile();
@@ -263,12 +263,12 @@ export async function ensureValidAdminAccessToken() {
     return store.appAccessToken;
   }
 
-  // Token still valid — use it
+  // Token still valid - use it
   if (expiryMs > Date.now()) {
     return store.appAccessToken;
   }
 
-  // Token expired — need refresh; check refresh token usability first
+  // Token expired - need refresh; check refresh token usability first
   if (!store.appRefreshToken || !isRefreshTokenUsable(store.appSession)) {
     useAuthStore.getState().resetStore();
     useProfileStore.getState().clearProfile();

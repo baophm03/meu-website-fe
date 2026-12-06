@@ -49,7 +49,7 @@ export function EditRoleDialog({
           <DialogDescription>
             {selectedRole
               ? "Cập nhật thông tin cơ bản của vai trò"
-              : "Tạo vai trò mới — phân quyền sau qua nút Phân quyền"}
+              : "Tạo vai trò mới - phân quyền sau qua nút Phân quyền"}
           </DialogDescription>
         </DialogHeader>
 

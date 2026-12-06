@@ -92,7 +92,7 @@ function cleanPastedHtml(value: string) {
     });
   });
 
-  // Remove images entirely — images belong in dedicated image sections.
+  // Remove images entirely - images belong in dedicated image sections.
   // Before stripping <img>, remove wrappers that only exist to present an
   // image (figure, anchor, table cell) so we don't leave empty tags behind.
   doc.querySelectorAll("figure").forEach((figure) => {
@@ -218,7 +218,7 @@ export function AdminRichTextEditor({
   }, [value, isFormatting]);
 
   const recentlyFormattedRef = useRef(false);
-  // Flag set by the native paste handler — only true right after a real paste event
+  // Flag set by the native paste handler - only true right after a real paste event
   const pasteDetectedRef = useRef(false);
   // Holds the cleanup function for the paste listener so we can remove it
   // when the editor instance is replaced or the component unmounts.

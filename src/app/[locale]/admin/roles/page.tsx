@@ -170,7 +170,7 @@ export default function RolesPage() {
     if (!selectedRole || isSaving) return;
     setIsSaving(true);
     try {
-      // Chỉ gửi quyền còn hợp lệ trong registry — role cũ có thể còn quyền
+      // Chỉ gửi quyền còn hợp lệ trong registry - role cũ có thể còn quyền
       // đã bị xoá (vd MEMBERS:*) nằm trong set nhưng không render trong form.
       const validKeys = new Set(
         permissionModules.flatMap((group) =>

@@ -47,7 +47,7 @@ export default function Page() {
 
   return (
     <div>
-      {/* 01 — Hero */}
+      {/* 01 - Hero */}
       <section className="relative -mt-[68px] overflow-hidden pt-[68px] text-white" style={{ backgroundColor: NAVY }}>
         <div
           aria-hidden="true"
@@ -79,7 +79,7 @@ export default function Page() {
         </div>
       </section>
 
-      {/* 02 — MeOS là gì? */}
+      {/* 02 - MeOS là gì? */}
       <section className="bg-white py-20 sm:py-24 lg:py-28">
         <div className="container grid gap-12 lg:grid-cols-[45fr_55fr] lg:gap-20">
           <div>
@@ -97,7 +97,7 @@ export default function Page() {
         </div>
       </section>
 
-      {/* 03 — Giá trị cốt lõi */}
+      {/* 03 - Giá trị cốt lõi */}
       <section className="py-20 sm:py-24 lg:py-28" style={{ backgroundColor: "#F2F7FE" }}>
         <div className="container">
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_2fr] lg:gap-16">
@@ -123,7 +123,7 @@ export default function Page() {
         </div>
       </section>
 
-      {/* 04 — Danh mục sản phẩm */}
+      {/* 04 - Danh mục sản phẩm */}
       <section id="products" className="scroll-mt-20 bg-white py-20 sm:py-24 lg:py-28">
         <div className="container">
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_2fr] lg:gap-16">
@@ -135,7 +135,7 @@ export default function Page() {
           </div>
           <ScrollReveal itemSelector="[data-product-card]" y={28} stagger={0.08}>
             <div className="mt-12 grid gap-5 sm:grid-cols-2">
-              {/* MeOS 365 — giải pháp tổng hợp, sắp ra mắt */}
+              {/* MeOS 365 - giải pháp tổng hợp, sắp ra mắt */}
               <Link
                 href="/contact?type=consultation"
                 data-product-card
@@ -186,7 +186,7 @@ export default function Page() {
         </div>
       </section>
 
-      {/* 05 — Kiến trúc hệ sinh thái */}
+      {/* 05 - Kiến trúc hệ sinh thái */}
       <section className="py-20 sm:py-24 lg:py-28" style={{ backgroundColor: "#F2F7FE" }}>
         <div className="container grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-20">
           <div>
@@ -203,7 +203,7 @@ export default function Page() {
             </Link>
           </div>
 
-          {/* Desktop: sơ đồ radial — MeOS ở trung tâm, 5 sản phẩm xung quanh */}
+          {/* Desktop: sơ đồ radial - MeOS ở trung tâm, 5 sản phẩm xung quanh */}
           <div className="relative mx-auto hidden aspect-square w-full max-w-[520px] lg:block">
             <div aria-hidden="true" className="absolute inset-[12%] rounded-full border border-dashed border-primary/20" />
             <div className="absolute left-1/2 top-1/2 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 items-center justify-center overflow-hidden rounded-2xl border border-border bg-white shadow-[0_20px_48px_-20px_rgba(13,35,70,0.35)]">
@@ -275,7 +275,7 @@ export default function Page() {
         </div>
       </section>
 
-      {/* 06 — Giải pháp theo nhu cầu */}
+      {/* 06 - Giải pháp theo nhu cầu */}
       <section className="bg-white py-20 sm:py-24 lg:py-28">
         <div className="container">
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_2fr] lg:gap-16">
@@ -308,7 +308,7 @@ export default function Page() {
         </div>
       </section>
 
-      {/* 07 — Trải nghiệm sản phẩm */}
+      {/* 07 - Trải nghiệm sản phẩm */}
       <section className="py-20 sm:py-24 lg:py-28" style={{ backgroundColor: "#F2F7FE" }}>
         <div className="container">
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_2fr] lg:gap-16">
@@ -334,7 +334,7 @@ export default function Page() {
         </div>
       </section>
 
-      {/* 08 — CTA cuối trang */}
+      {/* 08 - CTA cuối trang */}
       <section className="relative overflow-hidden py-24 text-white lg:py-32" style={{ backgroundColor: NAVY }}>
         <div
           aria-hidden="true"

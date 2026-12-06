@@ -17,7 +17,7 @@ Màu sắc chủ đạo sử dụng xanh navy, xanh dương MeOS và trắng. C�
 Trang nên ưu tiên typography rõ ràng, khoảng trắng rộng, hình ảnh giao diện phần mềm thực tế và các chuyển động nhẹ. Hạn chế hiệu ứng phát sáng, mô hình 3D phức tạp hoặc các hình minh họa công nghệ mang tính trang trí.
 II. SƠ ĐỒ BỐ CỤC TRANG TỔNG QUAN
 Tôi đề xuất trang gồm 8 khu vực chính theo hành trình trải nghiệm của khách hàng.
-01 — HERO BANNER
+01 - HERO BANNER
 MeOS – Giới thiệu hệ sinh thái
 Thông điệp chính • Nhận diện • Khám phá sản phẩm
 02
@@ -44,7 +44,7 @@ Tư vấn • Demo • Liên hệ
 Cấu trúc này tạo ra một luồng đọc tự nhiên: nhận biết thương hiệu → hiểu giá trị → khám phá sản phẩm → xem cách ứng dụng → đăng ký tư vấn.
 Sau đây là nội dung và bố cục chi tiết cho từng khu vực.
 III. NỘI DUNG HOÀN CHỈNH THEO TỪNG SECTION
-SECTION 01 — HERO BANNER
+SECTION 01 - HERO BANNER
 Mục tiêu: Định vị thương hiệu ngay trong 5 giây đầu
 Đây là khu vực đầu tiên khách hàng nhìn thấy. Tôi đề xuất sử dụng một câu thông điệp lớn, một đoạn mô tả ngắn và hai nút CTA.
 MeOS
@@ -63,7 +63,7 @@ Logo, headline, mô tả và CTA. Canh trái theo cùng một đường trục.
 Bên phải: Visual
 Biểu tượng Infinite O kết hợp các hình ảnh sản phẩm thật.
 Không cần đưa tất cả năm logo sản phẩm lên Hero. Logo MeOS phải là điểm nhận diện chính; hình sản phẩm chỉ đóng vai trò hỗ trợ.
-SECTION 02 — ABOUT MEOS
+SECTION 02 - ABOUT MEOS
 Mục tiêu: Giúp khách hàng hiểu MeOS là gì
 Heading đề xuất
 MeOS – Hệ sinh thái công nghệ dành cho doanh nghiệp hiện đại
@@ -81,7 +81,7 @@ Một định hướng thống nhất
 Phát triển các giải pháp phù hợp với từng bài toán và nhu cầu vận hành.
 Tìm hiểu về MeOS
 Khuyến nghị sử dụng một hình minh họa kiến trúc MeOS đơn giản, hoặc một ảnh tổng hợp có chọn lọc các giao diện sản phẩm. Không sử dụng hình robot, não AI hoặc các khối công nghệ trừu tượng.
-SECTION 03 — GIÁ TRỊ CỦA HỆ SINH THÁI
+SECTION 03 - GIÁ TRỊ CỦA HỆ SINH THÁI
 Mục tiêu: Trình bày lợi ích thay vì chỉ liệt kê tính năng
 Heading
 Công nghệ phù hợp cho từng nhu cầu. Một định hướng phát triển thống nhất.
@@ -96,7 +96,7 @@ Phát triển khả năng liên kết giữa các giải pháp trong hệ sinh t
 Sẵn sàng mở rộng
 Tiếp cận công nghệ theo nhu cầu hiện tại và kế hoạch phát triển.
 Lưu ý nội dung: Chỉ nên nói về định hướng kết nối ở cấp hệ sinh thái. Những tuyên bố như đồng bộ dữ liệu thời gian thực, đăng nhập một lần hoặc tích hợp toàn bộ sản phẩm chỉ nên đưa lên website khi đội Product xác nhận đã triển khai.
-SECTION 04 — KHÁM PHÁ HỆ SINH THÁI SẢN PHẨM
+SECTION 04 - KHÁM PHÁ HỆ SINH THÁI SẢN PHẨM
 Khu vực trọng tâm của toàn bộ trang
 Đây nên là khu vực được đầu tư thiết kế nhiều nhất sau Hero Banner, bởi khách hàng cần nhìn thấy MeOS đang cung cấp những gì.
 Heading
@@ -129,7 +129,7 @@ Bố cục minh họa. Khi triển khai, thay các icon biểu trưng bằng log
 Trên desktop, sử dụng một card MeOS 365 có chiều ngang lớn ở hàng đầu, sau đó là hai hàng với mỗi hàng hai card sản phẩm. Cách này phù hợp khi muốn thể hiện MeOS 365 là bộ giải pháp tổng hợp. Nếu các sản phẩm có vai trò ngang nhau, có thể sử dụng lưới card đồng đều.
 Mỗi card nên có logo chính thức, tên sản phẩm, một câu mô tả và một nút “Tìm hiểu giải pháp”. Không hiển thị quá nhiều tính năng hoặc đoạn văn dài.
 Trên điện thoại, các card được chuyển sang một cột để đảm bảo dễ đọc và thao tác.
-SECTION 05 — ONE ECOSYSTEM
+SECTION 05 - ONE ECOSYSTEM
 Mục tiêu: Thể hiện tư duy nền tảng thay vì các sản phẩm rời rạc
 Heading
 Nhiều giải pháp. Một hệ sinh thái công nghệ.
@@ -148,8 +148,8 @@ Sơ đồ danh mục hệ sinh thái. Không thể hiện các tích hợp kỹ 
 Cách trình bày
 Tôi đề xuất một sơ đồ trung tâm là MeOS, các sản phẩm xuất hiện xung quanh với màu nhận diện riêng.
 Không cần sử dụng hàng chục đường nối hay hiệu ứng chuyển động phức tạp. Mục đích của section này là làm rõ kiến trúc thương hiệu.
-Nút CTA: Tìm hiểu nền tảng MeOS — dẫn đến trang giải thích kiến trúc và năng lực kết nối.
-SECTION 06 — GIẢI PHÁP THEO NHU CẦU DOANH NGHIỆP
+Nút CTA: Tìm hiểu nền tảng MeOS - dẫn đến trang giải thích kiến trúc và năng lực kết nối.
+SECTION 06 - GIẢI PHÁP THEO NHU CẦU DOANH NGHIỆP
 Mục tiêu: Giúp khách hàng tự tìm đúng giải pháp
 Đây là section rất hữu ích bởi nhiều khách hàng chưa biết tên sản phẩm nào của MeOS phù hợp với nhu cầu của mình.
 Heading
@@ -168,7 +168,7 @@ Tìm hiểu giải pháp quản trị và tổ chức hoạt động vận hành
 Xem nội dung giải pháp
 Đây là bản tương tác minh họa. Khi triển khai website thật, nút trong phần này cần chuyển trực tiếp đến URL trang sản phẩm tương ứng.
 Nếu muốn tối giản hơn, section có thể sử dụng năm hàng ngang với câu hỏi ở bên trái và tên giải pháp ở bên phải.
-SECTION 07 — TRẢI NGHIỆM SẢN PHẨM MEOS
+SECTION 07 - TRẢI NGHIỆM SẢN PHẨM MEOS
 Mục tiêu: Biến các mô tả thành trải nghiệm có thể kiểm chứng
 Một website công nghệ cần giúp khách hàng nhìn thấy giao diện và cách sản phẩm hoạt động, thay vì chỉ đọc những lời giới thiệu.
 Heading
@@ -186,7 +186,7 @@ Hướng triển khai
 Nếu chưa có video demo, có thể thay bằng thư viện screenshot hoặc hình ảnh luồng sử dụng thực tế.
 Không nên sử dụng những dashboard giả lập với số liệu doanh thu, số khách hàng hoặc tỷ lệ tăng trưởng được tạo ngẫu nhiên như thể đó là dữ liệu thật.
 Nếu sản phẩm chưa sẵn sàng demo, thay nút thành “Đăng ký nhận thông tin” hoặc “Liên hệ tìm hiểu sản phẩm”.
-SECTION 08 — FINAL CTA
+SECTION 08 - FINAL CTA
 Mục tiêu: Chuyển đổi khách truy cập thành khách hàng tiềm năng
 Section cuối cùng cần cực kỳ đơn giản. Không sử dụng quá nhiều lựa chọn khiến khách hàng phân vân.
 Bắt đầu hành trình chuyển đổi số cùng MeOS.
@@ -195,7 +195,7 @@ Khám phá giải pháp dành cho bạn
 Kết nối với đội ngũ MeU Solutions để trao đổi về nhu cầu và phương án triển khai.
 Nhận tư vấn giải pháp
 Khám phá sản phẩm MeOS
-MeOS — Developed by MeU Solutions
+MeOS - Developed by MeU Solutions
 Khi triển khai thực tế, CTA chính cần liên kết đến biểu mẫu tư vấn. Biểu mẫu chỉ nên yêu cầu những thông tin cần thiết như tên người liên hệ, doanh nghiệp, thông tin liên hệ và nhu cầu quan tâm.
 IV. ĐỊNH HƯỚNG THIẾT KẾ UI/UX TOÀN TRANG
 Để đội thiết kế có thể triển khai đồng nhất, tôi đề xuất một bộ nguyên tắc trực quan cho trang MeOS.

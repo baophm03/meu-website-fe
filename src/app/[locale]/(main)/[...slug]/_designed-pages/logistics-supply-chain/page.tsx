@@ -10,7 +10,7 @@ import { PageHero, Section, SectionHead, displayHeading, label } from "../_compo
 import { IndustryCaseStudies, IndustryDeploySection } from "../_components/industry-sections";
 
 /**
- * IndustriesLogisticsSupplyChainPage — "dark ops" layout: bento challenge
+ * IndustriesLogisticsSupplyChainPage - "dark ops" layout: bento challenge
  * cards on a dark band, zigzag image/text deliverables, capability strip.
  * Content lives in `pages.industries.logistics`.
  */

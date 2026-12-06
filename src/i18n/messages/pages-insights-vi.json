@@ -5,7 +5,7 @@
         "eyebrow": "Insights",
         "heading1": "Ý tưởng cho các nhà lãnh đạo",
         "heading2": "kiến tạo tương lai",
-        "summary": "Góc nhìn thực tế cho nhà lãnh đạo ra quyết định công nghệ — ghi chép thực địa, framework và báo cáo từ công việc chúng tôi làm với khách hàng mỗi ngày.",
+        "summary": "Góc nhìn thực tế cho nhà lãnh đạo ra quyết định công nghệ - ghi chép thực địa, framework và báo cáo từ công việc chúng tôi làm với khách hàng mỗi ngày.",
         "primaryButton": "Liên hệ ngay với MeU",
         "secondaryButton": "Duyệt theo danh mục"
       },
@@ -29,7 +29,7 @@
         "heading": "Tìm góc nhìn bạn cần",
         "summary": "Sáu danh mục bao phủ các quyết định công nghệ mà nhà lãnh đạo quay lại nhiều nhất.",
         "cat1Title": "AI & Tự động hóa",
-        "cat1Desc": "Nơi trí tuệ phù hợp trong workflow — và nơi chưa phù hợp.",
+        "cat1Desc": "Nơi trí tuệ phù hợp trong workflow - và nơi chưa phù hợp.",
         "cat2Title": "Chuyển đổi số",
         "cat2Desc": "Từ tham vọng chiến lược đến lộ trình tuần tự và thay đổi đo lường được.",
         "cat3Title": "Công nghệ doanh nghiệp",
@@ -54,7 +54,7 @@
           "eyebrow": "Insights · AI & Tự động hóa",
           "heading1": "Trí tuệ bên trong",
           "heading2": "workflow",
-          "summary": "Nơi AI tạo giá trị thực trước khi tạo tiếng ồn — ghi chép thực địa và framework cho nhà lãnh đạo chọn workflow đã sẵn sàng cho tự động hóa thông minh.",
+          "summary": "Nơi AI tạo giá trị thực trước khi tạo tiếng ồn - ghi chép thực địa và framework cho nhà lãnh đạo chọn workflow đã sẵn sàng cho tự động hóa thông minh.",
           "primaryButton": "Liên hệ ngay với MeU",
           "secondaryButton": "Đánh giá một use case AI"
         },
@@ -107,7 +107,7 @@
         "featured": {
           "eyebrow": "Nổi bật",
           "heading": "Chuyển đổi đi vào công việc hàng ngày",
-          "summary": "Góc nhìn về việc giữ chiến lược, bàn giao và tiếp nhận kết nối — để thay đổi thể hiện trong vận hành, không chỉ trong slide.",
+          "summary": "Góc nhìn về việc giữ chiến lược, bàn giao và tiếp nhận kết nối - để thay đổi thể hiện trong vận hành, không chỉ trong slide.",
           "card1Meta": "Hướng dẫn · 11 phút",
           "card1Title": "Từ lộ trình chuyển đổi đến phần mềm hoạt động",
           "card1Desc": "Cách đội ngũ lãnh đạo giữ chiến lược, bàn giao và tiếp nhận kết nối với nhau.",
@@ -122,7 +122,7 @@
         "topics": {
           "eyebrow": "Chủ đề chúng tôi đề cập",
           "heading": "Những quyết định giữ chuyển đổi đúng tiến độ",
-          "summary": "Nơi các chương trình chuyển đổi đình trệ — và các thực tiễn giữ chúng tiến lên.",
+          "summary": "Nơi các chương trình chuyển đổi đình trệ - và các thực tiễn giữ chúng tiến lên.",
           "item1Title": "Tuần tự hóa lộ trình",
           "item1Desc": "Sắp xếp sáng kiến để mỗi cái mở khóa cho cái tiếp theo mà không đóng băng doanh nghiệp.",
           "item2Title": "Hiện đại hóa nền tảng",
@@ -161,14 +161,14 @@
           "card2Title": "Một bộ dữ liệu đã đối chiếu, nhiều dashboard",
           "card2Desc": "Cách một lớp dữ liệu chung được quản trị giữ báo cáo nhất quán trên toàn vận hành.",
           "card3Meta": "Ghi chép thực địa · 8 phút",
-          "card3Title": "Khi nào nên hiện đại hóa lõi legacy — và khi nào không",
+          "card3Title": "Khi nào nên hiện đại hóa lõi legacy - và khi nào không",
           "card3Desc": "Một framework quyết định để tuần tự hóa hiện đại hóa legacy theo rủi ro và giá trị.",
           "readMore": "Đọc thêm"
         },
         "topics": {
           "eyebrow": "Chủ đề chúng tôi đề cập",
           "heading": "Kỹ thuật xương sống của doanh nghiệp",
-          "summary": "Những quyết định kỹ thuật cộng dồn — tốt hoặc xấu — qua nhiều năm.",
+          "summary": "Những quyết định kỹ thuật cộng dồn - tốt hoặc xấu - qua nhiều năm.",
           "item1Title": "Tích hợp hệ thống",
           "item1Desc": "API, sự kiện và đối chiếu hàng loạt giữ hệ thống đồng bộ.",
           "item2Title": "Kiến trúc dữ liệu",
@@ -182,7 +182,7 @@
           "eyebrow": "Review kiến trúc",
           "heading1": "Kiểm tra sức chịu",
           "heading2": "kiến trúc của bạn",
-          "description": "Mang đến cho chúng tôi kiến trúc hiện tại và thay đổi bạn cần hấp thụ. Chúng tôi sẽ xác định nơi nó sẽ cong — và nơi nó sẽ gãy.",
+          "description": "Mang đến cho chúng tôi kiến trúc hiện tại và thay đổi bạn cần hấp thụ. Chúng tôi sẽ xác định nơi nó sẽ cong - và nơi nó sẽ gãy.",
           "primaryButton": "Liên hệ ngay với MeU",
           "secondaryButton": "Khám phá năng lực"
         }
@@ -192,7 +192,7 @@
           "eyebrow": "Insights · Kỹ thuật phần mềm",
           "heading1": "Phần mềm bền vững,",
           "heading2": "xây quanh công việc thực tế",
-          "summary": "Cách chúng tôi thiết kế, xây và vận hành phần mềm giữ được tính hữu dụng — từ thiết kế sản phẩm và UI/UX đến kỹ thuật chất lượng và dịch vụ quản lý.",
+          "summary": "Cách chúng tôi thiết kế, xây và vận hành phần mềm giữ được tính hữu dụng - từ thiết kế sản phẩm và UI/UX đến kỹ thuật chất lượng và dịch vụ quản lý.",
           "primaryButton": "Liên hệ ngay với MeU",
           "secondaryButton": "Khám phá năng lực"
         },
@@ -228,7 +228,7 @@
           "eyebrow": "Xây cùng chúng tôi",
           "heading1": "Mang đến sản phẩm",
           "heading2": "bạn cần bàn giao",
-          "description": "Hãy cho chúng tôi biết bạn cần xây gì. Chúng tôi mang đến thiết kế, kỹ thuật và thực tiễn chất lượng để bàn giao — và vận hành sau đó.",
+          "description": "Hãy cho chúng tôi biết bạn cần xây gì. Chúng tôi mang đến thiết kế, kỹ thuật và thực tiễn chất lượng để bàn giao - và vận hành sau đó.",
           "primaryButton": "Liên hệ ngay với MeU",
           "secondaryButton": "Khám phá năng lực"
         }
@@ -238,7 +238,7 @@
           "eyebrow": "Insights · Ngành",
           "heading1": "Chiều sâu chuyên ngành",
           "heading2": "bạn có thể xây trên",
-          "summary": "Góc nhìn theo ngành từ kinh nghiệm bàn giao — y tế, logistics, bán lẻ, khoa học sự sống, giáo dục và hiệp hội.",
+          "summary": "Góc nhìn theo ngành từ kinh nghiệm bàn giao - y tế, logistics, bán lẻ, khoa học sự sống, giáo dục và hiệp hội.",
           "primaryButton": "Liên hệ ngay với MeU",
           "secondaryButton": "Khám phá ngành"
         },
@@ -284,7 +284,7 @@
           "eyebrow": "Insights · Báo cáo",
           "heading1": "Báo cáo & whitepaper",
           "heading2": "cho nhà lãnh đạo công nghệ",
-          "summary": "Nghiên cứu có cấu trúc và framework sẵn sàng — những artifact chúng tôi dùng với khách hàng để đồng bộ lãnh đạo trước khi cam kết bàn giao.",
+          "summary": "Nghiên cứu có cấu trúc và framework sẵn sàng - những artifact chúng tôi dùng với khách hàng để đồng bộ lãnh đạo trước khi cam kết bàn giao.",
           "primaryButton": "Liên hệ ngay với MeU",
           "secondaryButton": "Duyệt tất cả insights"
         },
@@ -297,7 +297,7 @@
           "card1Desc": "Những câu hỏi lãnh đạo nên trả lời trước khi xanh đèn xây nền tảng.",
           "card2Meta": "Whitepaper · 18 trang",
           "card2Title": "AI governance cho khối lượng công việc vận hành",
-          "card2Desc": "Một mô hình governance cho AI tiếp xúc vận hành hàng ngày — truy vết, review và xử lý ngoại lệ.",
+          "card2Desc": "Một mô hình governance cho AI tiếp xúc vận hành hàng ngày - truy vết, review và xử lý ngoại lệ.",
           "card3Meta": "Báo cáo · 16 trang",
           "card3Title": "Pattern kiến trúc tích hợp có thể mở rộng",
           "card3Desc": "API, sự kiện và đối chiếu hàng loạt so sánh với bằng chứng bàn giao thực tế.",
@@ -330,7 +330,7 @@
           "eyebrow": "Insights · Tin tức & Sự kiện",
           "heading1": "Điều đang diễn ra",
           "heading2": "tại MeU",
-          "summary": "Tin tức công ty, đối tác, sự kiện và thông báo — những cập nhật vận hành mà nhà lãnh đạo hỏi chúng tôi.",
+          "summary": "Tin tức công ty, đối tác, sự kiện và thông báo - những cập nhật vận hành mà nhà lãnh đạo hỏi chúng tôi.",
           "primaryButton": "Liên hệ ngay với MeU",
           "secondaryButton": "Xem thành công khách hàng"
         },
@@ -410,7 +410,7 @@
     "jobDetail": {
       "deadline": "Hạn nộp",
       "applyNow": "Ứng tuyển ngay",
-      "applyHint": "Gửi CV kèm portfolio/GitHub — đội tuyển dụng sẽ phản hồi trong 3-5 ngày làm việc.",
+      "applyHint": "Gửi CV kèm portfolio/GitHub - đội tuyển dụng sẽ phản hồi trong 3-5 ngày làm việc.",
       "apply": "Ứng tuyển",
       "otherRoles": "Vị trí đang mở khác",
       "allRoles": "Xem tất cả vị trí"

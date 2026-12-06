@@ -7,7 +7,7 @@ import { Reveal } from "@/components/shared/reveal";
 import type { ReactNode } from "react";
 
 /**
- * Job-posting detail — jobs are their own CMS entity (`jobs` table), resolved
+ * Job-posting detail - jobs are their own CMS entity (`jobs` table), resolved
  * by slug in the catch-all route. Layout mirrors real careers pages:
  * department badge + meta chips, a wide JD column and a sticky apply sidebar.
  */
@@ -156,7 +156,7 @@ function Section({ id,
     className?: string;
     children: ReactNode;
     labelledBy?: string;
-  }) { // All variants render transparent dark — the shared ambient backdrop
+  }) { // All variants render transparent dark - the shared ambient backdrop
   // on the (main) layout carries the visual field across every page.
   return (
     <section id={id} aria-labelledby={labelledBy} data-variant={variant} className={cn("scroll-mt-20 py-16 sm:py-24 lg:py-[128px]", variant === "light" ? "text-foreground" : "text-white", className)}>

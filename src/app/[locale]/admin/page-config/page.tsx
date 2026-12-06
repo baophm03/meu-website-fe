@@ -24,7 +24,7 @@ import {
 
 const PATH_PATTERN = /^\/[a-zA-Z0-9\-_.~]*$/;
 
-// Mỗi trang độc lập — path chỉ lưu segment cuối, vị trí cấu hình ở header/footer
+// Mỗi trang độc lập - path chỉ lưu segment cuối, vị trí cấu hình ở header/footer
 const toLeafPath = (value: string): string => {
 	const segments = value.trim().split("/").filter(Boolean);
 	return `/${segments.pop() ?? ""}`;

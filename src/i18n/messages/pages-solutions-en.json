@@ -5,7 +5,7 @@
         "eyebrow": "What we do",
         "heading1": "Business solutions",
         "heading2": "Technology that moves them",
-        "summary": "We partner with ambitious organizations across three connected practice areas — from business design to engineering to talent — so every solution has a clear purpose and a practical route into daily work.",
+        "summary": "We partner with ambitious organizations across three connected practice areas - from business design to engineering to talent - so every solution has a clear purpose and a practical route into daily work.",
         "primaryButton": "Contact MeU",
         "secondaryButton": "Explore capabilities"
       },
@@ -38,7 +38,7 @@
         "eyebrow": "Technology Capabilities",
         "heading1": "Engineered to work",
         "heading2": "Built to stay useful",
-        "copy": "The engineering depth to design, build, integrate, test and operate — connected end to end under one accountable team.",
+        "copy": "The engineering depth to design, build, integrate, test and operate - connected end to end under one accountable team.",
         "categoryLetter": "B",
         "categoryTitle": "Technology Capabilities",
         "categoryCount": "08 practices",
@@ -84,7 +84,7 @@
         "hero": {
           "eyebrow": "Business solutions",
           "heading": "Comprehensive Digital Transformation",
-          "summary": "Digital transformation from the inside out — digitizing operations, commerce and data so every touchpoint in the enterprise becomes part of one digital system.",
+          "summary": "Digital transformation from the inside out - digitizing operations, commerce and data so every touchpoint in the enterprise becomes part of one digital system.",
           "secondaryButton": "All solutions"
         },
         "whatWeDo": {
@@ -196,7 +196,7 @@
         "hero": {
           "eyebrow": "Business solutions",
           "heading": "Enterprise Management",
-          "summary": "Unify operations, data and decisions on one system — connecting every activity into a continuous management process.",
+          "summary": "Unify operations, data and decisions on one system - connecting every activity into a continuous management process.",
           "secondaryButton": "All solutions"
         },
         "whatWeDo": {
@@ -215,7 +215,7 @@
         "approach": {
           "eyebrow": "Our approach",
           "heading": "Start from how your enterprise actually runs",
-          "summary": "A management system must be built on real processes — not on an imposed, ready-made model.",
+          "summary": "A management system must be built on real processes - not on an imposed, ready-made model.",
           "step1Label": "Discovery",
           "step1Desc": "Identify how the enterprise operates, related departments, bottlenecks and scattered data.",
           "step2Label": "Standardization",
@@ -228,7 +228,7 @@
         "outcomes": {
           "eyebrow": "What you get",
           "heading": "One management system, many synchronized activities",
-          "summary": "Effective management is not about having more software — it is about connecting data and operations on one unified system.",
+          "summary": "Effective management is not about having more software - it is about connecting data and operations on one unified system.",
           "outcome1Title": "Centralized management",
           "outcome1Desc": "Information, work, processes and data are managed clearly by department and role.",
           "outcome2Title": "Unified data",
@@ -424,7 +424,7 @@
         "hero": {
           "eyebrow": "Business solutions",
           "heading": "Custom Software Solutions",
-          "summary": "Software built around your enterprise's own problem — from analysis and design to multi-platform development and integration with existing systems.",
+          "summary": "Software built around your enterprise's own problem - from analysis and design to multi-platform development and integration with existing systems.",
           "secondaryButton": "All solutions"
         },
         "whatWeDo": {
@@ -443,7 +443,7 @@
         "approach": {
           "eyebrow": "Our approach",
           "heading": "From real requirements to software that runs",
-          "summary": "We do not start from a ready-made feature set — we start from how your enterprise operates and the problem to solve.",
+          "summary": "We do not start from a ready-made feature set - we start from how your enterprise operates and the problem to solve.",
           "step1Label": "Discovery",
           "step1Desc": "Learn the processes, users, data and specific requirements of the enterprise.",
           "step2Label": "Specification & design",
@@ -458,7 +458,7 @@
           "heading": "Software that fits how your enterprise operates",
           "summary": "The value of custom software is solving the right problem and adapting as the enterprise changes.",
           "outcome1Title": "True to real processes",
-          "outcome1Desc": "The system is built around how you operate — not the other way around.",
+          "outcome1Desc": "The system is built around how you operate - not the other way around.",
           "outcome2Title": "In control of features",
           "outcome2Desc": "Decide which functions matter and develop more as new needs appear.",
           "outcome3Title": "Connected data",
@@ -1190,13 +1190,13 @@
         "hero": {
           "eyebrow": "Business solutions",
           "heading": "Website Operations & Management",
-          "summary": "Turn your website into part of the business — not just a showcase, but a platform serving customers, sales and operations.",
+          "summary": "Turn your website into part of the business - not just a showcase, but a platform serving customers, sales and operations.",
           "secondaryButton": "All solutions"
         },
         "whatWeDo": {
           "eyebrow": "Scope of management",
           "heading": "Turn your website into part of the business",
-          "summary": "A website is not only where the enterprise introduces itself — it can become a platform serving customers, sales and operations.",
+          "summary": "A website is not only where the enterprise introduces itself - it can become a platform serving customers, sales and operations.",
           "item1Title": "Content management",
           "item1Desc": "Keep company information, products, services, articles and all required content on the website up to date.",
           "item2Title": "Product & service management",
@@ -1244,7 +1244,7 @@
         "hero": {
           "eyebrow": "Solutions",
           "heading": "AI Application Consulting",
-          "summary": "Partnering with businesses to identify, design and deploy the right AI applications — from problem assessment and model selection to real-world operations.",
+          "summary": "Partnering with businesses to identify, design and deploy the right AI applications - from problem assessment and model selection to real-world operations.",
           "secondaryButton": "All solutions"
         },
         "whatWeDo": {
@@ -1263,7 +1263,7 @@
         "approach": {
           "eyebrow": "How we deliver",
           "heading": "From small problems to AI in production",
-          "summary": "AI is introduced on a validation roadmap — starting where value is clearest.",
+          "summary": "AI is introduced on a validation roadmap - starting where value is clearest.",
           "step1Label": "Assess",
           "step1Desc": "Survey processes, data and goals to pinpoint problems suited to AI.",
           "step2Label": "Pilot",

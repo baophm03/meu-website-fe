@@ -153,7 +153,7 @@ export default function AdminFooterPage() {
                   <TableCell className="py-3 text-center text-sm text-gray-500">
                     {item.updated_at
                       ? new Date(item.updated_at).toLocaleDateString("vi-VN")
-                      : "—"}
+                      : "-"}
                   </TableCell>
                   <TableCell className="py-3 text-center">
                     <AdminRowActions

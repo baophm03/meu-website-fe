@@ -2,7 +2,7 @@ import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
- * AbstractPanel — a brand-consistent graphic used in place of a photo when no
+ * AbstractPanel - a brand-consistent graphic used in place of a photo when no
  * suitable, on-brand, trademark-free image is available (e.g. mismatched
  * stock photography, third-party product screenshots/logos). Fills its
  * relative parent the same way `<SafeImage fill />` would.

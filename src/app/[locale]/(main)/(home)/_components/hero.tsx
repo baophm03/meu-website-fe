@@ -2,7 +2,7 @@
 
 import { Link } from "@/i18n/navigation";
 import { SafeImage } from "@/components/shared/safe-image";
-import { useRef, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, EffectFade, Pagination } from "swiper/modules";
@@ -60,7 +60,6 @@ export function Hero({ slides }: HeroProps) {
   const t = useTranslations("home.hero");
 
   const [activeIndex, setActiveIndex] = useState(0);
-  const progressRef = useRef<HTMLDivElement>(null);
   const [reduceMotion] = useState(
     () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
@@ -76,7 +75,6 @@ export function Hero({ slides }: HeroProps) {
         autoplay={reduceMotion ? false : { delay: 5500, disableOnInteraction: false, pauseOnMouseEnter: true }}
         pagination={{ el: ".hero-pagination", clickable: true }}
         onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
-        onAutoplayTimeLeft={(_, _time, progress) => { progressRef.current?.style.setProperty("transform", `scaleX(${1 - progress})`); }}
         className="h-full"
       >
         {slides.map((slide, index) => (
@@ -156,13 +154,6 @@ export function Hero({ slides }: HeroProps) {
           {String(slides.length).padStart(2, "0")}
         </span>
       </div>
-
-      {/* Autoplay progress line */}
-      {!reduceMotion && (
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 z-10 h-[2px] bg-white/10">
-          <div ref={progressRef} className="h-full w-full origin-left scale-x-0 bg-[linear-gradient(90deg,#4d6bfe,#00f0ff)]" />
-        </div>
-      )}
     </section>
   );
 }

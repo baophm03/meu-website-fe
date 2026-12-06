@@ -28,7 +28,7 @@
       "approach": {
         "eyebrow": "How products ship",
         "heading": "Standard core. Configured to fit",
-        "summary": "Every product starts from a proven core, then gets configured to your operating model — not rebuilt from scratch.",
+        "summary": "Every product starts from a proven core, then gets configured to your operating model - not rebuilt from scratch.",
         "step1Label": "01",
         "step1Title": "Standard core",
         "step1Desc": "A shared architecture, data model and integration layer proven across deployments.",
@@ -55,14 +55,14 @@
           "eyebrow": "Products · Enterprise",
           "heading1": "Enterprise operations",
           "heading2": "on one platform",
-          "summary": "Modular business software shaped to each operating model — from workflow and CRM to analytics and membership — on a shared data layer.",
+          "summary": "Modular business software shaped to each operating model - from workflow and CRM to analytics and membership - on a shared data layer.",
           "primaryButton": "Request a demo",
           "secondaryButton": "Contact MeU"
         },
         "modules": {
           "eyebrow": "Modules",
           "heading": "Four modules. One source of truth",
-          "summary": "Start with the module that solves your most pressing gap. Add the rest when you are ready — they share the same data and the same rules.",
+          "summary": "Start with the module that solves your most pressing gap. Add the rest when you are ready - they share the same data and the same rules.",
           "exploreLabel": "Explore module"
         },
         "mod1": {
@@ -76,7 +76,7 @@
         "mod2": {
           "label": "CRM",
           "title": "Customer relationship management",
-          "desc": "A unified view of every customer, lead and account — connected to workflow, billing and fulfillment.",
+          "desc": "A unified view of every customer, lead and account - connected to workflow, billing and fulfillment.",
           "point1": "360-degree customer view",
           "point2": "Pipeline and opportunity tracking",
           "point3": "Integrated with workflow and billing"
@@ -84,7 +84,7 @@
         "mod3": {
           "label": "Analytics",
           "title": "Operational analytics",
-          "desc": "One reconciled dataset across the operation — dashboards, reports and exports your teams can trust.",
+          "desc": "One reconciled dataset across the operation - dashboards, reports and exports your teams can trust.",
           "point1": "Reconciled operational data",
           "point2": "Role-based dashboards",
           "point3": "Scheduled exports and alerts"
@@ -92,7 +92,7 @@
         "mod4": {
           "label": "Membership",
           "title": "Membership management",
-          "desc": "Lifecycle management for members, subscriptions and benefits — with self-service portals and automated renewals.",
+          "desc": "Lifecycle management for members, subscriptions and benefits - with self-service portals and automated renewals.",
           "point1": "Member lifecycle automation",
           "point2": "Self-service portal",
           "point3": "Subscription and renewal engine"
@@ -124,7 +124,7 @@
           "eyebrow": "Products · AI",
           "heading1": "AI platforms with",
           "heading2": "human control built in",
-          "summary": "Document intelligence, operational copilots and decision automation — each with context, controls and human judgment designed into the system.",
+          "summary": "Document intelligence, operational copilots and decision automation - each with context, controls and human judgment designed into the system.",
           "primaryButton": "Request a demo",
           "secondaryButton": "Contact MeU"
         },
@@ -137,7 +137,7 @@
         "plat1": {
           "label": "Document intelligence",
           "title": "Document intelligence",
-          "desc": "Extract, classify and validate data from invoices, contracts, claims and forms — with confidence thresholds and reviewer workflows.",
+          "desc": "Extract, classify and validate data from invoices, contracts, claims and forms - with confidence thresholds and reviewer workflows.",
           "point1": "Extraction with confidence scoring",
           "point2": "Human review queue for low-confidence",
           "point3": "Validated output to your systems"
@@ -145,7 +145,7 @@
         "plat2": {
           "label": "Copilots",
           "title": "Operational copilots",
-          "desc": "Assistants embedded in your workflows that draft, summarize and recommend — so your teams move faster without losing control.",
+          "desc": "Assistants embedded in your workflows that draft, summarize and recommend - so your teams move faster without losing control.",
           "point1": "Context-aware drafting and summarization",
           "point2": "Recommendations with source citations",
           "point3": "Human approval before any action"
@@ -153,7 +153,7 @@
         "plat3": {
           "label": "Decision automation",
           "title": "Decision automation",
-          "desc": "Apply rules and models to defined business decisions — routing, approval, prioritization — with full traceability and exception handling.",
+          "desc": "Apply rules and models to defined business decisions - routing, approval, prioritization - with full traceability and exception handling.",
           "point1": "Rules and model orchestration",
           "point2": "Exception routing to humans",
           "point3": "Full decision audit trail"
@@ -185,7 +185,7 @@
           "eyebrow": "Products · Commerce",
           "heading1": "Commerce platforms",
           "heading2": "that scale with you",
-          "summary": "Omnichannel selling, POS, inventory and fulfillment connected end to end — so every channel sees the same stock, price and order.",
+          "summary": "Omnichannel selling, POS, inventory and fulfillment connected end to end - so every channel sees the same stock, price and order.",
           "primaryButton": "Request a demo",
           "secondaryButton": "Contact MeU"
         },
@@ -198,7 +198,7 @@
         "plat1": {
           "label": "Omnichannel",
           "title": "Omnichannel storefront",
-          "desc": "Web, mobile and marketplace selling from one catalog — with consistent pricing, promotions and customer profiles.",
+          "desc": "Web, mobile and marketplace selling from one catalog - with consistent pricing, promotions and customer profiles.",
           "point1": "Unified catalog across channels",
           "point2": "Consistent pricing and promotions",
           "point3": "Shared customer profiles"
@@ -206,7 +206,7 @@
         "plat2": {
           "label": "POS",
           "title": "Point of sale",
-          "desc": "In-store checkout that syncs with online inventory in real time — no overselling, no end-of-day reconciliation.",
+          "desc": "In-store checkout that syncs with online inventory in real time - no overselling, no end-of-day reconciliation.",
           "point1": "Real-time inventory sync",
           "point2": "Offline mode with auto-reconciliation",
           "point3": "Integrated loyalty and returns"
@@ -214,7 +214,7 @@
         "plat3": {
           "label": "Inventory",
           "title": "Inventory management",
-          "desc": "Multi-warehouse stock visibility, demand forecasting and automated reorder points — across every channel.",
+          "desc": "Multi-warehouse stock visibility, demand forecasting and automated reorder points - across every channel.",
           "point1": "Multi-warehouse stock visibility",
           "point2": "Demand-based reorder points",
           "point3": "Channel-aware allocation"
@@ -222,7 +222,7 @@
         "plat4": {
           "label": "Fulfillment",
           "title": "Order fulfillment",
-          "desc": "Pick, pack and ship workflows with carrier integration, tracking and returns — connected to inventory and POS.",
+          "desc": "Pick, pack and ship workflows with carrier integration, tracking and returns - connected to inventory and POS.",
           "point1": "Carrier integration and rate shopping",
           "point2": "Pick, pack and ship workflows",
           "point3": "Returns and reverse logistics"
@@ -254,7 +254,7 @@
           "eyebrow": "Products · Industry",
           "heading1": "Industry-specific platforms",
           "heading2": "with real domain depth",
-          "summary": "Pre-built domain modules for healthcare, logistics and education — shaped by delivery experience, not generic templates.",
+          "summary": "Pre-built domain modules for healthcare, logistics and education - shaped by delivery experience, not generic templates.",
           "primaryButton": "Request a demo",
           "secondaryButton": "Contact MeU"
         },
@@ -275,7 +275,7 @@
         "plat2": {
           "label": "Logistics",
           "title": "Logistics visibility platform",
-          "desc": "Shipment and order visibility end to end — from booking to delivery — with exception management and carrier integration.",
+          "desc": "Shipment and order visibility end to end - from booking to delivery - with exception management and carrier integration.",
           "point1": "End-to-end shipment tracking",
           "point2": "Exception management and alerts",
           "point3": "Carrier and warehouse integration"
@@ -283,7 +283,7 @@
         "plat3": {
           "label": "Education",
           "title": "Education operations platform",
-          "desc": "Learner, instructor and admin journeys on one platform — enrollment, scheduling, content and reporting.",
+          "desc": "Learner, instructor and admin journeys on one platform - enrollment, scheduling, content and reporting.",
           "point1": "Enrollment and learner lifecycle",
           "point2": "Course scheduling and resource management",
           "point3": "Assessment, grading and reporting"
@@ -316,7 +316,7 @@
       },
       "meos": {
         "hero": {
-          "eyebrow": "MeOS — One Ecosystem. Infinite Possibilities",
+          "eyebrow": "MeOS - One Ecosystem. Infinite Possibilities",
           "heading": "One ecosystem. Unlimited possibilities",
           "summary": "A technology solution ecosystem developed by MeU Solutions, designed to help businesses manage, operate and grow in the digital era.",
           "primaryButton": "Explore the ecosystem",
@@ -324,7 +324,7 @@
         },
         "about": {
           "eyebrow": "What is MeOS?",
-          "heading": "MeOS — A technology ecosystem for the modern enterprise",
+          "heading": "MeOS - A technology ecosystem for the modern enterprise",
           "p1": "MeOS is a technology solution ecosystem researched and developed by MeU Solutions, built to help businesses solve real problems across management, operations, commerce and customer engagement.",
           "p2": "Through specialised solutions, MeOS makes it possible for businesses to choose the technology that fits their operating model and stage of growth.",
           "p3": "From e-commerce and omnichannel sales to mobile experiences and healthcare solutions, MeOS steadily builds a diverse technology portfolio oriented toward connection and expansion."
@@ -345,7 +345,7 @@
         "products": {
           "eyebrow": "Product portfolio",
           "heading": "Explore the MeOS solution ecosystem",
-          "summary": "MeOS solutions are developed around specific use cases — from e-commerce and multichannel sales to mobile experiences and specialised service digitisation.",
+          "summary": "MeOS solutions are developed around specific use cases - from e-commerce and multichannel sales to mobile experiences and specialised service digitisation.",
           "ecommerceDesc": "The e-commerce solution for building and running an online sales channel.",
           "ecommerceCta": "Explore Ecommerce",
           "miniappDesc": "The solution for building service experiences and customer engagement on Mini App.",
@@ -403,7 +403,7 @@
           "description": "Share your business needs. MeOS will help you find the right technology solution.",
           "primaryButton": "Get a consultation",
           "secondaryButton": "Explore MeOS products",
-          "credit": "MeOS — Developed by MeU Solutions."
+          "credit": "MeOS - Developed by MeU Solutions."
         }
       },
       "meosEcommerce": {
@@ -479,7 +479,7 @@
         },
         "faq": {
           "q1": "Which business models is MeOS Ecommerce for?",
-          "a1": "MeOS Ecommerce is for businesses building and running an online sales channel — from brick-and-mortar stores going online to purely online businesses.",
+          "a1": "MeOS Ecommerce is for businesses building and running an online sales channel - from brick-and-mortar stores going online to purely online businesses.",
           "q2": "Can we use our own domain and branding?",
           "a2": "The storefront is organised around your brand identity. Domain and customisation details will be discussed during the consultation.",
           "q3": "How does the system handle payments and shipping?",
@@ -492,7 +492,7 @@
         "hero": {
           "label": "MeOS Mini App | Service experiences on Mini App",
           "heading": "Connect customers. Convenient growth",
-          "summary": "MeOS Mini App builds service experiences and customer engagement on Mini App platforms — sales, loyalty, vouchers and affiliate in one direct touchpoint.",
+          "summary": "MeOS Mini App builds service experiences and customer engagement on Mini App platforms - sales, loyalty, vouchers and affiliate in one direct touchpoint.",
           "primaryButton": "Book a demo",
           "secondaryButton": "Explore features"
         },
@@ -501,7 +501,7 @@
           "heading": "Meet customers on the platforms they use every day",
           "summary": "Three common customer-reach problems and how MeOS Mini App approaches each one.",
           "item1Problem": "Hard-to-reach services",
-          "item1Value": "Mini App removes the installation barrier — customers use it right on familiar platforms.",
+          "item1Value": "Mini App removes the installation barrier - customers use it right on familiar platforms.",
           "item2Problem": "Fragmented engagement",
           "item2Value": "Fast, frequent engagement through notifications, loyalty and in-app utilities.",
           "item3Problem": "Manual customer care",

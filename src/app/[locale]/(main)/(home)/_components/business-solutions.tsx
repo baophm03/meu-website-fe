@@ -59,36 +59,38 @@ export function BusinessSolutions() {
         <ScrollReveal itemSelector="[data-solution-card]" y={40} stagger={0.15}>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {solutions.map((solution, index) => (
-              <SpotlightCard key={solution.title} data-solution-card className={index % 2 === 1 ? "lg:translate-y-12" : undefined}>
-                <Link
-                  href={solution.href}
-                  className={cn(primaryCard, "group flex min-h-[320px] flex-col justify-between p-7 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary-light lg:min-h-[400px]")}
-                >
-                  {/* Image as default state; description reveals on hover */}
-                  <Image
-                    src={solution.image}
-                    alt=""
-                    fill
-                    sizes="(min-width: 1024px) 20vw, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transform-none motion-reduce:transition-none"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-[linear-gradient(to_top,rgba(5,6,8,0.9)_0%,rgba(5,6,8,0.4)_55%,rgba(5,6,8,0.3)_100%)] transition-opacity duration-500 group-hover:opacity-90 motion-reduce:transition-none"
-                  />
+              <div key={solution.title} className={index % 2 === 1 ? "lg:translate-y-12" : undefined}>
+                <SpotlightCard data-solution-card className="h-full">
+                  <Link
+                    href={solution.href}
+                    className={cn(primaryCard, "group flex min-h-[320px] flex-col justify-between p-7 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary-light lg:min-h-[400px]")}
+                  >
+                    {/* Image as default state; description reveals on hover */}
+                    <Image
+                      src={solution.image}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1024px) 20vw, (min-width: 640px) 50vw, 100vw"
+                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transform-none motion-reduce:transition-none"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-[linear-gradient(to_top,rgba(5,6,8,0.9)_0%,rgba(5,6,8,0.4)_55%,rgba(5,6,8,0.3)_100%)] transition-opacity duration-500 group-hover:opacity-90 motion-reduce:transition-none"
+                    />
 
-                  <div className="relative flex items-start justify-end">
-                    <ChevronRight aria-hidden="true" className="h-5 w-5 text-white/35 transition-all group-hover:translate-x-1 group-hover:text-[#00f0ff] motion-reduce:transform-none" />
-                  </div>
-
-                  <div className="relative">
-                    <strong className="block text-[18px] font-medium leading-[1.3] text-white sm:text-[20px]">{solution.title}</strong>
-                    <div className="grid grid-rows-[0fr] opacity-0 transition-all duration-500 ease-out group-hover:grid-rows-[1fr] group-hover:opacity-100 motion-reduce:transition-none">
-                      <p className="overflow-hidden pt-3 text-[13px] leading-[1.6] text-white/70">{solution.desc}</p>
+                    <div className="relative flex items-start justify-end">
+                      <ChevronRight aria-hidden="true" className="h-5 w-5 text-white/35 transition-all group-hover:translate-x-1 group-hover:text-[#00f0ff] motion-reduce:transform-none" />
                     </div>
-                  </div>
-                </Link>
-              </SpotlightCard>
+
+                    <div className="relative">
+                      <strong className="block text-[18px] font-medium leading-[1.3] text-white sm:text-[20px]">{solution.title}</strong>
+                      <div className="grid grid-rows-[0fr] opacity-0 transition-all duration-500 ease-out group-hover:grid-rows-[1fr] group-hover:opacity-100 motion-reduce:transition-none">
+                        <p className="overflow-hidden pt-3 text-[13px] leading-[1.6] text-white/70">{solution.desc}</p>
+                      </div>
+                    </div>
+                  </Link>
+                </SpotlightCard>
+              </div>
             ))}
           </div>
         </ScrollReveal>

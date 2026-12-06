@@ -13,7 +13,7 @@ export type {
   PermissionKey,
 } from "@/lib/types/permissions";
 
-// Key nội bộ để so sánh trong Set — không phải format trao đổi với BE
+// Key nội bộ để so sánh trong Set - không phải format trao đổi với BE
 export const permKey = (module: string, action: string): PermissionKey =>
   `${module}:${action}`;
 

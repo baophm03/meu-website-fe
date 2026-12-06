@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import type { MockPost } from "@/mockdata/posts";
 
 /**
- * Industries-post detail template — same article structure as the news post
+ * Industries-post detail template - same article structure as the news post
  * detail (hero → body sections → related posts → CTA), routed via
  * ?type=industries and linked under /industries.
  */
@@ -27,7 +27,7 @@ export default function IndustryDetailPage({ post,
 
   return (
     <>
-      {/* Header — quiet editorial, same as case-studies */}
+      {/* Header - quiet editorial, same as case-studies */}
       <header className="container pb-10 pt-20 sm:pt-30">
         <div className="mx-auto max-w-[1020px]">
           {headerConfig ? (
@@ -67,7 +67,7 @@ export default function IndustryDetailPage({ post,
         </div>
       </div>
 
-      {/* Article body — single column, clean prose */}
+      {/* Article body - single column, clean prose */}
       <article className="container pb-16 pt-14">
         <div className="mx-auto max-w-[960px]">
           {post.sections.map((section, index) => (
@@ -97,7 +97,7 @@ export default function IndustryDetailPage({ post,
             </section>
           ))}
 
-          {/* Inline CTA — one quiet box */}
+          {/* Inline CTA - one quiet box */}
           <div className="mt-14 rounded-lg border border-border bg-muted/40 p-7 sm:p-8">
             <p className="text-[17px] font-semibold leading-[1.4] text-foreground">{t("sidebarCtaTitle")}</p>
             <Link
@@ -111,7 +111,7 @@ export default function IndustryDetailPage({ post,
         </div>
       </article>
 
-      {/* Related — minimal cards on a muted band */}
+      {/* Related - minimal cards on a muted band */}
       {related.length > 0 ? (
         <section className="border-t border-border bg-muted/30 py-16">
           <div className="container">
