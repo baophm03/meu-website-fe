@@ -5,7 +5,7 @@ import type { Post } from "@/api/models/post";
 import type { MockPost, MockPostSection } from "@/mockdata/posts";
 import { resolveCmsFileUrl } from "@/utils/file";
 
-/** API Post row — runtime includes the `thumbnail` relation not declared in swagger. */
+/** API Post row - runtime includes the `thumbnail` relation not declared in swagger. */
 export type PublicPost = Post & {
   thumbnail?: { id?: string; path?: string | null; original?: string | null; mime?: string | null } | null;
 };
@@ -124,7 +124,7 @@ const CASE_STUDY_CONFIG_PATHS = new Set([
 ]);
 
 /**
- * Fetch a post that is attached to a case-studies page config — used for the
+ * Fetch a post that is attached to a case-studies page config - used for the
  * `?type=case-studies` detail route so a regular post never renders with the
  * case-study template.
  */
@@ -184,7 +184,7 @@ export async function fetchPublicPostBySlug(
 
 /**
  * Fetch a post attached to a page config inside a path group (e.g. `/solutions`
- * or `/solutions-*`) — used for the `?type=solutions`/`?type=industries` detail
+ * or `/solutions-*`) - used for the `?type=solutions`/`?type=industries` detail
  * routes so a regular post never renders with a group template.
  */
 export async function fetchPublicPostInGroupBySlug(

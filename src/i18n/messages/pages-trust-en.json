@@ -4,20 +4,20 @@
       "hero": {
         "eyebrow": "Trust Center",
         "title": "How we protect your data, your privacy and your AI deployments",
-        "summary": "Trust is built into how we design, build and operate every system. This is the framework behind that commitment — security, privacy, data protection and responsible AI, under one accountable team.",
+        "summary": "Trust is built into how we design, build and operate every system. This is the framework behind that commitment - security, privacy, data protection and responsible AI, under one accountable team.",
         "primaryButton": "Contact MeU",
         "secondaryButton": "Read the security overview"
       },
       "overview": {
         "eyebrow": "Security overview",
         "heading": "Security is engineered in, not bolted on",
-        "summary": "Every engagement starts from a shared security baseline and adapts to the sensitivity of the work. We design controls into the architecture, the delivery process and the operating model — not as a final checklist.",
+        "summary": "Every engagement starts from a shared security baseline and adapts to the sensitivity of the work. We design controls into the architecture, the delivery process and the operating model - not as a final checklist.",
         "item1Title": "Secure by design",
         "item1Desc": "Threat modelling, least-privilege access and encrypted data flows are part of the architecture from day one.",
         "item2Title": "Separated environments",
         "item2Desc": "Development, staging and production stay isolated, with controlled promotion and full change traceability.",
         "item3Title": "Accountable operations",
-        "item3Desc": "Defined incident response, monitoring and access reviews — owned by a named team, not a generic mailbox.",
+        "item3Desc": "Defined incident response, monitoring and access reviews - owned by a named team, not a generic mailbox.",
         "item4Title": "Verified before launch",
         "item4Desc": "Quality engineering includes security and penetration testing before anything reaches a live environment."
       },
@@ -32,7 +32,7 @@
         "item3Title": "Contractual safeguards",
         "item3Desc": "NDAs, DPAs and defined processing terms are standard before any client data is handled.",
         "item4Title": "Continuous improvement",
-        "item4Desc": "Controls are reviewed on a schedule and after every incident — not once a year."
+        "item4Desc": "Controls are reviewed on a schedule and after every incident - not once a year."
       },
       "explore": {
         "eyebrow": "Explore the Trust Center",
@@ -51,7 +51,7 @@
         "eyebrow": "Have a trust question?",
         "heading1": "Ask us directly",
         "heading2": "We answer in writing",
-        "description": "Security, privacy, data protection or responsible AI — send the question and a senior MeU partner responds with a documented answer, not a sales reply.",
+        "description": "Security, privacy, data protection or responsible AI - send the question and a senior MeU partner responds with a documented answer, not a sales reply.",
         "primaryButton": "Contact the trust team",
         "secondaryButton": "Contact MeU"
       },
@@ -59,7 +59,7 @@
         "hero": {
           "eyebrow": "Trust Center · Security",
           "title": "Security engineered into architecture, delivery and operations",
-          "summary": "The controls, environments and practices that keep the systems we build and operate protected — from first commit to daily operation.",
+          "summary": "The controls, environments and practices that keep the systems we build and operate protected - from first commit to daily operation.",
           "primaryButton": "Contact MeU",
           "secondaryButton": "Read the privacy principles"
         },
@@ -70,7 +70,7 @@
           "item1Title": "Threat modelling",
           "item1Desc": "Each system is modelled against realistic threats before implementation, with mitigations tracked as delivery work.",
           "item2Title": "Least-privilege access",
-          "item2Desc": "Identities, roles and service accounts carry only the permissions the work requires — nothing broader.",
+          "item2Desc": "Identities, roles and service accounts carry only the permissions the work requires - nothing broader.",
           "item3Title": "Encryption everywhere",
           "item3Desc": "Data is encrypted in transit and at rest, with key management appropriate to the sensitivity of the workload.",
           "item4Title": "Secrets management",
@@ -87,7 +87,7 @@
           "item3Title": "Change traceability",
           "item3Desc": "Every production change links back to a ticket, a reviewer and a test result.",
           "item4Title": "Production access",
-          "item4Desc": "Production access is just-in-time, logged and reviewed — never standing access by default."
+          "item4Desc": "Production access is just-in-time, logged and reviewed - never standing access by default."
         },
         "operations": {
           "eyebrow": "Operations",
@@ -115,7 +115,7 @@
         "hero": {
           "eyebrow": "Trust Center · Privacy",
           "title": "Privacy treated as a design constraint, not a disclosure",
-          "summary": "How we collect, use, limit and protect personal data across the systems we build and operate — with the transparency to verify it.",
+          "summary": "How we collect, use, limit and protect personal data across the systems we build and operate - with the transparency to verify it.",
           "primaryButton": "Contact MeU",
           "secondaryButton": "Read the data protection framework"
         },
@@ -135,7 +135,7 @@
         "rights": {
           "eyebrow": "Data subject rights",
           "heading": "Rights you can exercise, with a clear route",
-          "summary": "Where the systems we operate process personal data, the individuals behind it have defined rights — and a documented way to exercise them.",
+          "summary": "Where the systems we operate process personal data, the individuals behind it have defined rights - and a documented way to exercise them.",
           "right1Title": "Access",
           "right1Desc": "Individuals can request a copy of the personal data a system holds about them.",
           "right2Title": "Correction",
@@ -158,18 +158,18 @@
         "hero": {
           "eyebrow": "Trust Center · Data Protection",
           "title": "Data handled, stored and retained under a defined framework",
-          "summary": "How client and personal data is classified, transferred, stored and retired across the systems we build and operate — agreed per engagement and enforced in practice.",
+          "summary": "How client and personal data is classified, transferred, stored and retired across the systems we build and operate - agreed per engagement and enforced in practice.",
           "primaryButton": "Contact MeU",
           "secondaryButton": "Read the responsible AI framework"
         },
         "framework": {
           "eyebrow": "Handling framework",
-          "heading": "Classified, transferred, stored — by agreement",
+          "heading": "Classified, transferred, stored - by agreement",
           "summary": "Every engagement starts with a data handling agreement. The classification, transfer and storage controls follow from there.",
           "item1Title": "Data classification",
           "item1Desc": "Data is classified by sensitivity at the start of an engagement, and controls scale to the classification.",
           "item2Title": "Secure transfer",
-          "item2Desc": "Data moves over encrypted channels with authenticated endpoints — no ad-hoc email or shared drives.",
+          "item2Desc": "Data moves over encrypted channels with authenticated endpoints - no ad-hoc email or shared drives.",
           "item3Title": "Encrypted storage",
           "item3Desc": "Stored data is encrypted at rest, with key management and access logging appropriate to its classification.",
           "item4Title": "Residency by agreement",
@@ -178,7 +178,7 @@
         "retention": {
           "eyebrow": "Retention & deletion",
           "heading": "Retained with purpose. Deleted on schedule",
-          "summary": "Data is kept only as long as the agreed purpose requires. When retention ends, deletion is executed and verified — not deferred.",
+          "summary": "Data is kept only as long as the agreed purpose requires. When retention ends, deletion is executed and verified - not deferred.",
           "item1Title": "Retention by purpose",
           "item1Desc": "Retention periods are set by the purpose of processing, agreed upfront and recorded per data category.",
           "item2Title": "Scheduled deletion",
@@ -201,7 +201,7 @@
         "hero": {
           "eyebrow": "Trust Center · Responsible AI",
           "title": "AI you can audit, with humans in control of what matters",
-          "summary": "The governance model behind every AI system we build: defined decisions, human control, full traceability and reversibility — designed in from the first workflow.",
+          "summary": "The governance model behind every AI system we build: defined decisions, human control, full traceability and reversibility - designed in from the first workflow.",
           "primaryButton": "Contact MeU",
           "secondaryButton": "Read the security overview"
         },
@@ -210,7 +210,7 @@
           "heading": "Four principles that govern every AI output",
           "summary": "These principles are enforced in the system, not promised in a slide. They shape how models are built, how outputs are used and how exceptions are handled.",
           "principle1Title": "Human in the loop",
-          "principle1Desc": "Critical decisions require human approval before they take effect — no silent automation.",
+          "principle1Desc": "Critical decisions require human approval before they take effect - no silent automation.",
           "principle2Title": "Full traceability",
           "principle2Desc": "Every output records its inputs, model version, confidence score and the reviewer who signed it off.",
           "principle3Title": "Confidence thresholds",
@@ -244,7 +244,7 @@
         "hero": {
           "eyebrow": "Trust Center · Cookie Policy",
           "title": "How we use cookies, stated plainly",
-          "summary": "Cookies are used only where they serve a clear purpose on this site — to keep the site working, to remember your preferences and to understand how content is used. No advertising or profiling cookies are set.",
+          "summary": "Cookies are used only where they serve a clear purpose on this site - to keep the site working, to remember your preferences and to understand how content is used. No advertising or profiling cookies are set.",
           "primaryButton": "Contact MeU",
           "secondaryButton": "Read the privacy principles"
         },
@@ -253,7 +253,7 @@
           "heading": "Four categories. Only the ones the site needs",
           "summary": "Each category has a defined purpose. We do not add cookies that fall outside these categories, and we do not sell data collected through them.",
           "item1Title": "Strictly necessary",
-          "item1Desc": "Cookies required for the site to function — session continuity, security and load balancing. These cannot be disabled without breaking core features.",
+          "item1Desc": "Cookies required for the site to function - session continuity, security and load balancing. These cannot be disabled without breaking core features.",
           "item2Title": "Functional",
           "item2Desc": "Cookies that remember choices you make, such as language and region, so the site works the way you expect on return visits.",
           "item3Title": "Analytics",
@@ -285,7 +285,7 @@
         "hero": {
           "eyebrow": "Trust Center · Terms of Use",
           "title": "The terms that govern use of this site, in plain language",
-          "summary": "These terms set out how this site may be used and what each party is responsible for. They are written to be read, not to obscure — if a clause is unclear, we will clarify it on request.",
+          "summary": "These terms set out how this site may be used and what each party is responsible for. They are written to be read, not to obscure - if a clause is unclear, we will clarify it on request.",
           "primaryButton": "Contact MeU",
           "secondaryButton": "Read the privacy principles"
         },
@@ -298,7 +298,7 @@
           "item2Title": "Scope of use",
           "item2Desc": "Content on this site is provided for information about MeU's services. You may view, download and share content for internal evaluation, not for resale or redistribution as your own.",
           "item3Title": "Intellectual property",
-          "item3Desc": "Site content — including text, graphics, logos and structure — is owned by MeU or its licensors. Trademarks and branding may not be used without prior written consent.",
+          "item3Desc": "Site content - including text, graphics, logos and structure - is owned by MeU or its licensors. Trademarks and branding may not be used without prior written consent.",
           "item4Title": "Limitation of liability",
           "item4Desc": "This site is provided on an 'as is' and 'as available' basis. To the extent permitted by law, MeU is not liable for indirect or consequential loss arising from use of the site."
         },
@@ -307,7 +307,7 @@
           "heading": "What each side is responsible for, and how terms evolve",
           "summary": "These points keep expectations clear on both sides and explain how updates to the terms are handled over time.",
           "item1Title": "Your responsibilities",
-          "item1Desc": "You agree not to misuse the site — including attempting to gain unauthorised access, introducing malicious code or disrupting normal operation. Activity is logged for security.",
+          "item1Desc": "You agree not to misuse the site - including attempting to gain unauthorised access, introducing malicious code or disrupting normal operation. Activity is logged for security.",
           "item2Title": "Changes to terms",
           "item2Desc": "We may update these terms as services or practices evolve. Material changes are posted on this page with an updated effective date, not buried in a notification.",
           "item3Title": "Governing law",

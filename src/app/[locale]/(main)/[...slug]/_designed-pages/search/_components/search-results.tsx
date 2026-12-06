@@ -24,7 +24,7 @@ const searchFiltersOf = (query: string) => {
 };
 
 /**
- * Live post search results for `/search?q=...` — reuses the news listing
+ * Live post search results for `/search?q=...` - reuses the news listing
  * design (section head + post card grid + infinite scroll).
  */
 export default function SearchResults() {
@@ -94,7 +94,7 @@ export default function SearchResults() {
 
 	const hasMore = posts.length < total;
 
-	// Infinite scroll — same pattern as PostGridInfinite.
+	// Infinite scroll - same pattern as PostGridInfinite.
 	useEffect(() => {
 		const node = sentinelRef.current;
 		if (!node || !hasMore || loading || !query) return;

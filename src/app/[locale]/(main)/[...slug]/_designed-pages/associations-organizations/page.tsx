@@ -9,7 +9,7 @@ import { PageHero, Section, SectionHead, displayHeading, label } from "../_compo
 import { IndustryCaseStudies, IndustryDeploySection } from "../_components/industry-sections";
 
 /**
- * IndustriesAssociationsOrganizationsPage — "community directory" layout:
+ * IndustriesAssociationsOrganizationsPage - "community directory" layout:
  * accent-bordered challenge cards, directory-row deliverables, centered
  * bridge statement with a wide image. Content lives in
  * `pages.industries.associations`.

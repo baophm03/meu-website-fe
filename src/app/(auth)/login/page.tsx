@@ -121,7 +121,7 @@ export default function AdminLoginPage() {
 
       setAppUserRemember(remember ? email.trim() : "", remember);
 
-      // Fetch /me and store profile BEFORE navigating — interceptor uses the token we just stored
+      // Fetch /me and store profile BEFORE navigating - interceptor uses the token we just stored
       const meResult = await meQuery.refetch();
       const meData = (meResult.data as any)?.responseData;
 

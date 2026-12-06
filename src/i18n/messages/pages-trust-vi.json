@@ -4,20 +4,20 @@
       "hero": {
         "eyebrow": "Trust Center",
         "title": "Cách chúng tôi bảo vệ dữ liệu, quyền riêng tư và triển khai AI của bạn",
-        "summary": "Niềm tin được xây vào cách chúng tôi thiết kế, xây và vận hành mọi hệ thống. Đây là framework đằng sau cam kết đó — bảo mật, quyền riêng tư, bảo vệ dữ liệu và AI có trách nhiệm, dưới một đội ngũ chịu trách nhiệm.",
+        "summary": "Niềm tin được xây vào cách chúng tôi thiết kế, xây và vận hành mọi hệ thống. Đây là framework đằng sau cam kết đó - bảo mật, quyền riêng tư, bảo vệ dữ liệu và AI có trách nhiệm, dưới một đội ngũ chịu trách nhiệm.",
         "primaryButton": "Liên hệ ngay với MeU",
         "secondaryButton": "Đọc tổng quan bảo mật"
       },
       "overview": {
         "eyebrow": "Tổng quan bảo mật",
         "heading": "Bảo mật được thiết kế vào, không phải gắn thêm sau",
-        "summary": "Mọi dự án bắt đầu từ một baseline bảo mật chung và điều chỉnh theo độ nhạy cảm của công việc. Chúng tôi thiết kế kiểm soát vào kiến trúc, quy trình bàn giao và mô hình vận hành — không phải như một checklist cuối cùng.",
+        "summary": "Mọi dự án bắt đầu từ một baseline bảo mật chung và điều chỉnh theo độ nhạy cảm của công việc. Chúng tôi thiết kế kiểm soát vào kiến trúc, quy trình bàn giao và mô hình vận hành - không phải như một checklist cuối cùng.",
         "item1Title": "Bảo mật theo thiết kế",
         "item1Desc": "Mô hình hóa mối đe dọa, truy cập tối thiểu quyền và luồng dữ liệu mã hóa là một phần của kiến trúc từ ngày đầu.",
         "item2Title": "Môi trường tách biệt",
         "item2Desc": "Development, staging và production giữ tách biệt, với promotion được kiểm soát và truy vết thay đổi đầy đủ.",
         "item3Title": "Vận hành có trách nhiệm",
-        "item3Desc": "Phản ứng sự cố, giám sát và review truy cập được định nghĩa — do một đội ngũ có tên sở hữu, không phải một hộp thư chung.",
+        "item3Desc": "Phản ứng sự cố, giám sát và review truy cập được định nghĩa - do một đội ngũ có tên sở hữu, không phải một hộp thư chung.",
         "item4Title": "Kiểm chứng trước ra mắt",
         "item4Desc": "Kỹ thuật chất lượng bao gồm kiểm thử bảo mật và penetration testing trước khi bất cứ thứ gì tiếp xúc với môi trường thực tế."
       },
@@ -32,7 +32,7 @@
         "item3Title": "Bảo vệ hợp đồng",
         "item3Desc": "NDA, DPA và điều khoản xử lý được định nghĩa là tiêu chuẩn trước khi xử lý bất kỳ dữ liệu khách hàng nào.",
         "item4Title": "Cải tiến liên tục",
-        "item4Desc": "Kiểm soát được review theo lịch và sau mỗi sự cố — không phải một lần một năm."
+        "item4Desc": "Kiểm soát được review theo lịch và sau mỗi sự cố - không phải một lần một năm."
       },
       "explore": {
         "eyebrow": "Khám phá Trust Center",
@@ -51,7 +51,7 @@
         "eyebrow": "Có câu hỏi về trust?",
         "heading1": "Hỏi trực tiếp chúng tôi",
         "heading2": "Chúng tôi trả lời bằng văn bản",
-        "description": "Bảo mật, quyền riêng tư, bảo vệ dữ liệu hoặc AI có trách nhiệm — gửi câu hỏi và một đối tác cấp cao của MeU sẽ phản hồi với câu trả lời có tài liệu, không phải phản hồi sales.",
+        "description": "Bảo mật, quyền riêng tư, bảo vệ dữ liệu hoặc AI có trách nhiệm - gửi câu hỏi và một đối tác cấp cao của MeU sẽ phản hồi với câu trả lời có tài liệu, không phải phản hồi sales.",
         "primaryButton": "Liên hệ đội trust",
         "secondaryButton": "Liên hệ ngay với MeU"
       },
@@ -59,7 +59,7 @@
         "hero": {
           "eyebrow": "Trust Center · Bảo mật",
           "title": "Bảo mật được thiết kế vào kiến trúc, bàn giao và vận hành",
-          "summary": "Các kiểm soát, môi trường và thực tiễn giữ hệ thống chúng tôi xây và vận hành được bảo vệ — từ commit đầu tiên đến vận hành hàng ngày.",
+          "summary": "Các kiểm soát, môi trường và thực tiễn giữ hệ thống chúng tôi xây và vận hành được bảo vệ - từ commit đầu tiên đến vận hành hàng ngày.",
           "primaryButton": "Liên hệ ngay với MeU",
           "secondaryButton": "Đọc nguyên tắc quyền riêng tư"
         },
@@ -70,7 +70,7 @@
           "item1Title": "Mô hình hóa mối đe dọa",
           "item1Desc": "Mỗi hệ thống được mô hình hóa với mối đe dọa thực tế trước khi triển khai, với biện pháp giảm thiểu được theo dõi như công việc bàn giao.",
           "item2Title": "Truy cập tối thiểu quyền",
-          "item2Desc": "Định danh, vai trò và service account chỉ mang quyền mà công việc yêu cầu — không rộng hơn.",
+          "item2Desc": "Định danh, vai trò và service account chỉ mang quyền mà công việc yêu cầu - không rộng hơn.",
           "item3Title": "Mã hóa mọi nơi",
           "item3Desc": "Dữ liệu được mã hóa khi truyền và khi nghỉ, với quản lý key phù hợp với độ nhạy cảm của khối lượng công việc.",
           "item4Title": "Quản lý secrets",
@@ -87,7 +87,7 @@
           "item3Title": "Truy vết thay đổi",
           "item3Desc": "Mọi thay đổi production liên kết lại với một ticket, người review và kết quả kiểm thử.",
           "item4Title": "Truy cập production",
-          "item4Desc": "Truy cập production là just-in-time, được log và review — không bao giờ truy cập thường trực theo mặc định."
+          "item4Desc": "Truy cập production là just-in-time, được log và review - không bao giờ truy cập thường trực theo mặc định."
         },
         "operations": {
           "eyebrow": "Vận hành",
@@ -115,7 +115,7 @@
         "hero": {
           "eyebrow": "Trust Center · Quyền riêng tư",
           "title": "Quyền riêng tư được coi là ràng buộc thiết kế, không phải tuyên bố",
-          "summary": "Cách chúng tôi thu thập, sử dụng, giới hạn và bảo vệ dữ liệu cá nhân trên các hệ thống chúng tôi xây và vận hành — với tính minh bạch để kiểm chứng.",
+          "summary": "Cách chúng tôi thu thập, sử dụng, giới hạn và bảo vệ dữ liệu cá nhân trên các hệ thống chúng tôi xây và vận hành - với tính minh bạch để kiểm chứng.",
           "primaryButton": "Liên hệ ngay với MeU",
           "secondaryButton": "Đọc framework bảo vệ dữ liệu"
         },
@@ -135,7 +135,7 @@
         "rights": {
           "eyebrow": "Quyền của chủ thể dữ liệu",
           "heading": "Quyền bạn có thể thực thi, với một lộ trình rõ ràng",
-          "summary": "Khi các hệ thống chúng tôi vận hành xử lý dữ liệu cá nhân, cá nhân đằng sau có quyền được định nghĩa — và một cách tài liệu hóa để thực thi.",
+          "summary": "Khi các hệ thống chúng tôi vận hành xử lý dữ liệu cá nhân, cá nhân đằng sau có quyền được định nghĩa - và một cách tài liệu hóa để thực thi.",
           "right1Title": "Truy cập",
           "right1Desc": "Cá nhân có thể yêu cầu một bản sao dữ liệu cá nhân mà hệ thống lưu giữ về họ.",
           "right2Title": "Đính chính",
@@ -158,18 +158,18 @@
         "hero": {
           "eyebrow": "Trust Center · Bảo vệ dữ liệu",
           "title": "Dữ liệu được xử lý, lưu trữ và lưu giữ dưới một framework đã định nghĩa",
-          "summary": "Cách dữ liệu khách hàng và cá nhân được phân loại, chuyển, lưu trữ và nghỉ hưu trên các hệ thống chúng tôi xây và vận hành — thỏa thuận theo dự án và thực thi trong thực tế.",
+          "summary": "Cách dữ liệu khách hàng và cá nhân được phân loại, chuyển, lưu trữ và nghỉ hưu trên các hệ thống chúng tôi xây và vận hành - thỏa thuận theo dự án và thực thi trong thực tế.",
           "primaryButton": "Liên hệ ngay với MeU",
           "secondaryButton": "Đọc framework AI có trách nhiệm"
         },
         "framework": {
           "eyebrow": "Framework xử lý",
-          "heading": "Phân loại, chuyển, lưu trữ — theo thỏa thuận",
+          "heading": "Phân loại, chuyển, lưu trữ - theo thỏa thuận",
           "summary": "Mọi dự án bắt đầu với một thỏa thuận xử lý dữ liệu. Kiểm soát phân loại, chuyển và lưu trữ theo đó.",
           "item1Title": "Phân loại dữ liệu",
           "item1Desc": "Dữ liệu được phân loại theo độ nhạy cảm khi bắt đầu dự án, và kiểm soát mở rộng theo phân loại.",
           "item2Title": "Chuyển an toàn",
-          "item2Desc": "Dữ liệu di chuyển qua kênh mã hóa với endpoint xác thực — không email ad-hoc hoặc ổ đĩa chung.",
+          "item2Desc": "Dữ liệu di chuyển qua kênh mã hóa với endpoint xác thực - không email ad-hoc hoặc ổ đĩa chung.",
           "item3Title": "Lưu trữ mã hóa",
           "item3Desc": "Dữ liệu lưu trữ được mã hóa khi nghỉ, với quản lý key và log truy cập phù hợp với phân loại.",
           "item4Title": "Residency theo thỏa thuận",
@@ -178,7 +178,7 @@
         "retention": {
           "eyebrow": "Retention & xóa",
           "heading": "Lưu giữ có mục đích. Xóa theo lịch",
-          "summary": "Dữ liệu chỉ được giữ khi mục đích đã thỏa thuận yêu cầu. Khi retention kết thúc, xóa được thực thi và kiểm chứng — không trì hoãn.",
+          "summary": "Dữ liệu chỉ được giữ khi mục đích đã thỏa thuận yêu cầu. Khi retention kết thúc, xóa được thực thi và kiểm chứng - không trì hoãn.",
           "item1Title": "Retention theo mục đích",
           "item1Desc": "Thời gian retention được đặt theo mục đích xử lý, thỏa thuận trước và ghi lại theo danh mục dữ liệu.",
           "item2Title": "Xóa theo lịch",
@@ -201,7 +201,7 @@
         "hero": {
           "eyebrow": "Trust Center · AI có trách nhiệm",
           "title": "AI bạn có thể audit, với con người kiểm soát điều quan trọng",
-          "summary": "Mô hình governance đằng sau mọi hệ thống AI chúng tôi xây: quyết định được định nghĩa, kiểm soát của con người, truy vết đầy đủ và khả năng đảo ngược — thiết kế vào từ workflow đầu tiên.",
+          "summary": "Mô hình governance đằng sau mọi hệ thống AI chúng tôi xây: quyết định được định nghĩa, kiểm soát của con người, truy vết đầy đủ và khả năng đảo ngược - thiết kế vào từ workflow đầu tiên.",
           "primaryButton": "Liên hệ ngay với MeU",
           "secondaryButton": "Đọc tổng quan bảo mật"
         },
@@ -210,7 +210,7 @@
           "heading": "Bốn nguyên tắc chi phối mọi output AI",
           "summary": "Các nguyên tắc này được thực thi trong hệ thống, không hứa trên slide. Chúng định hình cách mô hình được xây, cách output được sử dụng và cách ngoại lệ được xử lý.",
           "principle1Title": "Con người trong vòng lặp",
-          "principle1Desc": "Quyết định quan trọng cần phê duyệt của người trước khi có hiệu lực — không tự động âm thầm.",
+          "principle1Desc": "Quyết định quan trọng cần phê duyệt của người trước khi có hiệu lực - không tự động âm thầm.",
           "principle2Title": "Truy vết đầy đủ",
           "principle2Desc": "Mọi output ghi lại input, phiên bản mô hình, điểm độ tin cậy và người duyệt đã ký xác nhận.",
           "principle3Title": "Ngưỡng độ tin cậy",
@@ -244,7 +244,7 @@
         "hero": {
           "eyebrow": "Trust Center · Chính sách Cookie",
           "title": "Cách chúng tôi dùng cookie, nói rõ ràng",
-          "summary": "Cookie chỉ được dùng khi phục vụ mục đích rõ ràng trên site — giữ site hoạt động, ghi nhớ tuỳ chọn và hiểu cách nội dung được sử dụng. Không có cookie quảng cáo hoặc profiling.",
+          "summary": "Cookie chỉ được dùng khi phục vụ mục đích rõ ràng trên site - giữ site hoạt động, ghi nhớ tuỳ chọn và hiểu cách nội dung được sử dụng. Không có cookie quảng cáo hoặc profiling.",
           "primaryButton": "Liên hệ ngay với MeU",
           "secondaryButton": "Đọc nguyên tắc riêng tư"
         },
@@ -253,7 +253,7 @@
           "heading": "Bốn danh mục. Chỉ những gì site cần",
           "summary": "Mỗi danh mục có mục đích rõ ràng. Chúng tôi không thêm cookie ngoài các danh mục này và không bán dữ liệu thu thập qua chúng.",
           "item1Title": "Bắt buộc",
-          "item1Desc": "Cookie cần thiết để site hoạt động — phiên, bảo mật và cân bằng tải. Không thể tắt mà không làm hỏng tính năng lõi.",
+          "item1Desc": "Cookie cần thiết để site hoạt động - phiên, bảo mật và cân bằng tải. Không thể tắt mà không làm hỏng tính năng lõi.",
           "item2Title": "Chức năng",
           "item2Desc": "Cookie ghi nhớ lựa chọn của bạn, như ngôn ngữ và khu vực, để site hoạt động đúng kỳ vọng khi quay lại.",
           "item3Title": "Phân tích",
@@ -285,7 +285,7 @@
         "hero": {
           "eyebrow": "Trust Center · Điều khoản sử dụng",
           "title": "Điều khoản chi phối việc dùng site này, bằng ngôn ngữ rõ ràng",
-          "summary": "Điều khoản này quy định cách site có thể được sử dụng và trách nhiệm của mỗi bên. Được viết để đọc, không để che giấu — nếu một điều khoản chưa rõ, chúng tôi sẽ làm rõ theo yêu cầu.",
+          "summary": "Điều khoản này quy định cách site có thể được sử dụng và trách nhiệm của mỗi bên. Được viết để đọc, không để che giấu - nếu một điều khoản chưa rõ, chúng tôi sẽ làm rõ theo yêu cầu.",
           "primaryButton": "Liên hệ ngay với MeU",
           "secondaryButton": "Đọc nguyên tắc riêng tư"
         },
@@ -298,7 +298,7 @@
           "item2Title": "Phạm vi sử dụng",
           "item2Desc": "Nội dung trên site cung cấp thông tin về dịch vụ của MeU. Bạn có thể xem, tải và chia sẻ nội dung cho đánh giá nội bộ, không để bán lại hoặc phân phối như của bạn.",
           "item3Title": "Sở hữu trí tuệ",
-          "item3Desc": "Nội dung site — bao gồm văn bản, đồ hoạ, logo và cấu trúc — thuộc sở hữu của MeU hoặc bên cấp phép. Trademark và branding không được dùng mà không có đồng ý bằng văn bản trước.",
+          "item3Desc": "Nội dung site - bao gồm văn bản, đồ hoạ, logo và cấu trúc - thuộc sở hữu của MeU hoặc bên cấp phép. Trademark và branding không được dùng mà không có đồng ý bằng văn bản trước.",
           "item4Title": "Giới hạn trách nhiệm",
           "item4Desc": "Site được cung cấp 'như hiện tại' và 'khi sẵn có'. Trong phạm vi pháp luật cho phép, MeU không chịu trách nhiệm cho thiệt hại gián tiếp hoặc hậu quả từ việc dùng site."
         },
@@ -307,7 +307,7 @@
           "heading": "Mỗi bên chịu trách nhiệm về gì, và điều khoản tiến hoá ra sao",
           "summary": "Các điểm này giữ kỳ vọng rõ ràng ở cả hai bên và giải thích cách cập nhật điều khoản được xử lý theo thời gian.",
           "item1Title": "Trách nhiệm của bạn",
-          "item1Desc": "Bạn đồng ý không lạm dụng site — bao gồm cố ý truy cập không xác thực, đưa mã độc hoặc gián đoạn vận hành. Hoạt động được log cho bảo mật.",
+          "item1Desc": "Bạn đồng ý không lạm dụng site - bao gồm cố ý truy cập không xác thực, đưa mã độc hoặc gián đoạn vận hành. Hoạt động được log cho bảo mật.",
           "item2Title": "Thay đổi điều khoản",
           "item2Desc": "Chúng tôi có thể cập nhật điều khoản khi dịch vụ hoặc thực tiễn thay đổi. Thay đổi quan trọng được đăng trên trang này với ngày hiệu lực cập nhật, không giấu trong thông báo.",
           "item3Title": "Luật chi phối",

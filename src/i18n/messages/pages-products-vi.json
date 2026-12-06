@@ -28,7 +28,7 @@
       "approach": {
         "eyebrow": "Cách sản phẩm được bàn giao",
         "heading": "Lõi chuẩn. Cấu hình cho phù hợp",
-        "summary": "Mỗi sản phẩm bắt đầu từ một lõi đã được kiểm chứng, sau đó được cấu hình theo mô hình vận hành của bạn — không xây lại từ đầu.",
+        "summary": "Mỗi sản phẩm bắt đầu từ một lõi đã được kiểm chứng, sau đó được cấu hình theo mô hình vận hành của bạn - không xây lại từ đầu.",
         "step1Label": "01",
         "step1Title": "Lõi chuẩn",
         "step1Desc": "Kiến trúc chung, mô hình dữ liệu và lớp tích hợp đã được kiểm chứng qua nhiều lần triển khai.",
@@ -55,14 +55,14 @@
           "eyebrow": "Sản phẩm · Doanh nghiệp",
           "heading1": "Vận hành doanh nghiệp",
           "heading2": "trên một nền tảng",
-          "summary": "Phần mềm doanh nghiệp module hóa được điều chỉnh theo từng mô hình vận hành — từ workflow và CRM đến phân tích và thành viên — trên một lớp dữ liệu chung.",
+          "summary": "Phần mềm doanh nghiệp module hóa được điều chỉnh theo từng mô hình vận hành - từ workflow và CRM đến phân tích và thành viên - trên một lớp dữ liệu chung.",
           "primaryButton": "Yêu cầu demo",
           "secondaryButton": "Liên hệ ngay với MeU"
         },
         "modules": {
           "eyebrow": "Module",
           "heading": "Bốn module. Một nguồn dữ liệu duy nhất",
-          "summary": "Bắt đầu với module giải quyết khoảng trống cấp bách nhất. Thêm phần còn lại khi sẵn sàng — chúng chia sẻ cùng dữ liệu và cùng quy tắc.",
+          "summary": "Bắt đầu với module giải quyết khoảng trống cấp bách nhất. Thêm phần còn lại khi sẵn sàng - chúng chia sẻ cùng dữ liệu và cùng quy tắc.",
           "exploreLabel": "Khám phá module"
         },
         "mod1": {
@@ -76,7 +76,7 @@
         "mod2": {
           "label": "CRM",
           "title": "Quản lý quan hệ khách hàng",
-          "desc": "Góc nhìn thống nhất về mọi khách hàng, lead và tài khoản — kết nối với workflow, thanh toán và hoàn tất đơn hàng.",
+          "desc": "Góc nhìn thống nhất về mọi khách hàng, lead và tài khoản - kết nối với workflow, thanh toán và hoàn tất đơn hàng.",
           "point1": "Góc nhìn khách hàng 360 độ",
           "point2": "Theo dõi pipeline và cơ hội",
           "point3": "Tích hợp với workflow và thanh toán"
@@ -84,7 +84,7 @@
         "mod3": {
           "label": "Phân tích",
           "title": "Phân tích vận hành",
-          "desc": "Một bộ dữ liệu đã đối chiếu trên toàn vận hành — dashboard, báo cáo và xuất dữ liệu mà đội ngũ của bạn có thể tin tưởng.",
+          "desc": "Một bộ dữ liệu đã đối chiếu trên toàn vận hành - dashboard, báo cáo và xuất dữ liệu mà đội ngũ của bạn có thể tin tưởng.",
           "point1": "Dữ liệu vận hành đã đối chiếu",
           "point2": "Dashboard theo vai trò",
           "point3": "Xuất dữ liệu và cảnh báo theo lịch"
@@ -92,7 +92,7 @@
         "mod4": {
           "label": "Thành viên",
           "title": "Quản lý thành viên",
-          "desc": "Quản lý vòng đời cho thành viên, gói đăng ký và quyền lợi — với cổng tự phục vụ và gia hạn tự động.",
+          "desc": "Quản lý vòng đời cho thành viên, gói đăng ký và quyền lợi - với cổng tự phục vụ và gia hạn tự động.",
           "point1": "Tự động hóa vòng đời thành viên",
           "point2": "Cổng tự phục vụ",
           "point3": "Công cụ đăng ký và gia hạn"
@@ -124,7 +124,7 @@
           "eyebrow": "Sản phẩm · AI",
           "heading1": "Nền tảng AI với",
           "heading2": "kiểm soát của người được tích hợp sẵn",
-          "summary": "Tài liệu thông minh, copilot vận hành và tự động hóa quyết định — mỗi nền tảng đều có ngữ cảnh, kiểm soát và phán đoán của người được thiết kế vào hệ thống.",
+          "summary": "Tài liệu thông minh, copilot vận hành và tự động hóa quyết định - mỗi nền tảng đều có ngữ cảnh, kiểm soát và phán đoán của người được thiết kế vào hệ thống.",
           "primaryButton": "Yêu cầu demo",
           "secondaryButton": "Liên hệ ngay với MeU"
         },
@@ -137,7 +137,7 @@
         "plat1": {
           "label": "Tài liệu thông minh",
           "title": "Tài liệu thông minh",
-          "desc": "Trích xuất, phân loại và kiểm chứng dữ liệu từ hóa đơn, hợp đồng, claim và biểu mẫu — với ngưỡng độ tin cậy và quy trình người duyệt.",
+          "desc": "Trích xuất, phân loại và kiểm chứng dữ liệu từ hóa đơn, hợp đồng, claim và biểu mẫu - với ngưỡng độ tin cậy và quy trình người duyệt.",
           "point1": "Trích xuất với chấm điểm độ tin cậy",
           "point2": "Hàng đợi người duyệt cho độ tin cậy thấp",
           "point3": "Output đã kiểm chứng vào hệ thống của bạn"
@@ -145,7 +145,7 @@
         "plat2": {
           "label": "Copilot",
           "title": "Copilot vận hành",
-          "desc": "Trợ lý nhúng trong workflow của bạn để soạn, tóm tắt và gợi ý — giúp đội ngũ di chuyển nhanh hơn mà không mất kiểm soát.",
+          "desc": "Trợ lý nhúng trong workflow của bạn để soạn, tóm tắt và gợi ý - giúp đội ngũ di chuyển nhanh hơn mà không mất kiểm soát.",
           "point1": "Soạn và tóm tắt theo ngữ cảnh",
           "point2": "Gợi ý kèm trích dẫn nguồn",
           "point3": "Phê duyệt của người trước mọi hành động"
@@ -153,7 +153,7 @@
         "plat3": {
           "label": "Tự động hóa quyết định",
           "title": "Tự động hóa quyết định",
-          "desc": "Áp dụng quy tắc và mô hình cho các quyết định kinh doanh xác định — định tuyến, phê duyệt, ưu tiên — với truy vết đầy đủ và xử lý ngoại lệ.",
+          "desc": "Áp dụng quy tắc và mô hình cho các quyết định kinh doanh xác định - định tuyến, phê duyệt, ưu tiên - với truy vết đầy đủ và xử lý ngoại lệ.",
           "point1": "Orchestration quy tắc và mô hình",
           "point2": "Định tuyến ngoại lệ đến người",
           "point3": "Audit trail quyết định đầy đủ"
@@ -185,7 +185,7 @@
           "eyebrow": "Sản phẩm · Thương mại",
           "heading1": "Nền tảng thương mại",
           "heading2": "mở rộng cùng bạn",
-          "summary": "Bán hàng đa kênh, POS, tồn kho và hoàn tất đơn hàng kết nối đầu cuối — nên mọi kênh thấy cùng tồn kho, giá và đơn hàng.",
+          "summary": "Bán hàng đa kênh, POS, tồn kho và hoàn tất đơn hàng kết nối đầu cuối - nên mọi kênh thấy cùng tồn kho, giá và đơn hàng.",
           "primaryButton": "Yêu cầu demo",
           "secondaryButton": "Liên hệ ngay với MeU"
         },
@@ -198,7 +198,7 @@
         "plat1": {
           "label": "Đa kênh",
           "title": "Storefront đa kênh",
-          "desc": "Bán hàng trên web, mobile và sàn thương mại từ một danh mục — với giá, khuyến mãi và hồ sơ khách hàng nhất quán.",
+          "desc": "Bán hàng trên web, mobile và sàn thương mại từ một danh mục - với giá, khuyến mãi và hồ sơ khách hàng nhất quán.",
           "point1": "Danh mục thống nhất trên các kênh",
           "point2": "Giá và khuyến mãi nhất quán",
           "point3": "Hồ sơ khách hàng chung"
@@ -206,7 +206,7 @@
         "plat2": {
           "label": "POS",
           "title": "Điểm bán hàng",
-          "desc": "Thanh toán tại cửa hàng đồng bộ tồn kho trực tuyến theo thời gian thực — không bán vượt, không đối chiếu cuối ngày.",
+          "desc": "Thanh toán tại cửa hàng đồng bộ tồn kho trực tuyến theo thời gian thực - không bán vượt, không đối chiếu cuối ngày.",
           "point1": "Đồng bộ tồn kho thời gian thực",
           "point2": "Chế độ offline với tự động đối chiếu",
           "point3": "Tích hợp loyalty và đổi trả"
@@ -214,7 +214,7 @@
         "plat3": {
           "label": "Tồn kho",
           "title": "Quản lý tồn kho",
-          "desc": "Hiển thị tồn kho đa kho, dự báo nhu cầu và điểm đặt hàng lại tự động — trên mọi kênh.",
+          "desc": "Hiển thị tồn kho đa kho, dự báo nhu cầu và điểm đặt hàng lại tự động - trên mọi kênh.",
           "point1": "Hiển thị tồn kho đa kho",
           "point2": "Điểm đặt hàng lại theo nhu cầu",
           "point3": "Phân bổ theo kênh"
@@ -222,7 +222,7 @@
         "plat4": {
           "label": "Hoàn tất đơn",
           "title": "Hoàn tất đơn hàng",
-          "desc": "Quy trình lấy, đóng và vận chuyển với tích hợp nhà vận chuyển, theo dõi và đổi trả — kết nối với tồn kho và POS.",
+          "desc": "Quy trình lấy, đóng và vận chuyển với tích hợp nhà vận chuyển, theo dõi và đổi trả - kết nối với tồn kho và POS.",
           "point1": "Tích hợp nhà vận chuyển và so sánh giá",
           "point2": "Quy trình lấy, đóng và vận chuyển",
           "point3": "Đổi trả và reverse logistics"
@@ -254,7 +254,7 @@
           "eyebrow": "Sản phẩm · Ngành",
           "heading1": "Nền tảng theo ngành",
           "heading2": "với chiều sâu chuyên môn thực sự",
-          "summary": "Module chuyên ngành dựng sẵn cho y tế, logistics và giáo dục — được định hình bởi kinh nghiệm bàn giao, không phải template chung chung.",
+          "summary": "Module chuyên ngành dựng sẵn cho y tế, logistics và giáo dục - được định hình bởi kinh nghiệm bàn giao, không phải template chung chung.",
           "primaryButton": "Yêu cầu demo",
           "secondaryButton": "Liên hệ ngay với MeU"
         },
@@ -275,7 +275,7 @@
         "plat2": {
           "label": "Logistics",
           "title": "Nền tảng hiển thị logistics",
-          "desc": "Hiển thị lô hàng và đơn hàng đầu cuối — từ đặt đến giao — với quản lý ngoại lệ và tích hợp nhà vận chuyển.",
+          "desc": "Hiển thị lô hàng và đơn hàng đầu cuối - từ đặt đến giao - với quản lý ngoại lệ và tích hợp nhà vận chuyển.",
           "point1": "Theo dõi lô hàng đầu cuối",
           "point2": "Quản lý ngoại lệ và cảnh báo",
           "point3": "Tích hợp nhà vận chuyển và kho"
@@ -283,7 +283,7 @@
         "plat3": {
           "label": "Giáo dục",
           "title": "Nền tảng vận hành giáo dục",
-          "desc": "Hành trình người học, giảng viên và quản trị trên một nền tảng — ghi danh, lập lịch, nội dung và báo cáo.",
+          "desc": "Hành trình người học, giảng viên và quản trị trên một nền tảng - ghi danh, lập lịch, nội dung và báo cáo.",
           "point1": "Ghi danh và vòng đời người học",
           "point2": "Lập lịch khóa học và quản lý tài nguyên",
           "point3": "Đánh giá, chấm điểm và báo cáo"
@@ -316,7 +316,7 @@
       },
       "meos": {
         "hero": {
-          "eyebrow": "MeOS — One Ecosystem. Infinite Possibilities",
+          "eyebrow": "MeOS - One Ecosystem. Infinite Possibilities",
           "heading": "Một hệ sinh thái. Không giới hạn khả năng",
           "summary": "Hệ sinh thái giải pháp công nghệ do MeU Solutions phát triển, hướng đến việc hỗ trợ doanh nghiệp quản lý, vận hành và mở rộng hoạt động kinh doanh trong kỷ nguyên số.",
           "primaryButton": "Khám phá hệ sinh thái",
@@ -324,7 +324,7 @@
         },
         "about": {
           "eyebrow": "MeOS là gì?",
-          "heading": "MeOS — Hệ sinh thái công nghệ dành cho doanh nghiệp hiện đại",
+          "heading": "MeOS - Hệ sinh thái công nghệ dành cho doanh nghiệp hiện đại",
           "p1": "MeOS là hệ sinh thái giải pháp công nghệ được nghiên cứu và phát triển bởi MeU Solutions, hướng đến hỗ trợ doanh nghiệp giải quyết những bài toán thực tế trong quản trị, vận hành, kinh doanh và tương tác với khách hàng.",
           "p2": "Thông qua các giải pháp chuyên biệt, MeOS tạo điều kiện để doanh nghiệp lựa chọn công nghệ phù hợp với mô hình hoạt động và từng giai đoạn phát triển.",
           "p3": "Từ thương mại điện tử, bán hàng đa kênh đến trải nghiệm di động và giải pháp y tế, MeOS từng bước xây dựng danh mục công nghệ đa dạng, hướng đến khả năng kết nối và mở rộng."
@@ -403,7 +403,7 @@
           "description": "Chia sẻ nhu cầu của doanh nghiệp bạn. MeOS sẽ cùng bạn tìm hiểu giải pháp công nghệ phù hợp.",
           "primaryButton": "Nhận tư vấn giải pháp",
           "secondaryButton": "Khám phá sản phẩm MeOS",
-          "credit": "MeOS — Developed by MeU Solutions."
+          "credit": "MeOS - Developed by MeU Solutions."
         }
       },
       "meosEcommerce": {
@@ -492,7 +492,7 @@
         "hero": {
           "label": "MeOS Mini App | Trải nghiệm dịch vụ trên Mini App",
           "heading": "Kết nối khách hàng. Tăng trưởng tiện lợi",
-          "summary": "MeOS Mini App là giải pháp phát triển trải nghiệm dịch vụ và kết nối khách hàng trên nền tảng Mini App — bán hàng, loyalty, voucher và affiliate trong một điểm chạm trực tiếp.",
+          "summary": "MeOS Mini App là giải pháp phát triển trải nghiệm dịch vụ và kết nối khách hàng trên nền tảng Mini App - bán hàng, loyalty, voucher và affiliate trong một điểm chạm trực tiếp.",
           "primaryButton": "Đăng ký Demo",
           "secondaryButton": "Khám phá tính năng"
         },
@@ -501,7 +501,7 @@
           "heading": "Gặp khách hàng ngay trên nền tảng họ dùng hằng ngày",
           "summary": "Ba bài toán tiếp cận khách hàng phổ biến và cách MeOS Mini App tiếp cận từng bài toán.",
           "item1Problem": "Khách hàng khó tiếp cận dịch vụ",
-          "item1Value": "Mini App loại bỏ rào cản cài đặt — khách hàng sử dụng ngay trên nền tảng quen thuộc.",
+          "item1Value": "Mini App loại bỏ rào cản cài đặt - khách hàng sử dụng ngay trên nền tảng quen thuộc.",
           "item2Problem": "Tương tác với khách rời rạc",
           "item2Value": "Tương tác nhanh và thường xuyên qua thông báo, loyalty và các tiện ích trong app.",
           "item3Problem": "Chăm sóc khách hàng thủ công",

@@ -10,7 +10,7 @@ export interface BannerListResult {
 }
 
 /**
- * Fetch banners list (no-hook style — plain async function from orval).
+ * Fetch banners list (no-hook style - plain async function from orval).
  */
 export const fetchBanners = async (params: GetApiV10BannerParams): Promise<BannerListResult> => {
   const response = await getApiV10Banner(params);

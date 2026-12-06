@@ -5,7 +5,7 @@
         "eyebrow": "Giới thiệu",
         "heading1": "MeU Solutions",
         "heading2": "Công nghệ cho nhu cầu thực tế",
-        "summary": "Đơn vị phát triển phần mềm và giải pháp công nghệ cho doanh nghiệp — từ tư vấn, phát triển hệ thống đến kiểm thử, triển khai và vận hành.",
+        "summary": "Đơn vị phát triển phần mềm và giải pháp công nghệ cho doanh nghiệp - từ tư vấn, phát triển hệ thống đến kiểm thử, triển khai và vận hành.",
         "stat1Value": "2016",
         "stat1Label": "Thành lập",
         "stat2Value": "100+",
@@ -19,9 +19,9 @@
         "body1": "MeU Solutions là đơn vị phát triển phần mềm và cung cấp giải pháp công nghệ cho doanh nghiệp, tập trung vào việc xây dựng những hệ thống phù hợp với nhu cầu thực tế của từng tổ chức. Từ tư vấn, phân tích yêu cầu, phát triển hệ thống đến kiểm thử, triển khai và hỗ trợ vận hành, MeU đồng hành cùng doanh nghiệp trong từng bước của quá trình chuyển đổi số.",
         "body2": "Với đội ngũ có kinh nghiệm trong phát triển phần mềm và khả năng ứng dụng các công nghệ như AI, Cloud Computing và Big Data, MeU Solutions hướng đến việc tạo ra những sản phẩm công nghệ có tính thực tiễn, giúp doanh nghiệp tối ưu quy trình, nâng cao hiệu quả vận hành và mở ra những cơ hội phát triển mới.",
         "techLabel": "Công nghệ trọng tâm",
-        "ai": "AI — Trí tuệ nhân tạo",
-        "cloud": "Cloud Computing — Điện toán đám mây",
-        "bigdata": "Big Data — Dữ liệu lớn"
+        "ai": "AI - Trí tuệ nhân tạo",
+        "cloud": "Cloud Computing - Điện toán đám mây",
+        "bigdata": "Big Data - Dữ liệu lớn"
       },
       "vision": {
         "eyebrow": "Tầm nhìn & Sứ mệnh",
@@ -45,7 +45,22 @@
         "office2Body": "03 Sông Thao, phường Tân Sơn Hòa, Thành phố Hồ Chí Minh, Việt Nam",
         "phoneLabel": "Điện thoại",
         "emailLabel": "Email",
-        "webLabel": "Website"
+        "webLabel": "Website",
+        "headingLead": "Kết nối với",
+        "headingAccent": "MeU Solutions",
+        "description": "Chúng tôi luôn sẵn sàng lắng nghe, tư vấn và đồng hành cùng bạn trong các dự án chuyển đổi số và giải pháp công nghệ.",
+        "ctaButton": "Liên hệ với chúng tôi",
+        "labels": {
+          "website": "Website",
+          "email": "Email",
+          "phone": "Điện thoại",
+          "hotline": "Hotline hỗ trợ",
+          "address": "Trụ sở chính",
+          "address_2": "Văn phòng giao dịch",
+          "branch": "Chi nhánh",
+          "tax_code": "Mã số thuế",
+          "working_hours": "Thời gian làm việc"
+        }
       },
       "partners": {
         "eyebrow": "Đối tác & Khách hàng",
@@ -80,7 +95,24 @@
         "history3": "Thạc sĩ Kỹ thuật, Đại học Bách Khoa TP.HCM (2009)",
         "history4": "PMP (PMI, 2013) · PSM I (Scrum.org, 2014) · ISTQB (2011)",
         "history5": "Chuyên gia tư vấn khởi nghiệp, Phân hiệu Trường Đại học FPT TP.HCM",
-        "history6": "Giảng viên Đại học Quốc tế Sài Gòn (SIU), Đại học Công nghệ (HUTECH)"
+        "history6": "Giảng viên Đại học Quốc tế Sài Gòn (SIU), Đại học Công nghệ (HUTECH)",
+        "headingLead": "Người đặt nền móng và dẫn dắt",
+        "headingAccent": "MeU",
+        "intro": "Gặp gỡ nhà sáng lập và người dẫn dắt MeU Solutions - chuyên gia công nghệ với tầm nhìn dài hạn và niềm đam mê tạo ra những giải pháp số thiết thực, chất lượng cao.",
+        "highlight1Title": "Tầm nhìn chiến lược",
+        "highlight1Desc": "Dài hạn & thực tiễn",
+        "highlight2Title": "Đổi mới liên tục",
+        "highlight2Desc": "Định hướng công nghệ",
+        "highlight3Title": "Con người & giá trị",
+        "highlight3Desc": "Xây dựng đội ngũ vững mạnh",
+        "stat1Value": "10+",
+        "stat1Label": "Năm hình thành",
+        "stat2Value": "100+",
+        "stat2Label": "Dự án đã triển khai",
+        "stat3Value": "20+",
+        "stat3Label": "Đối tác tiêu biểu",
+        "stat4Value": "100+",
+        "stat4Label": "Nhân sự tài năng"
       },
       "cta": {
         "eyebrow": "Cùng xây điều tiếp theo",
@@ -161,7 +193,7 @@
           "eyebrow": "Tầm nhìn",
           "heading": "Thế giới nơi công nghệ phục vụ kinh doanh",
           "summary": "Chúng tôi thấy tương lai nơi mọi tổ chức có thể thiết kế, xây dựng và vận hành hệ thống mình cần.",
-          "body": "Chúng tôi thấy tương lai nơi mọi tổ chức có thể thiết kế, xây dựng và vận hành hệ thống mình cần — không có khoảng cách giữa tham vọng và thực thi."
+          "body": "Chúng tôi thấy tương lai nơi mọi tổ chức có thể thiết kế, xây dựng và vận hành hệ thống mình cần - không có khoảng cách giữa tham vọng và thực thi."
         },
         "mission": {
           "eyebrow": "Sứ mệnh",
@@ -234,14 +266,14 @@
         "clients": {
           "eyebrow": "Đối tác & Khách hàng",
           "heading": "Đồng hành cùng các thương hiệu hàng đầu",
-          "summary": "Từ ngân hàng, hàng không đến bán lẻ — các tổ chức tin chọn MeU cho những sản phẩm số trọng yếu của họ.",
+          "summary": "Từ ngân hàng, hàng không đến bán lẻ - các tổ chức tin chọn MeU cho những sản phẩm số trọng yếu của họ.",
           "note": ""
         },
         "cta": {
           "eyebrow": "Trở thành đối tác",
           "heading1": "Liên hệ ngay để trở thành",
           "heading2": "một trong những đối tác của chúng tôi",
-          "description": "Từ ý tưởng đến sản phẩm hoàn chỉnh — đội ngũ MeU sẵn sàng đồng hành cùng bạn.",
+          "description": "Từ ý tưởng đến sản phẩm hoàn chỉnh - đội ngũ MeU sẵn sàng đồng hành cùng bạn.",
           "primaryButton": "Liên hệ ngay",
           "secondaryButton": "Về chúng tôi"
         }
@@ -316,7 +348,7 @@
         },
         "openRoles": "Vị trí đang mở",
         "openRolesHeading": "Gia nhập đội ngũ",
-        "openRolesSummary": "Tất cả vị trí đang tuyển — lọc theo phòng ban hoặc mở chi tiết để xem mô tả đầy đủ.",
+        "openRolesSummary": "Tất cả vị trí đang tuyển - lọc theo phòng ban hoặc mở chi tiết để xem mô tả đầy đủ.",
         "location": "Địa điểm",
         "deadline": "Hạn nộp",
         "apply": "Ứng tuyển",

@@ -100,7 +100,7 @@ export function ContactInfoTable({
                   </Badge>
                 </TableCell>
                 <TableCell className="max-w-[320px] truncate px-4 py-4 text-gray-700">
-                  {item.value ?? "—"}
+                  {item.value ?? "-"}
                 </TableCell>
                 <TableCell className="px-4 py-4 text-center text-gray-700">
                   {item.display_order}

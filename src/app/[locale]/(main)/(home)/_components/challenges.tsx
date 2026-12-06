@@ -31,7 +31,7 @@ export function Challenges() {
   return (
     <section id="challenges" aria-labelledby="challenges-title" className="scroll-mt-20 py-16 text-white sm:py-24 lg:py-24">
       <div className={cn(shell, "grid gap-12 lg:grid-cols-[2fr_3fr] lg:gap-16")}>
-        {/* 40% — sticky intro panel */}
+        {/* 40% - sticky intro panel */}
         <ScrollReveal y={36} className="lg:sticky lg:top-28 lg:self-start">
           <h2 id="challenges-title" className={cn(displayHeading, "font-barlow text-[44px] font-bold leading-[0.98] sm:text-[58px] lg:text-[72px] [&_span]:font-bold")}>
             {t("heading")}
@@ -48,7 +48,7 @@ export function Challenges() {
 
         </ScrollReveal>
 
-        {/* 60% — hover-reveal cards: title always visible, description slides open */}
+        {/* 60% - hover-reveal cards: title always visible, description slides open */}
         <ScrollReveal itemSelector="[data-challenge]" y={36} stagger={0.1}>
           <div className="grid gap-6 sm:grid-cols-2">
             {challenges.map(([index, title, copy], i) => {

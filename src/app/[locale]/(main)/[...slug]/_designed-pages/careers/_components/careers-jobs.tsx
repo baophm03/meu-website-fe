@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import { fetchPublicJobs } from "@/utils/public-jobs";
 
 /**
- * Open-roles board for the careers page — jobs are their own CMS entity
+ * Open-roles board for the careers page - jobs are their own CMS entity
  * (`jobs` table, `GET /api/v1.0/job`), grouped by department. Each row links
  * to the job detail, which carries the full description.
  */

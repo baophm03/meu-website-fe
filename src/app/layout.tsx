@@ -6,12 +6,12 @@ import { links } from "@/config/links";
 
 export const metadata: Metadata = {
   icons: { icon: '/favicon.ico', shortcut: '/favicon.ico' },
-  title: 'MeU Solutions — Technology with Business Intent',
+  title: 'MeU Solutions - Technology with Business Intent',
   description: 'MeU partners with organizations to design, build and operate technology solutions that move their business forward.',
   metadataBase: new URL(links.siteURL),
   alternates: { canonical: links.siteURL },
   openGraph: {
-    title: 'MeU Solutions — Technology with Business Intent',
+    title: 'MeU Solutions - Technology with Business Intent',
     description: 'Strategy, technology and delivery for ambitious organizations.',
     url: links.siteURL,
     siteName: 'MeU Solutions',

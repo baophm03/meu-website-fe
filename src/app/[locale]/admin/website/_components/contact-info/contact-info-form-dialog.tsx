@@ -44,7 +44,7 @@ export function ContactInfoFormDialog({
             {formValues.id ? "Chỉnh sửa thông tin liên hệ" : "Thêm thông tin liên hệ"}
           </DialogTitle>
           <DialogDescription className="text-gray-700">
-            Mỗi mục là một cặp key/value hiển thị trên trang liên hệ — ví dụ key{" "}
+            Mỗi mục là một cặp key/value hiển thị trên trang liên hệ - ví dụ key{" "}
             <code className="rounded bg-[#063e8e]/[0.06] px-1">email</code>,{" "}
             <code className="rounded bg-[#063e8e]/[0.06] px-1">phone</code> hoặc{" "}
             <code className="rounded bg-[#063e8e]/[0.06] px-1">address</code>.

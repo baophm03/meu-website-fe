@@ -119,7 +119,7 @@ export default function FooterFormPage() {
                 <>
                   Ngôn ngữ: <span className="font-semibold uppercase">{footer.language}</span> · Tạo
                   lúc{" "}
-                  {footer.created_at ? new Date(footer.created_at).toLocaleString("vi-VN") : "—"}
+                  {footer.created_at ? new Date(footer.created_at).toLocaleString("vi-VN") : "-"}
                 </>
               ) : (
                 "Footer theo cấu trúc: Cột → Hàng → Phần tử (text/image). Dùng nút mũi tên để đổi thứ tự."

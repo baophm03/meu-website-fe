@@ -75,7 +75,7 @@ export function ContactManagementDetailDialog({
                       {field.label}
                     </div>
                     <div className="mt-2 whitespace-pre-wrap break-words text-sm leading-6 text-gray-800">
-                      {field.value || "—"}
+                      {field.value || "-"}
                     </div>
                   </div>
                 ))}

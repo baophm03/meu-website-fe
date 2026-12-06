@@ -5,7 +5,7 @@
         "eyebrow": "Chúng tôi làm gì",
         "heading1": "Giải pháp doanh nghiệp",
         "heading2": "Công nghệ đưa chúng đi",
-        "summary": "Chúng tôi đồng hành cùng các tổ chức tham vọng qua ba lĩnh vực thực hành kết nối — từ thiết kế kinh doanh đến kỹ thuật đến nhân sự — để mọi giải pháp có mục đích rõ ràng và đường vào công việc hằng ngày.",
+        "summary": "Chúng tôi đồng hành cùng các tổ chức tham vọng qua ba lĩnh vực thực hành kết nối - từ thiết kế kinh doanh đến kỹ thuật đến nhân sự - để mọi giải pháp có mục đích rõ ràng và đường vào công việc hằng ngày.",
         "primaryButton": "Liên hệ ngay với MeU",
         "secondaryButton": "Khám phá năng lực"
       },
@@ -38,7 +38,7 @@
         "eyebrow": "Năng lực công nghệ",
         "heading1": "Thiết kế để hoạt động",
         "heading2": "Xây để duy trì hữu ích",
-        "copy": "Độ sâu kỹ thuật để thiết kế, xây, tích hợp, kiểm thử và vận hành — kết nối đầu cuối dưới một đội chịu trách nhiệm.",
+        "copy": "Độ sâu kỹ thuật để thiết kế, xây, tích hợp, kiểm thử và vận hành - kết nối đầu cuối dưới một đội chịu trách nhiệm.",
         "categoryLetter": "B",
         "categoryTitle": "Năng lực công nghệ",
         "categoryCount": "08 thực hành",
@@ -84,7 +84,7 @@
         "hero": {
           "eyebrow": "Giải pháp doanh nghiệp",
           "heading": "Chuyển đổi số toàn diện",
-          "summary": "Chuyển đổi số từ bên trong ra bên ngoài — số hóa vận hành, kinh doanh và dữ liệu để mọi điểm chạm trong doanh nghiệp trở thành một phần của hệ thống số.",
+          "summary": "Chuyển đổi số từ bên trong ra bên ngoài - số hóa vận hành, kinh doanh và dữ liệu để mọi điểm chạm trong doanh nghiệp trở thành một phần của hệ thống số.",
           "secondaryButton": "Tất cả giải pháp"
         },
         "whatWeDo": {
@@ -196,7 +196,7 @@
         "hero": {
           "eyebrow": "Giải pháp doanh nghiệp",
           "heading": "Quản trị doanh nghiệp",
-          "summary": "Thống nhất vận hành, dữ liệu và quyết định trên một hệ thống — kết nối mọi hoạt động thành một quy trình quản trị xuyên suốt.",
+          "summary": "Thống nhất vận hành, dữ liệu và quyết định trên một hệ thống - kết nối mọi hoạt động thành một quy trình quản trị xuyên suốt.",
           "secondaryButton": "Tất cả giải pháp"
         },
         "whatWeDo": {
@@ -424,7 +424,7 @@
         "hero": {
           "eyebrow": "Giải pháp doanh nghiệp",
           "heading": "Giải pháp phần mềm tùy chỉnh",
-          "summary": "Phần mềm được xây dựng theo bài toán riêng của doanh nghiệp — từ phân tích, thiết kế đến phát triển đa nền tảng và tích hợp với các hệ thống hiện có.",
+          "summary": "Phần mềm được xây dựng theo bài toán riêng của doanh nghiệp - từ phân tích, thiết kế đến phát triển đa nền tảng và tích hợp với các hệ thống hiện có.",
           "secondaryButton": "Tất cả giải pháp"
         },
         "whatWeDo": {
@@ -1190,7 +1190,7 @@
         "hero": {
           "eyebrow": "Giải pháp doanh nghiệp",
           "heading": "Vận hành và quản lý Website",
-          "summary": "Biến website thành một phần của hoạt động kinh doanh — không chỉ là nơi giới thiệu doanh nghiệp, mà còn là nền tảng phục vụ khách hàng, kinh doanh và vận hành.",
+          "summary": "Biến website thành một phần của hoạt động kinh doanh - không chỉ là nơi giới thiệu doanh nghiệp, mà còn là nền tảng phục vụ khách hàng, kinh doanh và vận hành.",
           "secondaryButton": "Tất cả giải pháp"
         },
         "whatWeDo": {
@@ -1244,7 +1244,7 @@
         "hero": {
           "eyebrow": "Giải pháp",
           "heading": "Tư vấn ứng dụng AI",
-          "summary": "Đồng hành cùng doanh nghiệp xác định, thiết kế và triển khai những ứng dụng AI phù hợp — từ đánh giá bài toán, lựa chọn mô hình đến đưa AI vào vận hành thực tế.",
+          "summary": "Đồng hành cùng doanh nghiệp xác định, thiết kế và triển khai những ứng dụng AI phù hợp - từ đánh giá bài toán, lựa chọn mô hình đến đưa AI vào vận hành thực tế.",
           "secondaryButton": "Tất cả giải pháp"
         },
         "whatWeDo": {
@@ -1263,7 +1263,7 @@
         "approach": {
           "eyebrow": "Cách chúng tôi triển khai",
           "heading": "Từ bài toán nhỏ đến AI trong vận hành",
-          "summary": "AI được đưa vào theo lộ trình kiểm chứng — bắt đầu từ những điểm có giá trị rõ ràng nhất.",
+          "summary": "AI được đưa vào theo lộ trình kiểm chứng - bắt đầu từ những điểm có giá trị rõ ràng nhất.",
           "step1Label": "Đánh giá",
           "step1Desc": "Khảo sát quy trình, dữ liệu và mục tiêu để xác định các bài toán phù hợp với AI.",
           "step2Label": "Thử nghiệm",
@@ -1294,7 +1294,8 @@
           "secondaryButton": "Tất cả giải pháp"
         }
       },
-      "postDetail": {        "ctaSecondary": "Khám phá giải pháp"
+      "postDetail": {
+        "ctaSecondary": "Khám phá giải pháp"
       }
     }
   }

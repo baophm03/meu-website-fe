@@ -1,7 +1,7 @@
 FROM node:22-alpine AS base
 WORKDIR /app
 
-# Cài pnpm qua corepack — cách chính thức của Node.js
+# Cài pnpm qua corepack - cách chính thức của Node.js
 RUN corepack enable && corepack prepare pnpm@latest --activate
 
 # Copy manifest + lockfile trước để tận dụng Docker layer cache

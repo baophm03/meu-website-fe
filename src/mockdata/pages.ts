@@ -2,7 +2,7 @@
  * Static page registry data.
  *
  * Pages are hardcoded layouts composed of sections. They are resolved by the
- * LAST path segment — like vcci-news — so `/solutions/x`, `/a/b/x` all render
+ * LAST path segment - like vcci-news - so `/solutions/x`, `/a/b/x` all render
  * the page registered for `x`. The component map itself lives in
  * `app/[locale]/(main)/[...slug]/page-registry.tsx`; this file holds the
  * slug → metadata data used for SEO on resolved routes.
@@ -19,8 +19,8 @@ export const STATIC_PAGE_SLUGS: Record<string, StaticPageMeta> = {
   about: {
     titleVi: "Về MeU",
     titleEn: "About MeU",
-    descriptionVi: "MeU Solutions — cách chúng tôi làm việc, đội ngũ và câu chuyện phát triển.",
-    descriptionEn: "MeU Solutions — how we work, our team and our story.",
+    descriptionVi: "MeU Solutions - cách chúng tôi làm việc, đội ngũ và câu chuyện phát triển.",
+    descriptionEn: "MeU Solutions - how we work, our team and our story.",
   },
   story: {
     titleVi: "Câu chuyện MeU",
@@ -61,8 +61,8 @@ export const STATIC_PAGE_SLUGS: Record<string, StaticPageMeta> = {
   contact: {
     titleVi: "Liên hệ",
     titleEn: "Contact",
-    descriptionVi: "Liên hệ đội ngũ MeU Solutions — bắt đầu cuộc trò chuyện về dự án của bạn.",
-    descriptionEn: "Contact the MeU Solutions team — start a conversation about your project.",
+    descriptionVi: "Liên hệ đội ngũ MeU Solutions - bắt đầu cuộc trò chuyện về dự án của bạn.",
+    descriptionEn: "Contact the MeU Solutions team - start a conversation about your project.",
   },
   "case-studies": {
     titleVi: "Case Studies",
@@ -145,8 +145,8 @@ export const STATIC_PAGE_SLUGS: Record<string, StaticPageMeta> = {
   "digital-transformation": {
     titleVi: "Chuyển đổi số toàn diện",
     titleEn: "End-to-end Digital Transformation",
-    descriptionVi: "Lộ trình, nền tảng và áp dụng — chuyển đổi số đo được bằng kết quả.",
-    descriptionEn: "Roadmap, platforms and adoption — transformation measured by outcomes.",
+    descriptionVi: "Lộ trình, nền tảng và áp dụng - chuyển đổi số đo được bằng kết quả.",
+    descriptionEn: "Roadmap, platforms and adoption - transformation measured by outcomes.",
   },
   "enterprise-tech": {
     titleVi: "Công nghệ doanh nghiệp",
@@ -175,8 +175,8 @@ export const STATIC_PAGE_SLUGS: Record<string, StaticPageMeta> = {
   "software-engineering": {
     titleVi: "Kỹ thuật phần mềm",
     titleEn: "Software Engineering",
-    descriptionVi: "Kỹ thuật phần mềm hiện đại — kiến trúc, chất lượng và bàn giao.",
-    descriptionEn: "Modern software engineering — architecture, quality and delivery.",
+    descriptionVi: "Kỹ thuật phần mềm hiện đại - kiến trúc, chất lượng và bàn giao.",
+    descriptionEn: "Modern software engineering - architecture, quality and delivery.",
   },
   products: {
     titleVi: "Sản phẩm & Nền tảng",
@@ -199,26 +199,26 @@ export const STATIC_PAGE_SLUGS: Record<string, StaticPageMeta> = {
   enterprise: {
     titleVi: "Nền tảng quản trị doanh nghiệp",
     titleEn: "Enterprise Operations Platform",
-    descriptionVi: "Phần mềm doanh nghiệp dạng module — workflow, CRM, analytics và membership trên một lớp dữ liệu dùng chung.",
-    descriptionEn: "Modular business software — workflow, CRM, analytics and membership on one shared data layer.",
+    descriptionVi: "Phần mềm doanh nghiệp dạng module - workflow, CRM, analytics và membership trên một lớp dữ liệu dùng chung.",
+    descriptionEn: "Modular business software - workflow, CRM, analytics and membership on one shared data layer.",
   },
   "meos": {
     titleVi: "MeOS - Hệ sinh thái giải pháp công nghệ",
     titleEn: "MeOS - Technology Solution Ecosystem",
     descriptionVi: "Khám phá hệ sinh thái công nghệ MeOS do MeU Solutions phát triển, với các giải pháp thương mại điện tử, Mini App, bán hàng đa kênh và y tế.",
-    descriptionEn: "Explore the MeOS technology ecosystem by MeU Solutions — e-commerce, Mini App, omnichannel sales and healthcare solutions.",
+    descriptionEn: "Explore the MeOS technology ecosystem by MeU Solutions - e-commerce, Mini App, omnichannel sales and healthcare solutions.",
   },
   "meos-ecommerce": {
     titleVi: "MeOS Ecommerce - Giải pháp thương mại điện tử cho doanh nghiệp",
     titleEn: "MeOS Ecommerce - E-commerce Solution for Business",
     descriptionVi: "Khám phá MeOS Ecommerce, giải pháp hỗ trợ doanh nghiệp xây dựng website bán hàng trực tuyến, tổ chức hoạt động kinh doanh và phát triển trải nghiệm mua sắm.",
-    descriptionEn: "Discover MeOS Ecommerce — the solution that helps businesses build an online storefront, organise commerce operations and develop the shopping experience.",
+    descriptionEn: "Discover MeOS Ecommerce - the solution that helps businesses build an online storefront, organise commerce operations and develop the shopping experience.",
   },
   "meos-miniapp": {
     titleVi: "MeOS Mini App - Trải nghiệm dịch vụ trên Mini App",
     titleEn: "MeOS Mini App - Service Experiences on Mini App",
-    descriptionVi: "MeOS Mini App là giải pháp phát triển trải nghiệm dịch vụ và kết nối khách hàng trên nền tảng Mini App — bán hàng, loyalty, voucher và affiliate.",
-    descriptionEn: "MeOS Mini App builds service experiences and customer engagement on Mini App platforms — sales, loyalty, vouchers and affiliate.",
+    descriptionVi: "MeOS Mini App là giải pháp phát triển trải nghiệm dịch vụ và kết nối khách hàng trên nền tảng Mini App - bán hàng, loyalty, voucher và affiliate.",
+    descriptionEn: "MeOS Mini App builds service experiences and customer engagement on Mini App platforms - sales, loyalty, vouchers and affiliate.",
   },
   "meos-omni": {
     titleVi: "MeOS Omni - Quản lý bán hàng đa kênh",

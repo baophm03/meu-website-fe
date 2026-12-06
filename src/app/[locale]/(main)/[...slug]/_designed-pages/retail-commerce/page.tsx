@@ -10,7 +10,7 @@ import { PageHero, Section, SectionHead, displayHeading, label } from "../_compo
 import { IndustryCaseStudies, IndustryDeploySection } from "../_components/industry-sections";
 
 /**
- * IndustriesRetailCommercePage — "storefront bento" layout: varied-size
+ * IndustriesRetailCommercePage - "storefront bento" layout: varied-size
  * challenge tiles, image-topped deliverable cards, chip-style capabilities.
  * Content lives in `pages.industries.retail`.
  */
