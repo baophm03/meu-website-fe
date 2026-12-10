@@ -8,6 +8,7 @@ import {
   Layers,
   LayoutDashboard,
   Mail,
+  MessageSquareQuote,
   Newspaper,
   PanelBottom,
   Shield,
@@ -78,6 +79,12 @@ export const contentNavigation: NavItem[] = [
     href: "/admin/leaders",
     icon: Users,
     permission: { action: "VIEW", subject: "LEADERS" },
+  },
+  {
+    labelKey: "testimonials",
+    href: "/admin/testimonials",
+    icon: MessageSquareQuote,
+    permission: { action: "VIEW", subject: "TESTIMONIALS" },
   },
   {
     labelKey: "newsletter",

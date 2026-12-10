@@ -8,38 +8,22 @@ import { getTranslations } from "next-intl/server";
 import { getApiV10Partner } from "@/api/endpoints/partner";
 import type { Partner } from "@/api/models/partner";
 import { resolveCmsFileUrl } from "@/utils/file";
+import { partners as snapshotPartners, type SnapshotPartner } from "@/mockdata/home";
 
 const shell = "container";
 const displayHeading = "font-barlow font-bold tracking-[-0.035em] text-balance";
 
-// Placeholder logos - replace with approved client names/logos.
-const CLIENTS = [
-  { name: "Vingroup", logo: "/images/clients/vingroup.png" },
-  { name: "FPT", logo: "/images/clients/fpt.png" },
-  { name: "Viettel", logo: "/images/clients/viettel.png" },
-  { name: "Vinamilk", logo: "/images/clients/vinamilk.png" },
-  { name: "VPBank", logo: "/images/clients/vpbank.png" },
-  { name: "Techcombank", logo: "/images/clients/techcombank.png" },
-  { name: "Sacombank", logo: "/images/clients/sacombank.png" },
-  { name: "MoMo", logo: "/images/clients/momo.png" },
-  { name: "VNPAY", logo: "/images/clients/vnpay.png" },
-  { name: "Tiki", logo: "/images/clients/tiki.png" },
-  { name: "PNJ", logo: "/images/clients/pnj.png" },
-  { name: "TH Group", logo: "/images/clients/thgroup.png" },
-  { name: "Biti's", logo: "/images/clients/bitis.png" },
-  { name: "Bamboo Airways", logo: "/images/clients/bambooairways.png" },
-  { name: "Sun Group", logo: "/images/clients/sungroup.png" },
-  { name: "Vinasun", logo: "/images/clients/vinasun.png" },
-  { name: "ACB", logo: "/images/clients/acb.png" },
-  { name: "Vietcombank", logo: "/images/clients/vietcombank.png" },
-  { name: "MSB", logo: "/images/clients/msb.png" },
-  { name: "VNPT", logo: "/images/clients/vnpt.png" },
-];
-
 type ClientLogo = { name: string; logo: string | null };
 
-const FALLBACK_CLIENTS: ClientLogo[] = CLIENTS.map((client) => ({ name: client.name, logo: client.logo }));
+const toClientLogos = (rows: SnapshotPartner[]): ClientLogo[] =>
+  rows
+    .filter((item) => item.name?.trim())
+    .map((item) => ({
+      name: item.name.trim(),
+      logo: item.logo?.path ? resolveCmsFileUrl(item.logo.path) : null
+    }));
 
+/** Partners from the CMS; falls back to the snapshot (src/mockdata/home.ts) when the API fails or is empty. */
 async function fetchClients(): Promise<ClientLogo[]> {
   try {
     const response = await getApiV10Partner({
@@ -48,14 +32,9 @@ async function fetchClients(): Promise<ClientLogo[]> {
       sortField: "created_at",
       sortOrder: "asc"
     });
-    const result = (response.responseData ?? {}) as unknown as { rows?: Partner[] };
-    return (result.rows ?? [])
-      .filter((item) => item.name?.trim())
-      .map((item) => ({
-        name: item.name.trim(),
-        logo: item.logo?.path ? resolveCmsFileUrl(item.logo.path) : null
-      }));
-  } catch { return []; }
+    const rows = ((response.responseData ?? {}) as unknown as { rows?: Partner[] }).rows ?? [];
+    return toClientLogos(rows.length > 0 ? rows : snapshotPartners);
+  } catch { return toClientLogos(snapshotPartners); }
 }
 
 /** Fisher–Yates shuffle (server-side, once per request). */
@@ -83,7 +62,7 @@ const ROW_ANIMATION = [
 ];
 
 function buildRows(clients: ClientLogo[]): ClientLogo[][] {
-  const source = clients.length > 0 ? clients.slice(0, 28) : FALLBACK_CLIENTS;
+  const source = clients.slice(0, 28);
   const rows: ClientLogo[][] = Array.from({ length: ROW_ANIMATION.length }, () => []);
   shuffle(source).forEach((client, index) => rows[index % rows.length].push(client));
   return rows.map((row) => {

@@ -65,7 +65,7 @@ export function Hero({ slides }: HeroProps) {
   );
 
   return (
-    <section aria-label="Hero" className="relative -mt-[68px] h-svh min-h-[640px] overflow-hidden bg-surface-dark text-white">
+    <section aria-label="Hero" className="relative -mt-[var(--header-h)] h-svh min-h-[640px] overflow-hidden bg-surface-dark text-white">
       <Swiper
         modules={[Autoplay, EffectFade, Pagination]}
         effect="fade"
@@ -102,7 +102,7 @@ export function Hero({ slides }: HeroProps) {
             />
 
             {/* Left content over image */}
-            <div className="container relative flex h-full items-center pb-24 pt-[68px]">
+            <div className="container relative flex h-full items-center pb-24 pt-[var(--header-h)]">
               <div className="max-w-[660px]">
                 {slide.title ? (
                   <h1

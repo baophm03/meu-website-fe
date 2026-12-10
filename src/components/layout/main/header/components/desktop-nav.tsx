@@ -28,7 +28,7 @@ export function DesktopNav({
   const t = useTranslations();
 
   return (
-    <nav aria-label={t("actions.mainNavigation")} className="hidden h-full items-stretch gap-0.5 lg:flex">
+    <nav aria-label={t("actions.mainNavigation")} className="hidden mx-auto min-w-0 max-w-[920px] flex-1 flex-wrap content-center items-center justify-between gap-x-0.5 self-stretch py-1.5 lg:flex">
       {items.map((item) => {
         const expanded = openMenu === item.label;
         const hovered = hoveredLabel === item.label;
@@ -52,7 +52,7 @@ export function DesktopNav({
                 href={item.href}
                 aria-expanded={expanded}
                 className={cn(
-                  "relative flex items-center gap-1.5 px-3 text-[13px] font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-primary",
+                  "relative flex min-h-10 items-center gap-1.5 whitespace-nowrap px-3 text-[13px] font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-primary",
                   hovered ? "text-primary" : dark ? "text-white/85 hover:text-primary" : "text-foreground hover:text-primary",
                 )}
               >
@@ -63,7 +63,7 @@ export function DesktopNav({
               <Link
                 href={item.href}
                 className={cn(
-                  "flex items-center px-3 text-[13px] font-semibold transition",
+                  "flex min-h-10 items-center whitespace-nowrap px-3 text-[13px] font-semibold transition",
                   dark ? "text-white/85 hover:text-primary" : "text-foreground hover:text-primary",
                 )}
               >
