@@ -377,7 +377,7 @@ export default async function AboutPage() {
               <div aria-hidden="true" className="absolute right-0 top-0 h-[80%] w-[68%] rotate-[10deg] rounded-[46%_54%_42%_58%/52%_44%_56%_48%] bg-gradient-to-br from-[#FFC93C] via-[#F9B217] to-[#E29800] shadow-[0_30px_60px_-20px_rgba(176,118,0,0.45)]" />
               <div aria-hidden="true" className="absolute right-[18%] top-[6%] h-[70%] w-[50%] rounded-full bg-white/10 blur-2xl" />
               <div className="absolute right-[18%] top-[13%] aspect-square w-[58%] overflow-hidden rounded-full border-[6px] border-white bg-white shadow-[0_24px_50px_-18px_rgba(15,23,42,0.35)]">
-                <Image src="/ceo/tran-thanh-tuyen.png" alt={t("leadership.ceoName")} fill sizes="(min-width: 1024px) 300px, 60vw" className="object-cover" />
+                <Image src="/images/ceo/tran-thanh-tuyen.png" alt={t("leadership.ceoName")} fill sizes="(min-width: 1024px) 300px, 60vw" className="object-cover" />
               </div>
               <div className="absolute bottom-2 left-0 z-10 rounded-2xl border border-[#F9B217]/15 bg-white/90 px-6 py-4 shadow-[0_18px_40px_-16px_rgba(176,118,0,0.35)] backdrop-blur-md sm:bottom-6">
                 <span aria-hidden="true" className="absolute inset-y-4 left-0 w-[3px] rounded-full bg-[#F9B217]" />
@@ -451,32 +451,32 @@ export default async function AboutPage() {
               );
             })}
           </dl>
-        {leaders.length > 0 ? (
-          <div className="mt-16 border-t border-[#F9B217]/20 pt-12">
-            <p className={cn(label, "text-[#A86F00]")}>{t("leadership.teamEyebrow")}</p>
-            <h3 className={cn(displayHeading, "mt-3 text-[22px] leading-[1.2] sm:text-[26px]")}>{t("leadership.teamHeading")}</h3>
-            <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {leaders.map((leader) => {
-                const avatarUrl = leader.avatar?.path ? resolveCmsFileUrl(leader.avatar.path) : null;
-                const bio = leader.bio ? stripHtml(leader.bio) : null;
-                return (
-                  <li key={leader.id} className="group flex h-full flex-col items-center rounded-[22px] border border-[#F9B217]/15 bg-white/85 p-6 text-center shadow-[0_24px_50px_-28px_rgba(176,118,0,0.3)] backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-[#F9B217]/50 hover:shadow-[0_24px_50px_-20px_rgba(176,118,0,0.4)]">
-                    <span className="relative h-28 w-28 overflow-hidden rounded-full border-4 border-[#F9B217]/25 bg-[#F9B217]/10">
-                      {avatarUrl ? (
-                        <Image src={avatarUrl} alt={leader.name} fill sizes="112px" className="object-cover transition duration-500 ease-out group-hover:scale-110" />
-                      ) : (
-                        <span className="flex h-full w-full items-center justify-center font-barlow text-[26px] font-semibold text-[#D99400]">{getInitials(leader.name)}</span>
-                      )}
-                    </span>
-                    <h4 className={cn(displayHeading, "mt-5 text-[18px] leading-[1.25]")}>{leader.name}</h4>
-                    {leader.position ? <p className={cn(label, "mt-2 text-[#A86F00]")}>{leader.position}</p> : null}
-                    {bio ? <p className="mt-3 line-clamp-3 text-[13px] leading-[1.7] text-muted-foreground">{bio}</p> : null}
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        ) : null}
+          {leaders.length > 0 ? (
+            <div className="mt-16 border-t border-[#F9B217]/20 pt-12">
+              <p className={cn(label, "text-[#A86F00]")}>{t("leadership.teamEyebrow")}</p>
+              <h3 className={cn(displayHeading, "mt-3 text-[22px] leading-[1.2] sm:text-[26px]")}>{t("leadership.teamHeading")}</h3>
+              <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {leaders.map((leader) => {
+                  const avatarUrl = leader.avatar?.path ? resolveCmsFileUrl(leader.avatar.path) : null;
+                  const bio = leader.bio ? stripHtml(leader.bio) : null;
+                  return (
+                    <li key={leader.id} className="group flex h-full flex-col items-center rounded-[22px] border border-[#F9B217]/15 bg-white/85 p-6 text-center shadow-[0_24px_50px_-28px_rgba(176,118,0,0.3)] backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-[#F9B217]/50 hover:shadow-[0_24px_50px_-20px_rgba(176,118,0,0.4)]">
+                      <span className="relative h-28 w-28 overflow-hidden rounded-full border-4 border-[#F9B217]/25 bg-[#F9B217]/10">
+                        {avatarUrl ? (
+                          <Image src={avatarUrl} alt={leader.name} fill sizes="112px" className="object-cover transition duration-500 ease-out group-hover:scale-110" />
+                        ) : (
+                          <span className="flex h-full w-full items-center justify-center font-barlow text-[26px] font-semibold text-[#D99400]">{getInitials(leader.name)}</span>
+                        )}
+                      </span>
+                      <h4 className={cn(displayHeading, "mt-5 text-[18px] leading-[1.25]")}>{leader.name}</h4>
+                      {leader.position ? <p className={cn(label, "mt-2 text-[#A86F00]")}>{leader.position}</p> : null}
+                      {bio ? <p className="mt-3 line-clamp-3 text-[13px] leading-[1.7] text-muted-foreground">{bio}</p> : null}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ) : null}
         </Reveal>
       </section>
 

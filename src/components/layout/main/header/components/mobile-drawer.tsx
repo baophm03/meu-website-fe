@@ -9,7 +9,7 @@ export function MobileDrawer({ items, onClose }: { items: NavItem[]; onClose: ()
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const t = useTranslations();
   return (
-    <div className="fixed inset-x-0 bottom-0 top-[68px] z-50 overflow-y-auto bg-background lg:hidden">
+    <div className="fixed inset-x-0 bottom-0 top-[var(--header-h)] z-50 overflow-y-auto bg-background lg:hidden">
       <nav aria-label={t("actions.mobileNavigation")} className="px-5 pb-8 pt-2">
         {items.map((item) => {
           const expanded = openGroup === item.label;

@@ -7,6 +7,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { SafeImage } from "@/components/shared/safe-image";
 import { fetchPageConfigByPath, fetchPostsByPageConfigId } from "@/utils/public-posts";
 import { resolveCmsFileUrl } from "@/utils/file";
+import { insightGroups, type SnapshotPost } from "@/mockdata/home";
 
 const shell = "container";
 const displayHeading = "font-barlow font-bold tracking-[-0.035em] text-balance";
@@ -78,8 +79,11 @@ export async function Insights() {
   ] as const;
 
   const groups = await Promise.all(groupDefinitions.map(async (group) => {
-    const pageConfig = await fetchPageConfigByPath([group.path]);
-    const posts = pageConfig?.id ? await fetchPostsByPageConfigId(pageConfig.id, 4) : [];
+    const snapshot = insightGroups[group.key];
+    const apiPageConfig = await fetchPageConfigByPath([group.path]);
+    const apiPosts = apiPageConfig?.id ? await fetchPostsByPageConfigId(apiPageConfig.id, 4) : [];
+    const pageConfig = apiPageConfig ?? snapshot.pageConfig;
+    const posts: SnapshotPost[] = apiPosts.length > 0 ? apiPosts : snapshot.posts;
     return {
       ...group,
       title: pageConfig ? (isVi ? pageConfig.name : pageConfig.name_en || pageConfig.name) : group.fallbackTitle,
