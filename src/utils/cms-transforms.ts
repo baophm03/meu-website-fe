@@ -137,6 +137,7 @@ export const transformPost = (
 
   return {
     id: post.id ?? "",
+    language: post.language === "en" ? "en" : "vi",
     title: post.title ?? "",
     slug: post.slug ?? "",
     summary: post.summary ?? "",
@@ -251,6 +252,7 @@ export const buildStaticLink = (slug: string, parentStaticLink?: string | null) 
 export const toTagSlug = (value: string) => toCmsSlug(value);
 
 export const buildPostPayload = (input: CmsNewsPayloadInput): PostCreate => ({
+  ...(input.language ? { language: input.language } : {}),
   title: input.title,
   slug: input.slug,
   summary: input.summary,

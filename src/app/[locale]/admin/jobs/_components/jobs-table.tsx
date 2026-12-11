@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { formatDate } from "@/utils/date";
 import { Briefcase, MapPin, Plus, Star } from "lucide-react";
 import { AdminRowActions } from "@/components/admin/admin-row-actions";
@@ -43,16 +44,18 @@ export function JobsTable({
   onEdit,
   onDelete,
 }: JobsTableProps) {
+  const t = useTranslations("admin.jobs");
+  const tCommon = useTranslations("admin.common");
   return (
     <AdminTableLayout
       searchValue={search}
-      searchPlaceholder="Tìm kiếm vị trí tuyển dụng..."
-      actionLabel="Thêm vị trí"
+      searchPlaceholder={t("searchPlaceholder")}
+      actionLabel={t("add")}
       actionIcon={<Plus className="mr-2 h-4 w-4" />}
       actionDisabled={!isReady}
       actionMeta={
         <div className="rounded-xl border border-[#063e8e]/15 bg-[#f8fbff] px-4 py-2 text-sm font-semibold text-[#163b73]">
-          Tổng số: {total}
+          {t("total", { count: total })}
         </div>
       }
       onSearchChange={onSearchChange}
@@ -62,21 +65,21 @@ export function JobsTable({
         <TableHeader>
           <TableRow className="bg-[#063e8e] hover:bg-[#063e8e]">
             <TableHead className="w-[280px] py-4 text-center text-white">
-              Vị trí
+              {t("columns.position")}
             </TableHead>
-            <TableHead className="py-4 text-center text-white">Phòng ban</TableHead>
-            <TableHead className="py-4 text-center text-white">Địa điểm</TableHead>
+            <TableHead className="py-4 text-center text-white">{t("columns.department")}</TableHead>
+            <TableHead className="py-4 text-center text-white">{t("columns.location")}</TableHead>
             <TableHead className="w-[120px] py-4 text-center text-white">
-              Hình thức
+              {t("columns.type")}
             </TableHead>
             <TableHead className="w-[120px] py-4 text-center text-white">
-              Hạn nộp
+              {t("columns.deadline")}
             </TableHead>
             <TableHead className="w-[110px] py-4 text-center text-white">
-              Trạng thái
+              {tCommon("status")}
             </TableHead>
             <TableHead className="w-[120px] py-4 text-center text-white">
-              Thao tác
+              {tCommon("actions")}
             </TableHead>
           </TableRow>
         </TableHeader>
@@ -94,7 +97,7 @@ export function JobsTable({
           ) : items.length === 0 ? (
             <TableRow>
               <TableCell colSpan={7} className="py-14 text-center text-gray-700">
-                Không có vị trí tuyển dụng nào phù hợp.
+                {t("empty")}
               </TableCell>
             </TableRow>
           ) : (
@@ -145,14 +148,14 @@ export function JobsTable({
                         : "bg-gray-100 text-gray-500"
                     }`}
                   >
-                    {item.is_active ? "Đang mở" : "Đã đóng"}
+                    {item.is_active ? t("open") : t("closed")}
                   </span>
                 </TableCell>
                 <TableCell className="px-4 py-4">
                   <AdminRowActions
                     actions={[
-                      { kind: "edit", label: "Chỉnh sửa", onClick: () => onEdit(item) },
-                      { kind: "delete", label: "Xóa vị trí", onClick: () => onDelete(item) },
+                      { kind: "edit", label: tCommon("edit"), onClick: () => onEdit(item) },
+                      { kind: "delete", label: t("delete"), onClick: () => onDelete(item) },
                     ]}
                   />
                 </TableCell>
@@ -165,8 +168,12 @@ export function JobsTable({
       {totalPages > 1 ? (
         <div className="flex flex-col gap-3 border-t border-[#063e8e]/10 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="text-sm text-gray-700">
-            Hiển thị {(page - 1) * PAGE_SIZE + 1} đến{" "}
-            {Math.min(page * PAGE_SIZE, total)} của {total} vị trí
+            {tCommon("pageRange", {
+              from: (page - 1) * PAGE_SIZE + 1,
+              to: Math.min(page * PAGE_SIZE, total),
+              total,
+              unit: t("unit"),
+            })}
           </div>
           <Pagination
             page={page}

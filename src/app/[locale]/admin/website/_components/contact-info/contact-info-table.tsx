@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { formatDate } from "@/utils/date";
 import { Contact, Plus } from "lucide-react";
 import { AdminRowActions } from "@/components/admin/admin-row-actions";
@@ -44,16 +45,18 @@ export function ContactInfoTable({
   onEdit,
   onDelete,
 }: ContactInfoTableProps) {
+  const t = useTranslations("admin.website.contactInfo");
+  const tCommon = useTranslations("admin.common");
   return (
     <AdminTableLayout
       searchValue={search}
-      searchPlaceholder="Tìm theo key hoặc giá trị..."
-      actionLabel="Thêm thông tin"
+      searchPlaceholder={t("searchPlaceholder")}
+      actionLabel={t("add")}
       actionIcon={<Plus className="mr-2 h-4 w-4" />}
       actionDisabled={!isReady}
       actionMeta={
         <div className="rounded-xl border border-[#063e8e]/15 bg-[#f8fbff] px-4 py-2 text-sm font-semibold text-[#163b73]">
-          Tổng số mục: {total}
+          {t("total", { count: total })}
         </div>
       }
       onSearchChange={onSearchChange}
@@ -62,12 +65,12 @@ export function ContactInfoTable({
       <Table>
         <TableHeader>
           <TableRow className="bg-[#063e8e] hover:bg-[#063e8e]">
-            <TableHead className="w-[200px] py-4 text-center text-white">Key</TableHead>
-            <TableHead className="py-4 text-center text-white">Giá trị</TableHead>
-            <TableHead className="w-[110px] py-4 text-center text-white">Thứ tự</TableHead>
-            <TableHead className="w-[130px] py-4 text-center text-white">Trạng thái</TableHead>
-            <TableHead className="w-[170px] py-4 text-center text-white">Ngày cập nhật</TableHead>
-            <TableHead className="w-[120px] py-4 text-center text-white">Thao tác</TableHead>
+            <TableHead className="w-[200px] py-4 text-center text-white">{t("key")}</TableHead>
+            <TableHead className="py-4 text-center text-white">{t("value")}</TableHead>
+            <TableHead className="w-[110px] py-4 text-center text-white">{t("order")}</TableHead>
+            <TableHead className="w-[130px] py-4 text-center text-white">{tCommon("status")}</TableHead>
+            <TableHead className="w-[170px] py-4 text-center text-white">{tCommon("updatedAt")}</TableHead>
+            <TableHead className="w-[120px] py-4 text-center text-white">{tCommon("actions")}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -84,7 +87,7 @@ export function ContactInfoTable({
           ) : items.length === 0 ? (
             <TableRow>
               <TableCell colSpan={6} className="py-14 text-center text-gray-700">
-                Không có thông tin liên hệ nào phù hợp.
+                {t("empty")}
               </TableCell>
             </TableRow>
           ) : (
@@ -114,7 +117,7 @@ export function ContactInfoTable({
                         : "rounded-full border-gray-400/20 bg-gray-400/[0.06] px-3 py-1 text-gray-600"
                     }
                   >
-                    {item.is_active ? "Hiển thị" : "Ẩn"}
+                    {item.is_active ? t("shown") : t("hidden")}
                   </Badge>
                 </TableCell>
                 <TableCell className="px-4 py-4 text-center text-gray-700">
@@ -123,8 +126,8 @@ export function ContactInfoTable({
                 <TableCell className="px-4 py-4">
                   <AdminRowActions
                     actions={[
-                      { kind: "edit", label: "Chỉnh sửa", onClick: () => onEdit(item) },
-                      { kind: "delete", label: "Xóa", onClick: () => onDelete(item) },
+                      { kind: "edit", label: tCommon("edit"), onClick: () => onEdit(item) },
+                      { kind: "delete", label: tCommon("delete"), onClick: () => onDelete(item) },
                     ]}
                   />
                 </TableCell>
@@ -137,8 +140,12 @@ export function ContactInfoTable({
       {totalPages > 1 ? (
         <div className="flex flex-col gap-3 border-t border-[#063e8e]/10 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="text-sm text-gray-700">
-            Hiển thị {(page - 1) * PAGE_SIZE + 1} đến{" "}
-            {Math.min(page * PAGE_SIZE, total)} của {total} mục
+            {tCommon("pageRange", {
+              from: (page - 1) * PAGE_SIZE + 1,
+              to: Math.min(page * PAGE_SIZE, total),
+              total,
+              unit: t("unit"),
+            })}
           </div>
           <Pagination
             page={page}

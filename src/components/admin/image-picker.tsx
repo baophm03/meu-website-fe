@@ -3,6 +3,7 @@
 import * as React from "react";
 import { ImagePlus, Search, Upload, X } from "lucide-react";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -34,8 +35,8 @@ interface AdminImagePickerProps {
   onSelect: (item: AdminMediaItem) => void;
 }
 
-function formatFileSize(size: number) {
-  if (!size) return "Ảnh hệ thống";
+function formatFileSize(size: number, systemLabel: string) {
+  if (!size) return systemLabel;
   if (size < 1024) return `${size} B`;
   if (size < 1024 * 1024) return `${(size / 1024).toFixed(1)} KB`;
   return `${(size / (1024 * 1024)).toFixed(1)} MB`;
@@ -47,6 +48,8 @@ export function AdminImagePicker({
   onOpenChange,
   onSelect,
 }: AdminImagePickerProps) {
+  const t = useTranslations("admin.imagePicker");
+  const tCommon = useTranslations("admin.common");
   const queryClient = useQueryClient();
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [search, setSearch] = useState("");
@@ -97,16 +100,16 @@ export function AdminImagePicker({
       const uploaded = response.responseData ?? null;
 
       if (!uploaded) {
-        throw new Error("Không thể tải hình ảnh lên");
+        throw new Error(t("uploadFailed"));
       }
 
       void queryClient.invalidateQueries({ queryKey: getGetApiV10FileQueryKey() });
       const nextItem = toAdminMediaItem(uploaded);
-      toast.success("Đã tải hình ảnh lên");
+      toast.success(t("uploaded"));
       onSelect(nextItem);
       onOpenChange(false);
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Không thể tải hình ảnh lên");
+      toast.error(error instanceof Error ? error.message : t("uploadFailed"));
     } finally {
       setUploading(false);
       event.target.value = "";
@@ -120,10 +123,10 @@ export function AdminImagePicker({
           <div className="flex items-start justify-between gap-4">
             <div>
               <DialogTitle className="text-xl font-semibold text-black">
-                Thư viện hình ảnh
+                {t("title")}
               </DialogTitle>
               <DialogDescription className="mt-1 text-sm text-gray-700">
-                Chọn ảnh từ API /file hoặc tải thêm ảnh mới cho bài viết.
+                {t("description")}
               </DialogDescription>
             </div>
           </div>
@@ -138,7 +141,7 @@ export function AdminImagePicker({
                 setSearch(event.target.value);
                 setPage(1);
               }}
-              placeholder="Tìm kiếm hình ảnh..."
+              placeholder={t("searchPlaceholder")}
               className="border-[#063e8e]/15 bg-white pl-9 text-gray-700 placeholder:text-gray-700"
             />
           </div>
@@ -158,7 +161,7 @@ export function AdminImagePicker({
               disabled={uploading}
             >
               <Upload className="mr-2 h-4 w-4" />
-              {uploading ? "Đang tải..." : "Tải hình ảnh"}
+              {uploading ? t("uploading") : t("upload")}
             </Button>
           </div>
         </div>
@@ -182,9 +185,9 @@ export function AdminImagePicker({
           ) : items.length === 0 ? (
             <div className="flex min-h-[240px] flex-col items-center justify-center rounded-2xl border border-dashed border-[#063e8e]/15 bg-[#063e8e]/[0.03] px-6 text-center">
               <ImagePlus className="mb-3 h-10 w-10 text-[#063e8e]" />
-              <p className="text-base font-medium text-black">Chưa có hình ảnh phù hợp</p>
+              <p className="text-base font-medium text-black">{t("emptyTitle")}</p>
               <p className="mt-1 text-sm text-gray-700">
-                Hãy thử từ khóa khác hoặc tải thêm hình ảnh vào thư viện.
+                {t("emptyHint")}
               </p>
             </div>
           ) : (
@@ -213,15 +216,15 @@ export function AdminImagePicker({
                     />
                     {item.id === selectedId ? (
                       <div className="absolute right-3 top-3 rounded-full bg-[#063e8e] px-2 py-1 text-xs font-medium text-white">
-                        Đã chọn
+                        {t("selected")}
                       </div>
                     ) : null}
                   </div>
                   <div className="space-y-1 px-4 py-3">
                     <p className="line-clamp-1 text-sm font-medium text-black">{item.name}</p>
                     <div className="flex items-center justify-between gap-2 text-xs text-gray-700">
-                      <span>{formatFileSize(item.size)}</span>
-                      <span>Tải lên</span>
+                      <span>{formatFileSize(item.size, t("systemImage"))}</span>
+                      <span>{t("uploadedLabel")}</span>
                     </div>
                   </div>
                 </button>
@@ -233,8 +236,12 @@ export function AdminImagePicker({
         {totalPages > 1 ? (
           <div className="flex shrink-0 flex-col gap-3 border-t border-[#063e8e]/10 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="text-sm text-gray-700">
-              Hiển thị {(page - 1) * PAGE_SIZE + 1} đến{" "}
-              {Math.min(page * PAGE_SIZE, total)} của {total} ảnh
+              {tCommon("pageRange", {
+                from: (page - 1) * PAGE_SIZE + 1,
+                to: Math.min(page * PAGE_SIZE, total),
+                total,
+                unit: t("unit"),
+              })}
             </div>
             <Pagination page={page} pageCount={totalPages} onChangePage={setPage} />
           </div>

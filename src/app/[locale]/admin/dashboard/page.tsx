@@ -2,6 +2,7 @@
 
 import { Link } from "@/i18n/navigation";
 import dayjs from "dayjs";
+import { useTranslations } from "next-intl";
 import {
   ArrowRight,
   Briefcase,
@@ -77,6 +78,7 @@ type DashboardMediaItem = {
 };
 
 export default function AdminDashboardPage() {
+  const t = useTranslations("admin.dashboard");
   const { data: postRes, isLoading: postLoading } = useGetApiV10Post({
     page: 1,
     pageSize: 6,
@@ -181,58 +183,58 @@ export default function AdminDashboardPage() {
   const metrics = useMemo<DashboardMetric[]>(
     () => [
       {
-        title: "Bài viết nội dung",
+        title: t("metrics.posts"),
         value: String(postTotal),
-        description: `${postTotal} bài đang quản lý`,
+        description: t("metrics.postsDesc", { count: postTotal }),
         icon: Newspaper,
         href: "/admin/posts",
       },
       {
-        title: "Tài nguyên media",
+        title: t("metrics.media"),
         value: String(mediaTotal),
-        description: `${mediaTotal} file`,
+        description: t("metrics.mediaDesc", { count: mediaTotal }),
         icon: ImageIcon,
         href: "/admin/media",
       },
       {
-        title: "Menu header",
+        title: t("metrics.header"),
         value: String(headerConfigTotal),
-        description: `${headerConfigTotal} mục điều hướng`,
+        description: t("metrics.headerDesc", { count: headerConfigTotal }),
         icon: FolderTree,
         href: "/admin/header-config",
       },
       {
-        title: "Banner",
+        title: t("metrics.banner"),
         value: String(activeBannerTotal),
-        description: `đang hoạt động / tổng ${bannerTotal} banner`,
+        description: t("metrics.bannerDesc", { count: bannerTotal }),
         icon: MonitorPlay,
         href: "/admin/website",
       },
       {
-        title: "Email nhận tin",
+        title: t("metrics.newsletter"),
         value: String(newsletterTotal),
-        description: `${newsletterTotal} email đăng ký nhận thông tin`,
+        description: t("metrics.newsletterDesc", { count: newsletterTotal }),
         icon: Mail,
         href: "/admin/newsletter-emails",
       },
       {
-        title: "Đơn liên hệ",
+        title: t("metrics.contacts"),
         value: String(contactTotal),
-        description: `${newContactTotal} đơn mới chưa xử lý`,
+        description: t("metrics.contactsDesc", { count: newContactTotal }),
         icon: Inbox,
         href: "/admin/contact-requests",
       },
       {
-        title: "Tuyển dụng",
+        title: t("metrics.jobs"),
         value: String(activeJobTotal),
-        description: `đang tuyển / tổng ${jobTotal} vị trí`,
+        description: t("metrics.jobsDesc", { count: jobTotal }),
         icon: Briefcase,
         href: "/admin/jobs",
       },
       {
-        title: "Đối tác & khách hàng",
+        title: t("metrics.partners"),
         value: String(partnerTotal),
-        description: `${partnerTotal} logo đối tác`,
+        description: t("metrics.partnersDesc", { count: partnerTotal }),
         icon: Building2,
         href: "/admin/partners",
       },
@@ -249,37 +251,38 @@ export default function AdminDashboardPage() {
       newsletterTotal,
       partnerTotal,
       postTotal,
+      t,
     ],
   );
 
   const shortcuts = useMemo<DashboardShortcut[]>(
     () => [
       {
-        title: "Quản lý header",
-        description: "Menu header và cấu trúc điều hướng",
+        title: t("shortcuts.header"),
+        description: t("shortcuts.headerDesc"),
         href: "/admin/header-config",
         icon: FolderTree,
       },
       {
-        title: "Quản lý bài viết",
-        description: "Tin tức, bài viết trang và nội dung xuất bản",
+        title: t("shortcuts.posts"),
+        description: t("shortcuts.postsDesc"),
         href: "/admin/posts",
         icon: LayoutTemplate,
       },
       {
-        title: "Cấu hình website",
-        description: "Banner trang chủ và thông tin liên hệ",
+        title: t("shortcuts.website"),
+        description: t("shortcuts.websiteDesc"),
         href: "/admin/website",
         icon: Globe,
       },
       {
-        title: "Quản lý liên hệ",
-        description: "Email nhận tin và đơn liên hệ từ website",
+        title: t("shortcuts.contacts"),
+        description: t("shortcuts.contactsDesc"),
         href: "/admin/contact-requests",
         icon: Mail,
       },
     ],
-    [],
+    [t],
   );
 
   const recentActivities = useMemo<ActivityItem[]>(() => {
@@ -287,17 +290,17 @@ export default function AdminDashboardPage() {
       ...newsItems.map((item) => ({
         id: `news-${item.id}`,
         title: item.title,
-        description: "Cập nhật trong Quản lý bài viết",
+        description: t("activity.postDesc"),
         time: item.updated_at || item.created_at,
-        badge: "Bài viết",
+        badge: t("activity.postBadge"),
         href: `/admin/posts/${item.id}`,
       })),
       ...mediaItems.map((item) => ({
         id: `media-${item.id}`,
         title: item.name,
-        description: "Cập nhật trong kho ảnh website",
+        description: t("activity.mediaDesc"),
         time: item.updated_at,
-        badge: "Ảnh",
+        badge: t("activity.mediaBadge"),
         href: "/admin/media",
       })),
       ...(contactResult.rows ?? []).map((item) => ({
@@ -305,7 +308,7 @@ export default function AdminDashboardPage() {
         title: item.fullname,
         description: item.title || item.content || "",
         time: item.created_at,
-        badge: "Liên hệ",
+        badge: t("activity.contactBadge"),
         href: "/admin/contact-requests",
       })),
     ];
@@ -313,7 +316,7 @@ export default function AdminDashboardPage() {
     return items
       .sort((left, right) => dayjs(right.time).valueOf() - dayjs(left.time).valueOf())
       .slice(0, 6);
-  }, [contactResult.rows, mediaItems, newsItems]);
+  }, [contactResult.rows, mediaItems, newsItems, t]);
 
   const spotlightNews = useMemo(() => newsItems.slice(0, 3), [newsItems]);
 
@@ -338,13 +341,12 @@ export default function AdminDashboardPage() {
             <div className="space-y-3">
               <div className="inline-flex items-center gap-2 rounded-full border border-[#063e8e]/10 bg-white/90 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#063e8e]">
                 <Sparkles className="h-3.5 w-3.5" />
-                Tổng quan hệ thống
+                {t("overview")}
               </div>
               <div>
-                <h2 className="text-3xl font-semibold text-[#163b73]">Dashboard quản trị</h2>
+                <h2 className="text-3xl font-semibold text-[#163b73]">{t("title")}</h2>
                 <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
-                  Theo dõi nhanh nội dung, tài nguyên media, cấu hình website và các biểu mẫu từ
-                  người dùng ngay trên một màn hình tổng hợp.
+                  {t("intro")}
                 </p>
               </div>
             </div>
@@ -354,17 +356,17 @@ export default function AdminDashboardPage() {
                 href="/admin/posts"
                 className="rounded-[24px] border border-[#063e8e]/10 bg-white/90 p-4 transition hover:border-[#063e8e]/20 hover:shadow-sm"
               >
-                <div className="text-xs uppercase tracking-[0.16em] text-slate-400">Xuất bản</div>
+                <div className="text-xs uppercase tracking-[0.16em] text-slate-400">{t("published")}</div>
                 <div className="mt-2 text-2xl font-semibold text-[#163b73]">{postTotal}</div>
-                <div className="mt-1 text-sm text-slate-500">bài viết đang quản lý</div>
+                <div className="mt-1 text-sm text-slate-500">{t("publishedDesc")}</div>
               </Link>
               <Link
                 href="/admin/contact-requests"
                 className="rounded-[24px] border border-[#063e8e]/10 bg-white/90 p-4 transition hover:border-[#063e8e]/20 hover:shadow-sm"
               >
-                <div className="text-xs uppercase tracking-[0.16em] text-slate-400">Phản hồi</div>
+                <div className="text-xs uppercase tracking-[0.16em] text-slate-400">{t("feedback")}</div>
                 <div className="mt-2 text-2xl font-semibold text-[#163b73]">{newContactTotal}</div>
-                <div className="mt-1 text-sm text-slate-500">đơn mới đang cần theo dõi</div>
+                <div className="mt-1 text-sm text-slate-500">{t("feedbackDesc")}</div>
               </Link>
             </div>
           </CardContent>
@@ -374,20 +376,20 @@ export default function AdminDashboardPage() {
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between gap-3">
               <div>
-                <CardTitle className="text-xl text-[#163b73]">Thông tin website</CardTitle>
+                <CardTitle className="text-xl text-[#163b73]">{t("websiteInfo")}</CardTitle>
                 <CardDescription className="text-slate-600">
-                  Thông tin liên hệ đang hiển thị trên website.
+                  {t("websiteInfoDesc")}
                 </CardDescription>
               </div>
               <Button asChild variant="outline" className="rounded-xl border-[#063e8e]/15 text-[#063e8e]">
-                <Link href="/admin/website">Cấu hình</Link>
+                <Link href="/admin/website">{t("configure")}</Link>
               </Button>
             </div>
           </CardHeader>
           <CardContent className="space-y-3">
             {contactInfos.length === 0 ? (
               <p className="rounded-[24px] border border-[#063e8e]/10 bg-[#f8fbff] p-6 text-center text-sm text-slate-500">
-                Chưa cấu hình thông tin liên hệ.
+                {t("noContactInfo")}
               </p>
             ) : (
               contactInfos.map((item) => (
@@ -429,19 +431,19 @@ export default function AdminDashboardPage() {
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between gap-3">
               <div>
-                <CardTitle className="text-xl text-[#163b73]">Hoạt động gần đây</CardTitle>
+                <CardTitle className="text-xl text-[#163b73]">{t("recent")}</CardTitle>
                 <CardDescription className="text-slate-600">
-                  Các cập nhật mới nhất từ bài viết, kho ảnh và biểu mẫu liên hệ.
+                  {t("recentDesc")}
                 </CardDescription>
               </div>
               <Badge variant="outline" className="border-[#063e8e]/15 text-[#063e8e]">
-                {recentActivities.length} mục
+                {t("items", { count: recentActivities.length })}
               </Badge>
             </div>
           </CardHeader>
           <CardContent className="space-y-3">
             {recentActivities.length === 0 ? (
-              <p className="py-8 text-center text-sm text-slate-500">Chưa có hoạt động nào.</p>
+              <p className="py-8 text-center text-sm text-slate-500">{t("noActivity")}</p>
             ) : (
               recentActivities.map((item) => (
                 <Link
@@ -470,9 +472,9 @@ export default function AdminDashboardPage() {
 
         <Card className="rounded-[30px] border-[#063e8e]/10 shadow-sm">
           <CardHeader className="pb-3">
-            <CardTitle className="text-xl text-[#163b73]">Lối tắt quản trị</CardTitle>
+            <CardTitle className="text-xl text-[#163b73]">{t("shortcutsTitle")}</CardTitle>
             <CardDescription className="text-slate-600">
-              Truy cập nhanh vào các module quan trọng trong admin.
+              {t("shortcutsDesc")}
             </CardDescription>
           </CardHeader>
           <CardContent className="grid gap-4 sm:grid-cols-2">
@@ -498,19 +500,19 @@ export default function AdminDashboardPage() {
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between gap-3">
               <div>
-                <CardTitle className="text-xl text-[#163b73]">Nội dung nổi bật</CardTitle>
+                <CardTitle className="text-xl text-[#163b73]">{t("spotlight")}</CardTitle>
                 <CardDescription className="text-slate-600">
-                  Các bài viết mới nhất đang được quản lý trong admin.
+                  {t("spotlightDesc")}
                 </CardDescription>
               </div>
               <Button asChild variant="outline" className="rounded-xl border-[#063e8e]/15 text-[#063e8e]">
-                <Link href="/admin/posts">Xem tất cả</Link>
+                <Link href="/admin/posts">{t("viewAll")}</Link>
               </Button>
             </div>
           </CardHeader>
           <CardContent className="space-y-4">
             {spotlightNews.length === 0 ? (
-              <p className="py-8 text-center text-sm text-slate-500">Chưa có bài viết nào.</p>
+              <p className="py-8 text-center text-sm text-slate-500">{t("noPosts")}</p>
             ) : (
               spotlightNews.map((item) => (
                 <Link
@@ -548,17 +550,17 @@ export default function AdminDashboardPage() {
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between gap-3">
               <div>
-                <CardTitle className="text-xl text-[#163b73]">Kho ảnh website</CardTitle>
+                <CardTitle className="text-xl text-[#163b73]">{t("mediaTitle")}</CardTitle>
                 <CardDescription className="text-slate-600">
-                  Ảnh mới nhất trong thư viện media.
+                  {t("mediaDesc")}
                 </CardDescription>
               </div>
               <div className="flex items-center gap-2">
                 <Badge variant="outline" className="border-[#063e8e]/15 text-[#063e8e]">
-                  {mediaTotal} ảnh
+                  {t("mediaCount", { count: mediaTotal })}
                 </Badge>
                 <Button asChild variant="outline" className="rounded-xl border-[#063e8e]/15 text-[#063e8e]">
-                  <Link href="/admin/media">Xem tất cả</Link>
+                  <Link href="/admin/media">{t("viewAll")}</Link>
                 </Button>
               </div>
             </div>
@@ -566,7 +568,7 @@ export default function AdminDashboardPage() {
           <CardContent>
             <div className="grid grid-cols-3 gap-3">
               {mediaItems.length === 0 ? (
-                <p className="col-span-3 py-10 text-center text-sm text-slate-500">Chưa có ảnh nào.</p>
+                <p className="col-span-3 py-10 text-center text-sm text-slate-500">{t("noMedia")}</p>
               ) : (
                 mediaItems.map((item) => (
                   <Link

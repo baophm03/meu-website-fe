@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import {
   ArrowDown,
   ArrowUp,
@@ -68,6 +69,7 @@ function MoveButtons({
   disableUp: boolean;
   disableDown: boolean;
 }) {
+  const t = useTranslations("admin.footer.editor");
   return (
     <div className="flex items-center gap-1">
       <button
@@ -75,7 +77,7 @@ function MoveButtons({
         disabled={disableUp}
         onClick={() => onMove(-1)}
         className="flex h-7 w-7 items-center justify-center rounded-md text-slate-500 transition hover:bg-[#063e8e]/10 hover:text-[#063e8e] disabled:cursor-not-allowed disabled:opacity-30"
-        title="Di chuyển lên"
+        title={t("moveUp")}
       >
         <ArrowUp className="h-3.5 w-3.5" />
       </button>
@@ -84,7 +86,7 @@ function MoveButtons({
         disabled={disableDown}
         onClick={() => onMove(1)}
         className="flex h-7 w-7 items-center justify-center rounded-md text-slate-500 transition hover:bg-[#063e8e]/10 hover:text-[#063e8e] disabled:cursor-not-allowed disabled:opacity-30"
-        title="Di chuyển xuống"
+        title={t("moveDown")}
       >
         <ArrowDown className="h-3.5 w-3.5" />
       </button>
@@ -93,13 +95,14 @@ function MoveButtons({
 }
 
 function RemoveButton({ onRemove, small }: { onRemove: () => void; small?: boolean }) {
+  const t = useTranslations("admin.footer.editor");
   return (
     <button
       type="button"
       onClick={onRemove}
       className={`flex items-center justify-center rounded-md transition hover:bg-red-50 ${small ? "h-7 w-7" : "h-8 w-8"
         }`}
-      title="Xóa"
+      title={t("remove")}
     >
       <Trash2 className={`${small ? "h-3.5 w-3.5" : "h-4 w-4"} text-red-600`} />
     </button>
@@ -107,6 +110,8 @@ function RemoveButton({ onRemove, small }: { onRemove: () => void; small?: boole
 }
 
 export function FooterEditor(props: EditorProps) {
+  const t = useTranslations("admin.footer.editor");
+  const tCommon = useTranslations("admin.common");
   const {
     columns,
     language,
@@ -139,14 +144,14 @@ export function FooterEditor(props: EditorProps) {
               <Columns3 className="h-5 w-5 text-[#063e8e]" />
             </div>
             <div>
-              <h3 className="text-lg font-semibold">Cài đặt chung</h3>
-              <p className="text-sm text-slate-500">Ngôn ngữ và trạng thái footer</p>
+              <h3 className="text-lg font-semibold">{t("general")}</h3>
+              <p className="text-sm text-slate-500">{t("generalDesc")}</p>
             </div>
           </div>
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div className="space-y-2">
-              <Label>Ngôn ngữ</Label>
+              <Label>{t("language")}</Label>
               <div className="flex gap-2">
                 {(["vi", "en"] as const).map((lang) => (
                   <Button
@@ -157,18 +162,18 @@ export function FooterEditor(props: EditorProps) {
                     onClick={() => onLanguageChange(lang)}
                     className={language === lang ? "bg-[#063e8e] hover:bg-[#063e8e]/90" : ""}
                   >
-                    {lang === "vi" ? "Tiếng Việt" : "English"}
+                    {lang === "vi" ? tCommon("languageVi") : tCommon("languageEn")}
                   </Button>
                 ))}
               </div>
             </div>
 
             <div className="space-y-2">
-              <Label>Trạng thái hiển thị</Label>
+              <Label>{t("visibility")}</Label>
               <div className="flex items-center gap-3 pt-1">
                 <Switch checked={is_active} onCheckedChange={onActiveChange} />
                 <span className="text-sm text-slate-500">
-                  {is_active ? "Đang hiển thị" : "Đang ẩn"}
+                  {is_active ? tCommon("visible") : tCommon("hidden")}
                 </span>
               </div>
             </div>
@@ -184,7 +189,7 @@ export function FooterEditor(props: EditorProps) {
               <div className="flex items-center justify-between border-b pb-3">
                 <div className="flex items-center gap-2">
                   <Columns3 className="h-4 w-4 text-slate-500" />
-                  <span className="text-sm font-medium text-slate-500">Cột {colIdx + 1}</span>
+                  <span className="text-sm font-medium text-slate-500">{t("column", { index: colIdx + 1 })}</span>
                 </div>
                 <div className="flex items-center gap-1">
                   <MoveButtons
@@ -199,7 +204,7 @@ export function FooterEditor(props: EditorProps) {
               <Input
                 value={column.title}
                 onChange={(e) => onUpdateColumnTitle(colIdx, e.target.value)}
-                placeholder="Tiêu đề cột (vd: Giải pháp, Sản phẩm...)"
+                placeholder={t("columnTitlePlaceholder")}
                 className="bg-slate-50"
               />
 
@@ -214,7 +219,7 @@ export function FooterEditor(props: EditorProps) {
                       <div className="flex items-center gap-2">
                         <Rows3 className="h-4 w-4 text-slate-500" />
                         <span className="text-xs font-medium text-slate-500">
-                          Hàng {rowIdx + 1}
+                          {t("row", { index: rowIdx + 1 })}
                         </span>
                       </div>
                       <div className="flex items-center gap-1">
@@ -287,7 +292,7 @@ export function FooterEditor(props: EditorProps) {
                             <div className="grid grid-cols-1 gap-2">
                               <div className="space-y-1">
                                 <Label className="text-xs text-slate-500">
-                                  {el.type === "text" ? "Nội dung text" : "Ảnh"}
+                                  {el.type === "text" ? t("textContent") : t("image")}
                                 </Label>
                                 {el.type === "image" ? (
                                   <div className="flex items-center gap-2">
@@ -302,7 +307,7 @@ export function FooterEditor(props: EditorProps) {
                                           e.target.value,
                                         )
                                       }
-                                      placeholder="https://... hoặc chọn từ thư viện"
+                                      placeholder={t("imagePlaceholder")}
                                       className="h-8 bg-slate-50 text-sm"
                                     />
                                     <Button
@@ -343,13 +348,13 @@ export function FooterEditor(props: EditorProps) {
                                         e.target.value,
                                       )
                                     }
-                                    placeholder="Về chúng tôi"
+                                    placeholder={t("textPlaceholder")}
                                     className="h-8 bg-slate-50 text-sm"
                                   />
                                 )}
                               </div>
                               <div className="space-y-1">
-                                <Label className="text-xs text-slate-500">Link (tùy chọn)</Label>
+                                <Label className="text-xs text-slate-500">{t("linkOptional")}</Label>
                                 <Input
                                   value={el.link}
                                   onChange={(e) =>
@@ -361,7 +366,7 @@ export function FooterEditor(props: EditorProps) {
                                       e.target.value,
                                     )
                                   }
-                                  placeholder="/about hoặc https://..."
+                                  placeholder={t("linkPlaceholder")}
                                   className="h-8 bg-slate-50 text-sm"
                                 />
                               </div>
@@ -380,7 +385,7 @@ export function FooterEditor(props: EditorProps) {
                         onClick={() => onAddElement(colIdx, rowIdx, "text")}
                       >
                         <Type className="mr-1 h-3 w-3" />
-                        Thêm text
+                        {t("addText")}
                       </Button>
                       <Button
                         type="button"
@@ -390,7 +395,7 @@ export function FooterEditor(props: EditorProps) {
                         onClick={() => onAddElement(colIdx, rowIdx, "image")}
                       >
                         <ImageIcon className="mr-1 h-3 w-3" />
-                        Thêm image
+                        {t("addImage")}
                       </Button>
                     </div>
                   </div>
@@ -404,7 +409,7 @@ export function FooterEditor(props: EditorProps) {
                 onClick={() => onAddRow(colIdx)}
               >
                 <Rows3 className="mr-2 h-4 w-4" />
-                Thêm hàng
+                {t("addRow")}
               </Button>
             </div>
           </Card>
@@ -413,7 +418,7 @@ export function FooterEditor(props: EditorProps) {
 
       <Button type="button" variant="outline" onClick={onAddColumn}>
         <Plus className="mr-2 h-4 w-4" />
-        Thêm cột
+        {t("addColumn")}
       </Button>
     </div>
   );

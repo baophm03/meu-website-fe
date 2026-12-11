@@ -5,11 +5,13 @@
  * Coded by Meu TEAM
  * OpenAPI spec version: 1.0.0
  */
+import type { PostUpdateLanguage } from './postUpdateLanguage';
 import type { PostUpdateReleaseMode } from './postUpdateReleaseMode';
 import type { PostUpdateContentStructure } from './postUpdateContentStructure';
 
 export interface PostUpdate {
   title?: string;
+  language?: PostUpdateLanguage;
   /** @nullable */
   thumbnail_id?: string | null;
   external_link?: string;

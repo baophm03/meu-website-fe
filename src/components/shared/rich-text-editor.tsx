@@ -4,14 +4,20 @@ import dynamic from "next/dynamic";
 import * as React from "react";
 import { useMemo, useRef } from "react";
 import type { JoditEditorProps } from "jodit-react";
+import { useLocale, useTranslations } from "next-intl";
+
+function EditorLoading() {
+  const t = useTranslations("admin.richText");
+  return (
+    <div className="flex min-h-[260px] items-center justify-center rounded-2xl border border-[#063e8e]/15 bg-white text-sm text-gray-500">
+      {t("loading")}
+    </div>
+  );
+}
 
 const JoditEditor = dynamic(() => import("jodit-react").then((mod) => mod.default), {
   ssr: false,
-  loading: () => (
-    <div className="flex min-h-[260px] items-center justify-center rounded-2xl border border-[#063e8e]/15 bg-white text-sm text-gray-500">
-      Đang tải trình soạn thảo...
-    </div>
-  ),
+  loading: () => <EditorLoading />,
 });
 
 interface AdminRichTextEditorProps {
@@ -198,11 +204,14 @@ function cleanPastedHtml(value: string) {
 export function AdminRichTextEditor({
   value,
   onChange,
-  placeholder = "Nhập nội dung...",
+  placeholder,
   className = "",
   minHeight = 260,
   readOnly = false,
 }: AdminRichTextEditorProps) {
+  const t = useTranslations("admin.richText");
+  const locale = useLocale();
+  const placeholderText = placeholder ?? t("placeholder");
   const editor = useRef(null);
   const [isFormatting, setIsFormatting] = React.useState(false);
   const [localValue, setLocalValue] = React.useState(value);
@@ -301,9 +310,9 @@ export function AdminRichTextEditor({
   const config: JoditEditorProps["config"] = useMemo(
     () => ({
       readonly: readOnly,
-      placeholder,
+      placeholder: placeholderText,
       minHeight,
-      language: "vi",
+      language: locale === "en" ? "en" : "vi",
       toolbarButtonSize: "middle",
       buttons: [
         "bold",
@@ -370,7 +379,7 @@ export function AdminRichTextEditor({
         },
       },
     }),
-    [minHeight, placeholder, readOnly],
+    [minHeight, placeholderText, readOnly, locale],
   );
 
   return (
@@ -506,7 +515,7 @@ export function AdminRichTextEditor({
             <div className="format-overlay">
               <div className="format-overlay-content">
                 <div className="format-spinner" />
-                <div className="format-text">Đang format nội dung...</div>
+                <div className="format-text">{t("formatting")}</div>
               </div>
             </div>
           )}

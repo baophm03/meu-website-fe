@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Loader2, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -27,13 +28,15 @@ export function DeleteUserDialog({
   handleDeleteUser,
   isPending,
 }: DeleteUserDialogProps) {
+  const t = useTranslations("admin.users");
+  const tCommon = useTranslations("admin.common");
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="rounded-3xl border-red-200">
         <DialogHeader>
-          <DialogTitle className="text-xl text-red-600">Xác nhận xóa người dùng</DialogTitle>
+          <DialogTitle className="text-xl text-red-600">{t("deleteTitle")}</DialogTitle>
           <DialogDescription>
-            Bạn có chắc muốn xóa người dùng &quot;{userToDelete?.email}&quot;? Hành động này không thể hoàn tác.
+            {t("deleteConfirm", { email: userToDelete?.email ?? "" })}
           </DialogDescription>
         </DialogHeader>
         <DialogFooter className="gap-2">
@@ -42,7 +45,7 @@ export function DeleteUserDialog({
             onClick={() => onOpenChange(false)}
             className="rounded-xl border-[#063e8e]/15"
           >
-            Hủy
+            {tCommon("cancel")}
           </Button>
           <Button
             variant="destructive"
@@ -55,7 +58,7 @@ export function DeleteUserDialog({
             ) : (
               <Trash2 className="mr-2 h-4 w-4" />
             )}
-            Xóa người dùng
+            {t("delete")}
           </Button>
         </DialogFooter>
       </DialogContent>

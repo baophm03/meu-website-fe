@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 import { useQueryClient } from "@tanstack/react-query";
 import {
 	getGetApiV10PageConfigQueryKey,
@@ -31,6 +32,7 @@ const toLeafPath = (value: string): string => {
 };
 
 export default function AdminPageConfigPage() {
+	const t = useTranslations("admin.pageConfig");
 	const queryClient = useQueryClient();
 	const [search, setSearch] = useState("");
 	const [isSubmitting, setIsSubmitting] = useState(false);
@@ -94,17 +96,17 @@ export default function AdminPageConfigPage() {
 		if (isSubmitting) return;
 
 		if (!formValues.name.trim()) {
-			toast.error("Tên trang là bắt buộc");
+			toast.error(t("nameRequired"));
 			return;
 		}
 
 		const path = toLeafPath(formValues.path);
 		if (path === "/") {
-			toast.error("Đường dẫn là bắt buộc");
+			toast.error(t("pathRequired"));
 			return;
 		}
 		if (!PATH_PATTERN.test(path)) {
-			toast.error("Đường dẫn phải bắt đầu bằng / và chỉ chứa một segment (chữ, số, -, _)");
+			toast.error(t("pathInvalid"));
 			return;
 		}
 
@@ -123,17 +125,17 @@ export default function AdminPageConfigPage() {
 		try {
 			if (formValues.id) {
 				await updatePageConfig.mutateAsync({ id: formValues.id, data: payload });
-				toast.success("Cập nhật trang thành công");
+				toast.success(t("updated"));
 			} else {
 				await createPageConfig.mutateAsync({ data: payload });
-				toast.success("Tạo trang thành công");
+				toast.success(t("created"));
 			}
 
 			await reload();
 			setFormOpen(false);
 			setFormValues(EMPTY_FORM);
 		} catch (error) {
-			toast.error(getApiErrorMessage(error, "Không thể lưu trang"));
+			toast.error(getApiErrorMessage(error, t("saveFailed")));
 		} finally {
 			setIsSubmitting(false);
 		}
@@ -146,11 +148,11 @@ export default function AdminPageConfigPage() {
 
 		try {
 			await deletePageConfig.mutateAsync({ id: deleteTarget.id });
-			toast.success("Xóa trang thành công");
+			toast.success(t("deleted"));
 			setDeleteTarget(null);
 			await reload();
 		} catch (error) {
-			toast.error(getApiErrorMessage(error, "Không thể xóa trang"));
+			toast.error(getApiErrorMessage(error, t("deleteFailed")));
 		} finally {
 			setIsSubmitting(false);
 		}

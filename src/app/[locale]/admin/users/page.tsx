@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState, useMemo } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Plus } from "lucide-react";
@@ -38,6 +39,7 @@ import {
 } from "./_components/types";
 
 export default function UsersPage() {
+  const t = useTranslations("admin.users");
   const queryClient = useQueryClient();
 
   // Filters
@@ -143,7 +145,7 @@ export default function UsersPage() {
 
   const handleCreateUser = async () => {
     if (!createForm.email.trim()) {
-      toast.error("Vui lòng nhập email");
+      toast.error(t("emailRequired"));
       return;
     }
 
@@ -157,7 +159,7 @@ export default function UsersPage() {
           last_name: createForm.last_name || undefined,
         },
       });
-      toast.success("Tạo người dùng thành công!");
+      toast.success(t("created"));
       setIsCreateDialogOpen(false);
       setCreateForm({
         email: "",
@@ -170,7 +172,7 @@ export default function UsersPage() {
       setCurrentPage(1);
     } catch (error: unknown) {
       const err = error as { message?: string };
-      toast.error(err?.message || "Tạo người dùng thất bại");
+      toast.error(err?.message || t("createFailed"));
     }
   };
 
@@ -192,12 +194,12 @@ export default function UsersPage() {
         id: selectedUser.id,
         data: updateData as UserUpdate,
       });
-      toast.success("Cập nhật người dùng thành công!");
+      toast.success(t("updated"));
       setIsEditDialogOpen(false);
       queryClient.invalidateQueries({ queryKey: ["/api/v1.0/user"], exact: false });
     } catch (error: unknown) {
       const err = error as { message?: string };
-      toast.error(err?.message || "Cập nhật người dùng thất bại");
+      toast.error(err?.message || t("updateFailed"));
     }
   };
 
@@ -205,12 +207,12 @@ export default function UsersPage() {
     if (!userToDelete) return;
     try {
       await deleteUserMutation.mutateAsync({ id: userToDelete.id });
-      toast.success("Xóa người dùng thành công!");
+      toast.success(t("deleted"));
       setIsDeleteDialogOpen(false);
       queryClient.invalidateQueries({ queryKey: ["/api/v1.0/user"], exact: false });
     } catch (error: unknown) {
       const err = error as { message?: string };
-      toast.error(err?.message || "Xóa người dùng thất bại");
+      toast.error(err?.message || t("deleteFailed"));
     }
   };
 
@@ -221,22 +223,22 @@ export default function UsersPage() {
         id: user.id,
         data: { status: newStatus },
       });
-      toast.success(`Đã ${newStatus === "active" ? "kích hoạt" : "vô hiệu hóa"} tài khoản`);
+      toast.success(newStatus === "active" ? t("activatedToast") : t("deactivatedToast"));
       queryClient.invalidateQueries({ queryKey: ["/api/v1.0/user"], exact: false });
     } catch (error: unknown) {
       const err = error as { message?: string };
-      toast.error(err?.message || "Thay đổi trạng thái thất bại");
+      toast.error(err?.message || t("statusFailed"));
     }
   };
 
   const handleResetPassword = async (user: User) => {
     try {
       await resetPasswordMutation.mutateAsync({ id: user.id });
-      toast.success(`Đã reset mật khẩu về vcci@2026 cho ${user.email}`);
+      toast.success(t("resetDone", { email: user.email }));
       queryClient.invalidateQueries({ queryKey: ["/api/v1.0/user"], exact: false });
     } catch (error: unknown) {
       const err = error as { message?: string };
-      toast.error(err?.message || "Reset mật khẩu thất bại");
+      toast.error(err?.message || t("resetFailed"));
     }
   };
 
@@ -256,7 +258,7 @@ export default function UsersPage() {
 
   const handleSaveRoles = async () => {
     if (!selectedUser || userRoles.length === 0) {
-      toast.error("Vui lòng chọn ít nhất một vai trò");
+      toast.error(t("roleRequired"));
       return;
     }
 
@@ -319,12 +321,12 @@ export default function UsersPage() {
         }
       }
 
-      toast.success("Cập nhật vai trò thành công!");
+      toast.success(t("rolesUpdated"));
       setIsRoleDialogOpen(false);
       queryClient.invalidateQueries({ queryKey: ["/api/v1.0/user"], exact: false });
     } catch (error: unknown) {
       const err = error as { message?: string };
-      toast.error(err?.message || "Cập nhật vai trò thất bại");
+      toast.error(err?.message || t("rolesFailed"));
     }
   };
 
@@ -360,9 +362,9 @@ export default function UsersPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-[#163b73]">Quản lý Người dùng</h1>
+          <h1 className="text-3xl font-bold text-[#163b73]">{t("title")}</h1>
           <p className="mt-1 text-sm text-slate-600">
-            Quản lý tài khoản và vai trò người dùng
+            {t("subtitle")}
           </p>
         </div>
         <Can I="CREATE" a="USERS">
@@ -371,7 +373,7 @@ export default function UsersPage() {
             className="rounded-xl bg-[#063e8e] text-white hover:bg-[#063e8e]/90"
           >
             <Plus className="mr-2 h-4 w-4" />
-            Thêm người dùng
+            {t("add")}
           </Button>
         </Can>
       </div>

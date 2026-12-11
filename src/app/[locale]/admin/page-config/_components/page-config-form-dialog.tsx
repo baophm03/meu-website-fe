@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import {
 	Dialog,
@@ -47,6 +48,8 @@ export function PageConfigFormDialog({
 	isSubmitting,
 	onSubmit,
 }: PageConfigFormDialogProps) {
+	const t = useTranslations("admin.pageConfig");
+	const tCommon = useTranslations("admin.common");
 	const setField = <K extends keyof PageConfigFormValues>(key: K, value: PageConfigFormValues[K]) =>
 		onFormValuesChange((previous) => ({ ...previous, [key]: value }));
 	const isEditing = Boolean(formValues.id);
@@ -56,10 +59,10 @@ export function PageConfigFormDialog({
 			<DialogContent className="rounded-3xl border-[#063e8e]/15 bg-white text-gray-700 shadow-xl sm:max-w-3xl">
 				<DialogHeader>
 					<DialogTitle className="text-[#063e8e]">
-						{formValues.id ? "Chỉnh sửa trang" : "Thêm trang"}
+						{formValues.id ? t("editTitle") : t("addTitle")}
 					</DialogTitle>
 					<DialogDescription className="text-gray-700">
-						Cấu hình trang tĩnh trên website - tên, đường dẫn và trạng thái hiển thị.
+						{t("formDesc")}
 					</DialogDescription>
 				</DialogHeader>
 
@@ -68,29 +71,29 @@ export function PageConfigFormDialog({
 					<div className="space-y-4">
 						<div>
 							<Label className="mb-1.5 block text-gray-700">
-								Tên trang (VI) <span className="text-red-600">*</span>
+								{t("nameVi")} <span className="text-red-600">*</span>
 							</Label>
 							<Input
 								value={formValues.name}
 								onChange={(event) => setField("name", event.target.value)}
-								placeholder="VD: Giải pháp / Chuyển đổi số"
+								placeholder={t("nameViPlaceholder")}
 								className={fieldClassName}
 							/>
 						</div>
 
 						<div>
-							<Label className="mb-1.5 block text-gray-700">Tên trang (EN)</Label>
+							<Label className="mb-1.5 block text-gray-700">{t("nameEn")}</Label>
 							<Input
 								value={formValues.name_en}
 								onChange={(event) => setField("name_en", event.target.value)}
-								placeholder="Solutions / Digital Transformation"
+								placeholder={t("nameEnPlaceholder")}
 								className={fieldClassName}
 							/>
 						</div>
 
 						<div>
 							<Label className="mb-1.5 block text-gray-700">
-								Đường dẫn <span className="text-red-600">*</span>
+								{t("path")} <span className="text-red-600">*</span>
 							</Label>
 							<Input
 								value={formValues.path}
@@ -105,12 +108,12 @@ export function PageConfigFormDialog({
 								}
 							/>
 							<p className="mt-1 text-xs text-gray-500">
-								Mỗi đường dẫn chỉ dùng cho một trang. Hệ thống lưu segment cuối của URL.
+								{t("pathHint")}
 							</p>
 						</div>
 
 						<div>
-							<Label className="mb-1.5 block text-gray-700">Loại trang</Label>
+							<Label className="mb-1.5 block text-gray-700">{t("type")}</Label>
 							<Select
 								value={formValues.type}
 								onValueChange={(value) => setField("type", value as PageConfigFormValues["type"])}
@@ -120,15 +123,15 @@ export function PageConfigFormDialog({
 								</SelectTrigger>
 								<SelectContent className={selectContentClassName}>
 									<SelectItem value="designed" className={selectItemClassName}>
-										Thiết kế sẵn
+										{t("typeDesigned")}
 									</SelectItem>
 									<SelectItem value="content" className={selectItemClassName}>
-										Nội dung
+										{t("typeContent")}
 									</SelectItem>
 								</SelectContent>
 							</Select>
 							<p className="mt-1 text-xs text-gray-500">
-								&ldquo;Thiết kế sẵn&rdquo;: render UI tĩnh có sẵn. &ldquo;Nội dung&rdquo;: hiển thị các bài viết gắn với trang.
+								{t("typeHint")}
 							</p>
 						</div>
 					</div>
@@ -136,22 +139,22 @@ export function PageConfigFormDialog({
 					{/* Cột 2: mô tả */}
 					<div className="space-y-4">
 						<div>
-							<Label className="mb-1.5 block text-gray-700">Mô tả (VI)</Label>
+							<Label className="mb-1.5 block text-gray-700">{t("descVi")}</Label>
 							<Textarea
 								value={formValues.description}
 								onChange={(event) => setField("description", event.target.value)}
-								placeholder="Mô tả ngắn về trang"
+								placeholder={t("descViPlaceholder")}
 								rows={4}
 								className={fieldClassName}
 							/>
 						</div>
 
 						<div>
-							<Label className="mb-1.5 block text-gray-700">Mô tả (EN)</Label>
+							<Label className="mb-1.5 block text-gray-700">{t("descEn")}</Label>
 							<Textarea
 								value={formValues.description_en}
 								onChange={(event) => setField("description_en", event.target.value)}
-								placeholder="Short description in English"
+								placeholder={t("descEnPlaceholder")}
 								rows={4}
 								className={fieldClassName}
 							/>
@@ -161,8 +164,8 @@ export function PageConfigFormDialog({
 
 				<div className="flex items-center justify-between rounded-2xl border border-[#063e8e]/10 bg-[#f8fbff] px-4 py-3">
 					<div>
-						<Label className="block text-gray-700">Đang hoạt động</Label>
-						<p className="text-xs text-gray-500">Tắt để ẩn trang khỏi website</p>
+						<Label className="block text-gray-700">{t("active")}</Label>
+						<p className="text-xs text-gray-500">{t("activeHint")}</p>
 					</div>
 					<Switch
 						checked={formValues.is_active}
@@ -178,7 +181,7 @@ export function PageConfigFormDialog({
 						disabled={isSubmitting}
 						className="rounded-xl border-[#063e8e]/20 text-[#063e8e]"
 					>
-						Hủy
+						{tCommon("cancel")}
 					</Button>
 					<Button
 						type="button"
@@ -186,7 +189,7 @@ export function PageConfigFormDialog({
 						disabled={isSubmitting}
 						className="rounded-xl bg-[#063e8e] text-white hover:bg-[#063e8e]/90"
 					>
-						{isSubmitting ? "Đang lưu..." : "Lưu trang"}
+						{isSubmitting ? tCommon("saving") : t("save")}
 					</Button>
 				</DialogFooter>
 			</DialogContent>

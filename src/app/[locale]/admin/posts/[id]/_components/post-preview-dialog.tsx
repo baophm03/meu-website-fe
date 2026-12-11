@@ -1,6 +1,7 @@
 "use client";
 
 import { CalendarDays, Eye } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 import { SafeImage } from "@/components/shared/safe-image";
 import {
   Dialog,
@@ -19,13 +20,13 @@ interface PostPreviewDialogProps {
   pageConfigNames: string[];
 }
 
-const formatPreviewDate = (value: string) => {
+const formatPreviewDate = (value: string, locale: string) => {
   if (!value) return "";
 
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return value;
 
-  return date.toLocaleDateString("vi-VN", {
+  return date.toLocaleDateString(locale === "en" ? "en-US" : "vi-VN", {
     day: "2-digit",
     month: "long",
     year: "numeric",
@@ -45,9 +46,12 @@ export function PostPreviewDialog({
   form,
   pageConfigNames,
 }: PostPreviewDialogProps) {
-  const title = form.title.trim() || "Tiêu đề bài viết";
+  const t = useTranslations("admin.postPreview");
+  const tCommon = useTranslations("admin.common");
+  const locale = useLocale();
+  const title = form.title.trim() || t("untitled");
   const publishedAt = form.published_at || form.created_at;
-  const dateLabel = formatPreviewDate(publishedAt);
+  const dateLabel = formatPreviewDate(publishedAt, locale);
   const sections = form.post_content;
 
   return (
@@ -57,15 +61,14 @@ export function PostPreviewDialog({
           <div className="flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center gap-2 rounded-full bg-[#063e8e]/10 px-3 py-1 text-xs font-semibold text-[#063e8e]">
               <Eye className="h-3.5 w-3.5" />
-              Bản xem trước
+              {t("badge")}
             </span>
             <DialogTitle className="text-lg font-semibold text-black">
-              Xem trước bài viết
+              {t("title")}
             </DialogTitle>
           </div>
           <DialogDescription className="text-sm text-gray-600">
-            Bài viết chưa được xuất bản. Nội dung bên dưới phản ánh dữ liệu hiện
-            tại trên form.
+            {t("notPublished")}
           </DialogDescription>
         </DialogHeader>
 
@@ -79,7 +82,7 @@ export function PostPreviewDialog({
               ) : null}
               {form.is_hidden ? (
                 <span className="rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-medium text-amber-700">
-                  Đang ẩn
+                  {tCommon("hidden")}
                 </span>
               ) : null}
             </div>
@@ -118,7 +121,7 @@ export function PostPreviewDialog({
                 />
               ) : (
                 <div className="flex h-full items-center justify-center px-6 text-center text-sm text-slate-500">
-                  Chưa chọn hình ảnh đại diện
+                  {t("noThumbnail")}
                 </div>
               )}
             </div>
@@ -126,7 +129,7 @@ export function PostPreviewDialog({
             <div className="mt-12">
               {sections.length === 0 ? (
                 <div className="rounded-2xl border border-dashed border-[#063e8e]/20 bg-[#063e8e]/[0.02] px-6 py-10 text-center text-sm text-slate-500">
-                  Chưa có nội dung bài viết.
+                  {t("noContent")}
                 </div>
               ) : null}
 
@@ -182,7 +185,7 @@ export function PostPreviewDialog({
                         </div>
                       ) : (
                         <div className="rounded-xl border border-dashed border-slate-200 px-5 py-8 text-center text-sm text-slate-500">
-                          Section hình ảnh chưa có ảnh.
+                          {t("noImages")}
                         </div>
                       )}
                     </div>

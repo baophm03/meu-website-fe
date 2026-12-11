@@ -52,6 +52,7 @@ export default function SearchResults() {
 				const token = useAuthStore.getState().appAccessToken;
 				const res = await getApiV10Post(
 					{
+						language: isVi ? "vi" : "en",
 						page: targetPage,
 						pageSize: PAGE_SIZE,
 						sortField: "published_at",
@@ -77,7 +78,7 @@ export default function SearchResults() {
 				setLoading(false);
 			}
 		},
-		[],
+		[isVi],
 	);
 
 	// Refetch whenever the `q` search param changes.

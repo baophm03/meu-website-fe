@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Loader2, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -27,14 +28,15 @@ export function DeleteRoleDialog({
   onConfirm,
   isPending,
 }: DeleteRoleDialogProps) {
+  const t = useTranslations("admin.roles");
+  const tCommon = useTranslations("admin.common");
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="rounded-3xl border-red-200">
         <DialogHeader>
-          <DialogTitle className="text-xl text-red-600">Xác nhận xóa vai trò</DialogTitle>
+          <DialogTitle className="text-xl text-red-600">{t("deleteTitle")}</DialogTitle>
           <DialogDescription>
-            Bạn có chắc muốn xóa vai trò &quot;{roleToDelete?.name}&quot;? Hành động này không thể
-            hoàn tác.
+            {t("deleteConfirm", { name: roleToDelete?.name ?? "" })}
           </DialogDescription>
         </DialogHeader>
         <DialogFooter className="gap-2">
@@ -43,7 +45,7 @@ export function DeleteRoleDialog({
             onClick={() => onOpenChange(false)}
             className="rounded-xl border-[#063e8e]/15"
           >
-            Hủy
+            {tCommon("cancel")}
           </Button>
           <Button
             variant="destructive"
@@ -56,7 +58,7 @@ export function DeleteRoleDialog({
             ) : (
               <Trash2 className="mr-2 h-4 w-4" />
             )}
-            Xóa vai trò
+            {t("delete")}
           </Button>
         </DialogFooter>
       </DialogContent>

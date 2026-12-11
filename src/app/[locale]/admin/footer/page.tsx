@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { Columns3, Plus } from "lucide-react";
 import { toast } from "sonner";
@@ -29,6 +30,9 @@ const PAGE_SIZE = 10;
 const FOOTER_CREATE_ID = "00000000-0000-0000-0000-000000000000";
 
 export default function AdminFooterPage() {
+  const t = useTranslations("admin.footer");
+  const tCommon = useTranslations("admin.common");
+  const uiLocale = useLocale();
   const router = useRouter();
   const queryClient = useQueryClient();
   const [search, setSearch] = useState("");
@@ -63,11 +67,11 @@ export default function AdminFooterPage() {
     setDeleting(true);
     try {
       await deleteFooter.mutateAsync({ id: String(deleteTarget.id) });
-      toast.success("Đã xóa footer");
+      toast.success(t("deleted"));
       setDeleteTarget(null);
       await reload();
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Không thể xóa footer");
+      toast.error(error instanceof Error ? error.message : t("deleteFailed"));
     } finally {
       setDeleting(false);
     }
@@ -77,12 +81,12 @@ export default function AdminFooterPage() {
     <div className="space-y-8">
       <AdminTableLayout
         searchValue={search}
-        searchPlaceholder="Tìm theo ngôn ngữ (vi/en)..."
-        actionLabel="Tạo footer"
+        searchPlaceholder={t("searchPlaceholder")}
+        actionLabel={t("create")}
         actionIcon={<Plus className="mr-2 h-4 w-4" />}
         actionMeta={
           <div className="rounded-xl border border-[#063e8e]/15 bg-[#f8fbff] px-4 py-2 text-sm font-semibold text-[#163b73]">
-            Tổng số footer: {total}
+            {t("total", { count: total })}
           </div>
         }
         onSearchChange={(value) => {
@@ -94,12 +98,12 @@ export default function AdminFooterPage() {
         <Table>
           <TableHeader>
             <TableRow className="border-0 bg-[#063e8e] hover:bg-[#063e8e]">
-              <TableHead className="w-16 py-4 text-center text-white">STT</TableHead>
-              <TableHead className="py-4 text-center text-white">Ngôn ngữ</TableHead>
-              <TableHead className="py-4 text-center text-white">Số cột</TableHead>
-              <TableHead className="py-4 text-center text-white">Trạng thái</TableHead>
-              <TableHead className="py-4 text-center text-white">Cập nhật</TableHead>
-              <TableHead className="w-[120px] py-4 text-center text-white">Thao tác</TableHead>
+              <TableHead className="w-16 py-4 text-center text-white">{tCommon("index")}</TableHead>
+              <TableHead className="py-4 text-center text-white">{t("columns.language")}</TableHead>
+              <TableHead className="py-4 text-center text-white">{t("columns.columnCount")}</TableHead>
+              <TableHead className="py-4 text-center text-white">{tCommon("status")}</TableHead>
+              <TableHead className="py-4 text-center text-white">{t("columns.updated")}</TableHead>
+              <TableHead className="w-[120px] py-4 text-center text-white">{tCommon("actions")}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -114,7 +118,7 @@ export default function AdminFooterPage() {
             ) : items.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={6} className="py-16 text-center text-gray-400">
-                  Chưa có footer nào. Tạo footer đầu tiên cho website.
+                  {t("empty")}
                 </TableCell>
               </TableRow>
             ) : (
@@ -137,7 +141,7 @@ export default function AdminFooterPage() {
                     </div>
                   </TableCell>
                   <TableCell className="py-3 text-center text-sm text-gray-700">
-                    {item.footer_columns?.length ?? 0} cột
+                    {t("columnCount", { count: item.footer_columns?.length ?? 0 })}
                   </TableCell>
                   <TableCell className="py-3 text-center">
                     <Badge
@@ -147,12 +151,12 @@ export default function AdminFooterPage() {
                           : "bg-slate-100 text-slate-500 hover:bg-slate-100"
                       }
                     >
-                      {item.is_active ? "Đang hiển thị" : "Ẩn"}
+                      {item.is_active ? tCommon("visible") : t("hidden")}
                     </Badge>
                   </TableCell>
                   <TableCell className="py-3 text-center text-sm text-gray-500">
                     {item.updated_at
-                      ? new Date(item.updated_at).toLocaleDateString("vi-VN")
+                      ? new Date(item.updated_at).toLocaleDateString(uiLocale === "en" ? "en-US" : "vi-VN")
                       : "-"}
                   </TableCell>
                   <TableCell className="py-3 text-center">
@@ -160,12 +164,12 @@ export default function AdminFooterPage() {
                       actions={[
                         {
                           kind: "edit",
-                          label: "Chỉnh sửa footer",
+                          label: t("edit"),
                           onClick: () => router.push(`/admin/footer/edit/${item.id}`),
                         },
                         {
                           kind: "delete",
-                          label: "Xóa footer",
+                          label: t("delete"),
                           onClick: () => setDeleteTarget(item),
                         },
                       ]}
@@ -180,8 +184,12 @@ export default function AdminFooterPage() {
         {totalPages > 1 ? (
           <div className="flex flex-col gap-3 border-t border-[#063e8e]/10 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="text-sm text-gray-700">
-              Hiển thị {(page - 1) * PAGE_SIZE + 1} đến {Math.min(page * PAGE_SIZE, total)} của{" "}
-              {total} footer
+              {tCommon("pageRange", {
+                from: (page - 1) * PAGE_SIZE + 1,
+                to: Math.min(page * PAGE_SIZE, total),
+                total,
+                unit: t("unit"),
+              })}
             </div>
             <Pagination page={page} pageCount={totalPages} onChangePage={setPage} />
           </div>
@@ -190,13 +198,12 @@ export default function AdminFooterPage() {
 
       <AdminDeleteDialog
         open={!!deleteTarget}
-        title="Xóa footer"
+        title={t("deleteTitle")}
         description={
-          <>
-            Bạn có chắc muốn xóa footer ngôn ngữ{" "}
-            <span className="font-semibold uppercase">{deleteTarget?.language}</span>? Tất cả cột,
-            hàng và phần tử bên trong sẽ bị xóa vĩnh viễn.
-          </>
+          t.rich("deleteConfirm", {
+            language: deleteTarget?.language ?? "",
+            lang: (chunks) => <span className="font-semibold uppercase">{chunks}</span>,
+          })
         }
         onOpenChange={(open) => !open && !deleting && setDeleteTarget(null)}
         onConfirm={handleDelete}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import {
   Image as ImageIcon,
@@ -37,6 +38,8 @@ import {
 import { formatDateTime } from "@/utils/date";
 
 export default function AdminMediaPage() {
+  const t = useTranslations("admin.media");
+  const tCommon = useTranslations("admin.common");
   const queryClient = useQueryClient();
   const [search, setSearch] = useState("");
   const [saving, setSaving] = useState(false);
@@ -89,11 +92,11 @@ export default function AdminMediaPage() {
           original: data.name,
         },
       });
-      toast.success("Đã tải ảnh lên thành công");
+      toast.success(t("uploaded"));
       setDialogOpen(false);
       await reload();
     } catch (error) {
-      toast.error(resolveApiError(error, "Không thể tải ảnh lên"));
+      toast.error(resolveApiError(error, t("uploadFailed")));
     } finally {
       setSaving(false);
     }
@@ -104,11 +107,11 @@ export default function AdminMediaPage() {
 
     try {
       await deleteFile.mutateAsync({ id: deleteTarget.id ?? "" });
-      toast.success("Đã xóa ảnh thành công");
+      toast.success(t("deleted"));
       setDeleteTarget(null);
       await reload();
     } catch (error) {
-      toast.error(resolveApiError(error, "Không thể xóa ảnh"));
+      toast.error(resolveApiError(error, t("deleteFailed")));
     }
   };
 
@@ -116,12 +119,12 @@ export default function AdminMediaPage() {
     <div className="space-y-8">
       <AdminTableLayout
         searchValue={search}
-        searchPlaceholder="Tìm kiếm ảnh và video..."
-        actionLabel="Tải ảnh lên"
+        searchPlaceholder={t("searchPlaceholder")}
+        actionLabel={t("upload")}
         actionIcon={<Plus className="mr-2 h-4 w-4" />}
         actionMeta={
           <div className="rounded-xl border border-[#063e8e]/15 bg-[#f8fbff] px-4 py-2 text-sm font-semibold text-[#163b73]">
-            Tổng số ảnh: {total}
+            {t("total", { count: total })}
           </div>
         }
         onSearchChange={(value) => {
@@ -142,9 +145,9 @@ export default function AdminMediaPage() {
               <div className="flex h-16 w-16 items-center justify-center rounded-[22px] bg-[#063e8e]/10 text-[#063e8e]">
                 <ImageIcon className="h-8 w-8" />
               </div>
-              <h2 className="mt-5 text-lg font-semibold text-slate-800">Chưa có ảnh phù hợp</h2>
+              <h2 className="mt-5 text-lg font-semibold text-slate-800">{t("empty")}</h2>
               <p className="mt-2 max-w-md text-sm leading-6 text-slate-500">
-                Hãy tải ảnh mới hoặc thử lại với từ khóa khác để tìm đúng hình ảnh bạn cần.
+                {t("emptyHint")}
               </p>
             </div>
           ) : (
@@ -207,8 +210,12 @@ export default function AdminMediaPage() {
         {totalPages > 1 ? (
           <div className="flex flex-col gap-3 border-t border-[#063e8e]/10 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="text-sm text-gray-700">
-              Hiển thị {(page - 1) * PAGE_SIZE + 1} đến{" "}
-              {Math.min(page * PAGE_SIZE, total)} của {total} ảnh
+              {tCommon("pageRange", {
+                from: (page - 1) * PAGE_SIZE + 1,
+                to: Math.min(page * PAGE_SIZE, total),
+                total,
+                unit: t("unit"),
+              })}
             </div>
             <Pagination
               page={page}
@@ -228,11 +235,12 @@ export default function AdminMediaPage() {
 
       <AdminDeleteDialog
         open={!!deleteTarget}
-        title="Xóa ảnh"
+        title={t("deleteTitle")}
         description={
-          <>
-            Bạn có chắc muốn xóa ảnh <span className="font-semibold">{deleteTarget?.original}</span>?
-          </>
+          t.rich("deleteConfirm", {
+            name: deleteTarget?.original ?? "",
+            b: (chunks) => <span className="font-semibold">{chunks}</span>,
+          })
         }
         onOpenChange={(open) => !open && setDeleteTarget(null)}
         onConfirm={handleDelete}

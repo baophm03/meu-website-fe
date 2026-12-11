@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { ArrowLeft, Loader2, Plus, Save } from "lucide-react";
 import { toast } from "sonner";
@@ -22,6 +23,9 @@ import { FooterEditor } from "../../_components/footer-editor";
 const FOOTER_CREATE_ID = "00000000-0000-0000-0000-000000000000";
 
 export default function FooterFormPage() {
+  const t = useTranslations("admin.footer");
+  const tCommon = useTranslations("admin.common");
+  const uiLocale = useLocale();
   const params = useParams();
   const router = useRouter();
   const id = String(params.id);
@@ -70,10 +74,10 @@ export default function FooterFormPage() {
       const payload = getSubmitData() as FooterMutate;
       if (isEdit) {
         await updateFooter.mutateAsync({ id, data: payload });
-        toast.success("Đã cập nhật footer");
+        toast.success(t("updated"));
       } else {
         await createFooter.mutateAsync({ data: payload });
-        toast.success("Đã tạo footer mới");
+        toast.success(t("created"));
       }
       await queryClient.invalidateQueries({ queryKey: getGetApiV10FooterQueryKey() });
       router.push("/admin/footer");
@@ -82,8 +86,8 @@ export default function FooterFormPage() {
         error instanceof Error
           ? error.message
           : isEdit
-            ? "Không thể cập nhật footer"
-            : "Không thể tạo footer"
+            ? t("updateFailed")
+            : t("createFailed")
       );
     } finally {
       setSaving(false);
@@ -102,7 +106,7 @@ export default function FooterFormPage() {
     return (
       <Card>
         <div className="p-8 text-center text-slate-500">
-          Không tìm thấy footer hoặc đã xảy ra lỗi.
+          {t("notFound")}
         </div>
       </Card>
     );
@@ -113,22 +117,24 @@ export default function FooterFormPage() {
       <Card>
         <div className="flex items-center justify-between p-6">
           <div>
-            <h1 className="text-2xl font-bold">{isEdit ? "Chỉnh sửa Footer" : "Tạo Footer Mới"}</h1>
+            <h1 className="text-2xl font-bold">{isEdit ? t("editTitle") : t("createTitle")}</h1>
             <p className="mt-1 text-sm text-slate-500">
               {isEdit && footer ? (
-                <>
-                  Ngôn ngữ: <span className="font-semibold uppercase">{footer.language}</span> · Tạo
-                  lúc{" "}
-                  {footer.created_at ? new Date(footer.created_at).toLocaleString("vi-VN") : "-"}
-                </>
+                t.rich("meta", {
+                  language: footer.language ?? "",
+                  time: footer.created_at
+                    ? new Date(footer.created_at).toLocaleString(uiLocale === "en" ? "en-US" : "vi-VN")
+                    : "-",
+                  lang: (chunks) => <span className="font-semibold uppercase">{chunks}</span>,
+                })
               ) : (
-                "Footer theo cấu trúc: Cột → Hàng → Phần tử (text/image). Dùng nút mũi tên để đổi thứ tự."
+                t("structureHint")
               )}
             </p>
           </div>
           <Button type="button" variant="outline" onClick={() => router.push("/admin/footer")}>
             <ArrowLeft className="mr-2 h-4 w-4" />
-            Quay lại
+            {tCommon("back")}
           </Button>
         </div>
       </Card>
@@ -155,7 +161,7 @@ export default function FooterFormPage() {
 
         <div className="flex items-center justify-end gap-2">
           <Button type="button" variant="outline" onClick={() => router.push("/admin/footer")}>
-            Hủy
+            {tCommon("cancel")}
           </Button>
           <Button
             type="submit"
@@ -169,7 +175,7 @@ export default function FooterFormPage() {
             ) : (
               <Plus className="mr-2 h-4 w-4" />
             )}
-            {isEdit ? "Cập nhật footer" : "Tạo footer"}
+            {isEdit ? t("update") : t("create")}
           </Button>
         </div>
       </form>

@@ -10,6 +10,7 @@ import type { SortFieldParameter } from './sortFieldParameter';
 import type { SortOrderParameter } from './sortOrderParameter';
 import type { PageParameter } from './pageParameter';
 import type { PageSizeParameter } from './pageSizeParameter';
+import type { GetApiV10PostLanguage } from './getApiV10PostLanguage';
 
 export type GetApiV10PostParams = {
 /**
@@ -34,4 +35,8 @@ page?: PageParameter;
  * @minimum 1
  */
 pageSize?: PageSizeParameter;
+/**
+ * Filter posts by language
+ */
+language?: GetApiV10PostLanguage;
 };

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Plus, Loader2 } from "lucide-react";
@@ -33,6 +34,7 @@ import { DeleteRoleDialog } from "./_components/DeleteRoleDialog";
 import { Pagination } from "./_components/Pagination";
 
 export default function RolesPage() {
+  const t = useTranslations("admin.roles");
   const queryClient = useQueryClient();
   const [selectedRole, setSelectedRole] = useState<Role | null>(null);
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
@@ -156,11 +158,11 @@ export default function RolesPage() {
         });
       }
 
-      toast.success(selectedRole ? "Đã cập nhật vai trò" : "Đã tạo vai trò mới");
+      toast.success(selectedRole ? t("updated") : t("created"));
       setIsEditDialogOpen(false);
       await invalidateRoles();
     } catch {
-      toast.error("Không thể lưu vai trò. Vui lòng thử lại.");
+      toast.error(t("saveFailed"));
     } finally {
       setIsSaving(false);
     }
@@ -187,11 +189,11 @@ export default function RolesPage() {
       queryClient.removeQueries({
         queryKey: getGetApiV10RoleIdPermissionQueryKey(selectedRole.id),
       });
-      toast.success("Đã cập nhật quyền hạn");
+      toast.success(t("permissionsUpdated"));
       setIsPermDialogOpen(false);
       await invalidateRoles();
     } catch {
-      toast.error("Không thể lưu quyền hạn. Vui lòng thử lại.");
+      toast.error(t("permissionsFailed"));
     } finally {
       setIsSaving(false);
     }
@@ -202,12 +204,12 @@ export default function RolesPage() {
     setIsSaving(true);
     try {
       await deleteRole.mutateAsync({ id: roleToDelete.id });
-      toast.success("Đã xóa vai trò");
+      toast.success(t("deleted"));
       setIsDeleteDialogOpen(false);
       setRoleToDelete(null);
       await invalidateRoles();
     } catch {
-      toast.error("Không thể xóa vai trò. Vui lòng thử lại.");
+      toast.error(t("deleteFailed"));
     } finally {
       setIsSaving(false);
     }
@@ -217,9 +219,9 @@ export default function RolesPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-[#163b73]">Quản lý Vai trò</h1>
+          <h1 className="text-3xl font-bold text-[#163b73]">{t("title")}</h1>
           <p className="mt-1 text-sm text-slate-600">
-            Quản lý vai trò và phân quyền cho người dùng ({totalRoles} vai trò)
+            {t("subtitle", { count: totalRoles })}
           </p>
         </div>
         <Can I="CREATE" a="ROLES">
@@ -228,7 +230,7 @@ export default function RolesPage() {
             className="rounded-xl bg-[#063e8e] text-white hover:bg-[#063e8e]/90"
           >
             <Plus className="mr-2 h-4 w-4" />
-            Tạo vai trò mới
+            {t("create")}
           </Button>
         </Can>
       </div>
@@ -255,7 +257,7 @@ export default function RolesPage() {
 
       {roles.length === 0 && !isLoading && (
         <div className="rounded-[20px] border border-[#063e8e]/10 bg-[#f8fbff] p-10 text-center">
-          <p className="text-slate-500">Chưa có vai trò nào</p>
+          <p className="text-slate-500">{t("empty")}</p>
         </div>
       )}
 

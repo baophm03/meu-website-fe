@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useTranslations } from "next-intl";
 import { FolderTree } from "lucide-react";
 import { AdminStatsGrid } from "@/components/admin/admin-stats-grid";
 
@@ -15,21 +16,22 @@ export function HeaderConfigStats({
   root,
   nested,
 }: HeaderConfigStatsProps) {
+  const t = useTranslations("admin.headerConfig");
   return (
     <AdminStatsGrid
       items={[
         {
-          label: "Tổng danh mục",
+          label: t("stats.total"),
           value: total,
           icon: <FolderTree className="h-4 w-4 text-[#063e8e]" />,
         },
         {
-          label: "Danh mục cha",
+          label: t("stats.root"),
           value: root,
           icon: <FolderTree className="h-4 w-4 text-[#063e8e]" />,
         },
         {
-          label: "Danh mục con",
+          label: t("stats.nested"),
           value: nested,
           icon: <FolderTree className="h-4 w-4 text-[#063e8e]" />,
         },

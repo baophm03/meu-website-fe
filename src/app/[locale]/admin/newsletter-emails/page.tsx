@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import * as React from "react";
 import { Mail } from "lucide-react";
 import { toast } from "sonner";
@@ -62,6 +63,8 @@ function buildNewsletterFilters(search: string, seenFilter: SeenFilter) {
 }
 
 export default function AdminNewsletterEmailsPage() {
+  const t = useTranslations("admin.newsletter");
+  const tCommon = useTranslations("admin.common");
   const queryClient = useQueryClient();
   const [search, setSearch] = useState("");
   const [seenFilter, setSeenFilter] = useState<SeenFilter>("all");
@@ -104,13 +107,13 @@ export default function AdminNewsletterEmailsPage() {
 
     try {
       await deleteSubscription.mutateAsync({ id: deleteTarget.id });
-      toast.success("Đã xóa email đăng ký nhận thông tin");
+      toast.success(t("deleted"));
       setDeleteTarget(null);
       await queryClient.invalidateQueries({
         queryKey: getGetApiV10NewsletterSubscriptionQueryKey(),
       });
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Không thể xóa email đăng ký");
+      toast.error(error instanceof Error ? error.message : t("deleteFailed"));
     }
   };
 
@@ -127,7 +130,7 @@ export default function AdminNewsletterEmailsPage() {
         queryKey: getGetApiV10NewsletterSubscriptionQueryKey(),
       });
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Không thể cập nhật trạng thái đã xem");
+      toast.error(error instanceof Error ? error.message : t("seenFailed"));
     }
   };
 
@@ -147,38 +150,37 @@ export default function AdminNewsletterEmailsPage() {
           />
         </svg>
         <div className="text-sm">
-          <p className="font-semibold">Cảnh báo xóa dữ liệu</p>
+          <p className="font-semibold">{t("warningTitle")}</p>
           <p className="mt-0.5 text-red-700">
-            Việc xóa email sẽ làm mất dữ liệu hoàn toàn và không thể hoàn tác
-            được. Vui lòng cân nhắc thật kỹ trước khi xóa.
+            {t("warning")}
           </p>
         </div>
       </div>
 
       <AdminTableLayout
         searchValue={search}
-        searchPlaceholder="Tìm kiếm email đăng ký..."
+        searchPlaceholder={t("searchPlaceholder")}
         filters={
           <Select value={seenFilter} onValueChange={(value) => handleSeenFilterChange(value as SeenFilter)}>
             <SelectTrigger className={selectTriggerClassName}>
-              <SelectValue placeholder="Trạng thái" />
+              <SelectValue placeholder={tCommon("status")} />
             </SelectTrigger>
             <SelectContent className={selectContentClassName}>
               <SelectItem value="all" className={selectItemClassName}>
-                Tất cả trạng thái
+                {tCommon("allStatuses")}
               </SelectItem>
               <SelectItem value="unseen" className={selectItemClassName}>
-                Chưa xem
+                {t("unseen")}
               </SelectItem>
               <SelectItem value="seen" className={selectItemClassName}>
-                Đã xem
+                {t("seen")}
               </SelectItem>
             </SelectContent>
           </Select>
         }
         actionMeta={
           <div className="rounded-xl border border-[#063e8e]/15 bg-[#f8fbff] px-4 py-2 text-sm font-semibold text-[#163b73]">
-            Tổng số email: {totalItems}
+            {t("total", { count: totalItems })}
           </div>
         }
         onSearchChange={handleSearchChange}
@@ -186,11 +188,11 @@ export default function AdminNewsletterEmailsPage() {
         <Table>
           <TableHeader>
             <TableRow className="border-0 bg-[#063e8e] hover:bg-[#063e8e]">
-              <TableHead className="w-16 py-4 text-center text-white">STT</TableHead>
-              <TableHead className="py-4 text-center text-white">Email</TableHead>
-              <TableHead className="w-[190px] py-4 text-center text-white">Ngày gửi</TableHead>
-              <TableHead className="w-[130px] py-4 text-center text-white">Trạng thái</TableHead>
-              <TableHead className="w-[130px] py-4 text-center text-white">Thao tác</TableHead>
+              <TableHead className="w-16 py-4 text-center text-white">{tCommon("index")}</TableHead>
+              <TableHead className="py-4 text-center text-white">{t("columns.email")}</TableHead>
+              <TableHead className="w-[190px] py-4 text-center text-white">{t("columns.sentAt")}</TableHead>
+              <TableHead className="w-[130px] py-4 text-center text-white">{tCommon("status")}</TableHead>
+              <TableHead className="w-[130px] py-4 text-center text-white">{tCommon("actions")}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -205,7 +207,7 @@ export default function AdminNewsletterEmailsPage() {
             ) : items.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={5} className="py-16 text-center text-gray-400">
-                  Không có email đăng ký nào
+                  {t("empty")}
                 </TableCell>
               </TableRow>
             ) : (
@@ -236,14 +238,14 @@ export default function AdminNewsletterEmailsPage() {
                           : "inline-flex rounded-full bg-[#fff4e5] px-3 py-1 text-xs font-semibold text-[#c7760d]"
                       }
                     >
-                      {item.is_seen ? "Đã xem" : "Chưa xem"}
+                      {item.is_seen ? t("seen") : t("unseen")}
                     </span>
                   </TableCell>
                   <TableCell className="py-3 text-center">
                     <AdminRowActions
                       actions={[
-                        { kind: "view", label: "Xem chi tiết email", onClick: () => void handleViewDetail(item) },
-                        { kind: "delete", label: "Xóa email đăng ký", onClick: () => setDeleteTarget(item) },
+                        { kind: "view", label: t("view"), onClick: () => void handleViewDetail(item) },
+                        { kind: "delete", label: t("delete"), onClick: () => setDeleteTarget(item) },
                       ]}
                     />
                   </TableCell>
@@ -268,21 +270,21 @@ export default function AdminNewsletterEmailsPage() {
 
       <ContactManagementDetailDialog
         open={!!detailTarget}
-        title="Chi tiết email đăng ký nhận thông tin"
-        description="Thông tin chi tiết của bản ghi email đăng ký nhận tin từ biểu mẫu website."
+        title={t("detailTitle")}
+        description={t("detailDesc")}
         badge={null}
         sections={
           detailTarget
             ? [
               {
-                title: "Thông tin đăng ký",
+                title: t("detailSection"),
                 fields: [
-                  { label: "Email", value: detailTarget.email },
-                  { label: "Ngày gửi", value: formatDateTime(detailTarget.created_at) },
-                  { label: "Trạng thái", value: detailTarget.is_seen ? "Đã xem" : "Chưa xem" },
+                  { label: t("columns.email"), value: detailTarget.email },
+                  { label: t("columns.sentAt"), value: formatDateTime(detailTarget.created_at) },
+                  { label: tCommon("status"), value: detailTarget.is_seen ? t("seen") : t("unseen") },
                   {
-                    label: "Ngày xem",
-                    value: detailTarget.seen_at ? formatDateTime(detailTarget.seen_at) : "Chưa xem",
+                    label: t("seenAt"),
+                    value: detailTarget.seen_at ? formatDateTime(detailTarget.seen_at) : t("unseen"),
                   },
                 ],
               },
@@ -294,12 +296,12 @@ export default function AdminNewsletterEmailsPage() {
 
       <AdminDeleteDialog
         open={!!deleteTarget}
-        title="Xóa email đăng ký"
+        title={t("deleteTitle")}
         description={
-          <>
-            Bạn có chắc muốn xóa email <span className="font-semibold">{deleteTarget?.email}</span>?
-            Hành động này không thể hoàn tác.
-          </>
+          t.rich("deleteConfirm", {
+            email: deleteTarget?.email ?? "",
+            b: (chunks) => <span className="font-semibold">{chunks}</span>,
+          })
         }
         onOpenChange={(open) => !open && setDeleteTarget(null)}
         onConfirm={handleDelete}

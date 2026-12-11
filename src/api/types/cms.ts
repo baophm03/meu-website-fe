@@ -58,8 +58,11 @@ export interface CmsUserSummary {
   avatar_url: string | null;
 }
 
+export type CmsPostLanguage = "vi" | "en";
+
 export interface CmsNewsItem {
   id: string;
+  language: CmsPostLanguage;
   title: string;
   slug: string;
   summary: string;
@@ -114,6 +117,7 @@ export interface CmsHeaderConfigNode extends CmsHeaderConfigItem {
 
 export interface CmsRawPostItem {
   id?: string;
+  language?: string | null;
   title?: string;
   content?: string | null;
   release_at?: string | null;
@@ -170,6 +174,7 @@ export interface CmsPageConfigSummary {
 }
 
 export interface CmsNewsPayloadInput {
+  language?: CmsPostLanguage;
   title: string;
   slug: string;
   summary: string;

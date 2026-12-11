@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { CheckCheck, Copy, Eye, EyeOff, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -31,6 +32,8 @@ export function ResolveDialog({
   onConfirm,
   isResolving,
 }: ResolveDialogProps) {
+  const t = useTranslations("admin.passwordReset");
+  const tCommon = useTranslations("admin.common");
   const [newPassword, setNewPassword] = useState(DEFAULT_NEW_PASSWORD);
   const [resolveNote, setResolveNote] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -50,24 +53,25 @@ export function ResolveDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-lg rounded-3xl border-[#063e8e]/15">
         <DialogHeader>
-          <DialogTitle className="text-xl text-[#163b73]">Reset mật khẩu</DialogTitle>
+          <DialogTitle className="text-xl text-[#163b73]">{t("resetPassword")}</DialogTitle>
           <DialogDescription>
-            Reset mật khẩu cho email{" "}
-            <strong className="text-[#063e8e]">{request?.email}</strong>.
-            User sẽ phải đổi mật khẩu khi đăng nhập lần tiếp theo.
+            {t.rich("resolveDesc", {
+              email: request?.email ?? "",
+              b: (chunks) => <strong className="text-[#063e8e]">{chunks}</strong>,
+            })}
           </DialogDescription>
         </DialogHeader>
 
         <div className="space-y-4">
           <div className="space-y-2">
-            <Label className="text-sm font-medium">Mật khẩu mới</Label>
+            <Label className="text-sm font-medium">{t("newPassword")}</Label>
             <div className="flex gap-2">
               <div className="relative flex-1">
                 <Input
                   type={showPassword ? "text" : "password"}
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  placeholder="Ít nhất 6 ký tự"
+                  placeholder={t("newPasswordPlaceholder")}
                   className="h-10 rounded-xl border-[#063e8e]/15 pr-10"
                 />
                 <button
@@ -83,31 +87,32 @@ export function ResolveDialog({
                 variant="outline"
                 onClick={handleCopyPassword}
                 className="h-10 rounded-xl border-[#063e8e]/15"
-                title="Copy mật khẩu"
+                title={t("copyPassword")}
               >
                 {copied ? <CheckCheck className="h-4 w-4 text-green-600" /> : <Copy className="h-4 w-4" />}
               </Button>
             </div>
             <p className="text-xs text-slate-500">
-              Mật khẩu mặc định: <code className="rounded bg-slate-100 px-1">{DEFAULT_NEW_PASSWORD}</code>.
-              Bạn có thể đổi sang mật khẩu tùy chỉnh.
+              {t.rich("defaultPassword", {
+                password: DEFAULT_NEW_PASSWORD,
+                code: (chunks) => <code className="rounded bg-slate-100 px-1">{chunks}</code>,
+              })}
             </p>
           </div>
 
           <div className="space-y-2">
-            <Label className="text-sm font-medium">Ghi chú (tùy chọn)</Label>
+            <Label className="text-sm font-medium">{t("note")}</Label>
             <Textarea
               value={resolveNote}
               onChange={(e) => setResolveNote(e.target.value)}
-              placeholder="VD: Đã gọi điện xác nhận, đã gửi mật khẩu qua Zalo..."
+              placeholder={t("notePlaceholder")}
               rows={3}
               className="rounded-xl border-[#063e8e]/15 resize-none"
             />
           </div>
 
           <div className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
-            Lưu ý: Sau khi reset, bạn cần gửi mật khẩu mới cho user qua kênh khác
-            (điện thoại, Zalo, email cá nhân, etc.).
+            {t("warning")}
           </div>
         </div>
 
@@ -117,7 +122,7 @@ export function ResolveDialog({
             onClick={() => onOpenChange(false)}
             className="h-10 rounded-xl border-[#063e8e]/15"
           >
-            Hủy
+            {tCommon("cancel")}
           </Button>
           <Button
             onClick={handleConfirm}
@@ -125,7 +130,7 @@ export function ResolveDialog({
             className="h-10 rounded-xl bg-[#063e8e] text-white hover:bg-[#063e8e]/90"
           >
             {isResolving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            Reset mật khẩu
+            {t("resetPassword")}
           </Button>
         </DialogFooter>
       </DialogContent>

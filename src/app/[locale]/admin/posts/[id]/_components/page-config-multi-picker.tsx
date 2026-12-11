@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -18,6 +19,8 @@ export function PageConfigMultiPicker({
   disabled?: boolean;
   onChange: (values: string[]) => void;
 }) {
+  const t = useTranslations("admin.pageConfigPicker");
+  const locale = useLocale();
   const [search, setSearch] = React.useState("");
   const selectedIds = React.useMemo(() => new Set(values), [values]);
   const selectedOptions = React.useMemo(
@@ -49,17 +52,17 @@ export function PageConfigMultiPicker({
     <div className="space-y-2">
       <div className="mb-3 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div className="min-w-0 flex-1">
-          <Label className="mb-1.5 block text-gray-700">Trang hiển thị</Label>
+          <Label className="mb-1.5 block text-gray-700">{t("label")}</Label>
           <Input
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            placeholder="Tìm trang theo tên hoặc đường dẫn"
+            placeholder={t("placeholder")}
             disabled={disabled}
             className={fieldClassName}
           />
         </div>
         <div className="rounded-lg border border-[#063e8e]/10 bg-white px-3 py-2 text-sm text-gray-700">
-          Đã chọn {values.length} trang
+          {t("selected", { count: values.length })}
         </div>
       </div>
       <div className="max-h-64 overflow-y-auto rounded-xl border border-[#063e8e]/10 bg-white p-2">
@@ -79,7 +82,7 @@ export function PageConfigMultiPicker({
                   className="border-[#063e8e]/30 data-[state=checked]:border-[#063e8e] data-[state=checked]:bg-[#063e8e]"
                 />
                 <span className="min-w-0 truncate text-sm text-gray-700">
-                  {option.name}
+                  {locale === "en" ? option.name_en || option.name : option.name}
                   <span className="ml-1.5 text-xs text-gray-500">{option.path}</span>
                 </span>
               </label>
@@ -87,7 +90,7 @@ export function PageConfigMultiPicker({
           </div>
         ) : (
           <p className="px-3 py-2 text-sm text-gray-700">
-            Không tìm thấy trang phù hợp.
+            {t("empty")}
           </p>
         )}
       </div>

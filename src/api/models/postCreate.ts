@@ -5,11 +5,13 @@
  * Coded by Meu TEAM
  * OpenAPI spec version: 1.0.0
  */
+import type { PostCreateLanguage } from './postCreateLanguage';
 import type { PostCreateReleaseMode } from './postCreateReleaseMode';
 import type { PostCreateContentStructure } from './postCreateContentStructure';
 
 export interface PostCreate {
   title: string;
+  language?: PostCreateLanguage;
   /** @nullable */
   thumbnail_id?: string | null;
   external_link?: string;

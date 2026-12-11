@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useTranslations } from "next-intl";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -26,11 +27,12 @@ export function AdminDeleteDialog({
   open,
   title,
   description,
-  confirmLabel = "Xóa",
-  cancelLabel = "Hủy",
+  confirmLabel,
+  cancelLabel,
   onOpenChange,
   onConfirm,
 }: AdminDeleteDialogProps) {
+  const t = useTranslations("admin.common");
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent className="rounded-3xl border border-[#063e8e]/15 bg-white p-6 shadow-xl">
@@ -44,10 +46,10 @@ export function AdminDeleteDialog({
         </AlertDialogHeader>
         <AlertDialogFooter className="mt-2 gap-2">
           <AlertDialogCancel className="mt-0 border-[#063e8e]/15 bg-white text-gray-700 hover:bg-gray-50 hover:text-gray-900">
-            {cancelLabel}
+            {cancelLabel ?? t("cancel")}
           </AlertDialogCancel>
           <AlertDialogAction className="bg-red-600 text-white hover:bg-red-700" onClick={onConfirm}>
-            {confirmLabel}
+            {confirmLabel ?? t("delete")}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

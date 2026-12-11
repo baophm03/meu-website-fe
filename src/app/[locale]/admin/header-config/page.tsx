@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   HeaderConfigDeleteDialog,
@@ -110,6 +111,7 @@ function useHeaderConfigModule() {
 }
 
 export default function HeaderConfigPage() {
+  const t = useTranslations("admin.headerConfig");
   const {
     items,
     tree,
@@ -271,7 +273,7 @@ export default function HeaderConfigPage() {
     if (isSubmitting) return;
 
     if (!formValues.name.trim()) {
-      toast.error("Tên danh mục là bắt buộc");
+      toast.error(t("nameRequired"));
       return;
     }
 
@@ -282,15 +284,13 @@ export default function HeaderConfigPage() {
     if (formValues.parent_id) {
       const parent = itemMap.get(formValues.parent_id);
       if (!parent || parentDepth > 1) {
-        toast.error("Danh mục cha không hợp lệ");
+        toast.error(t("invalidParent"));
         return;
       }
     }
 
     if (editingItem && editingItem.children.length > 0 && parentDepth > 0) {
-      toast.error(
-        "Danh mục đang có danh mục con chỉ có thể đặt ở cấp gốc hoặc cấp 2",
-      );
+      toast.error(t("nestedLimit"));
       return;
     }
 
@@ -313,17 +313,17 @@ export default function HeaderConfigPage() {
 
       if (formMode === "create") {
         await createHeaderConfig.mutateAsync({ data: apiBody });
-        toast.success("Tạo danh mục thành công");
+        toast.success(t("created"));
       } else if (formValues.id) {
         await updateHeaderConfig.mutateAsync({ id: formValues.id, data: apiBody });
-        toast.success("Cập nhật danh mục thành công");
+        toast.success(t("updated"));
       }
 
       await reload();
       setFormOpen(false);
       setFormValues(EMPTY_HEADER_CATEGORY_FORM);
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Không thể lưu danh mục");
+      toast.error(error instanceof Error ? error.message : t("saveFailed"));
     } finally {
       setIsSubmitting(false);
     }
@@ -336,11 +336,11 @@ export default function HeaderConfigPage() {
 
     try {
       await deleteHeaderConfig.mutateAsync({ id: deleteTarget.id });
-      toast.success("Xóa danh mục thành công");
+      toast.success(t("deleted"));
       setDeleteTarget(null);
       await reload();
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Không thể xóa danh mục");
+      toast.error(error instanceof Error ? error.message : t("deleteFailed"));
     } finally {
       setIsSubmitting(false);
     }
@@ -362,12 +362,9 @@ export default function HeaderConfigPage() {
           />
         </svg>
         <div className="text-sm">
-          <p className="font-semibold">Lưu ý quan trọng</p>
+          <p className="font-semibold">{t("noticeTitle")}</p>
           <p className="mt-0.5 text-amber-700">
-            Việc chỉnh sửa hoặc xóa danh mục sẽ ảnh hưởng trực tiếp đến cấu trúc
-            Website và có thể gây mất dữ liệu trang liên quan. Vui lòng thao tác
-            cẩn thận và kiểm tra kỹ trước khi xác nhận. Nếu phát sinh lỗi, xin vui
-            lòng báo ngay cho bên kỹ thuật để được hỗ trợ.
+            {t("notice")}
           </p>
         </div>
       </div>

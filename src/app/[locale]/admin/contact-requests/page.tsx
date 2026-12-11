@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import * as React from "react";
 
 import { toast } from "sonner";
@@ -45,9 +46,9 @@ const selectContentClassName = "border-[#063e8e]/15 bg-white text-gray-700";
 const selectItemClassName = "text-gray-700 focus:bg-[#063e8e]/10 focus:text-[#063e8e]";
 
 const STATUS_LABELS: Record<string, string> = {
-  [ContactStatus.new]: "Mới",
-  [ContactStatus.seen]: "Đã xem",
-  [ContactStatus.replied]: "Đã phản hồi",
+  [ContactStatus.new]: "status.new",
+  [ContactStatus.seen]: "status.seen",
+  [ContactStatus.replied]: "status.replied",
 };
 
 const STATUS_BADGE_CLASSES: Record<string, string> = {
@@ -57,6 +58,9 @@ const STATUS_BADGE_CLASSES: Record<string, string> = {
 };
 
 export default function AdminContactRequestsPage() {
+  const t = useTranslations("admin.contacts");
+  const tCommon = useTranslations("admin.common");
+  const statusLabel = (status: string) => (STATUS_LABELS[status] ? t(STATUS_LABELS[status]) : status);
   const queryClient = useQueryClient();
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
@@ -115,11 +119,11 @@ export default function AdminContactRequestsPage() {
           status,
         } as ContactCreate,
       });
-      toast.success("Đã cập nhật trạng thái");
+      toast.success(t("statusUpdated"));
       await invalidateContacts();
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : "Không thể cập nhật trạng thái",
+        error instanceof Error ? error.message : t("statusFailed"),
       );
     } finally {
       setIsSubmitting(false);
@@ -139,11 +143,11 @@ export default function AdminContactRequestsPage() {
 
     try {
       await deleteContact.mutateAsync({ id: deleteTarget.id });
-      toast.success("Đã xóa lead");
+      toast.success(t("deleted"));
       setDeleteTarget(null);
       await invalidateContacts();
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Không thể xóa lead");
+      toast.error(error instanceof Error ? error.message : t("deleteFailed"));
     } finally {
       setIsSubmitting(false);
     }
@@ -153,10 +157,10 @@ export default function AdminContactRequestsPage() {
     <div className="space-y-8">
       <AdminTableLayout
         searchValue={search}
-        searchPlaceholder="Tìm kiếm liên hệ..."
+        searchPlaceholder={t("searchPlaceholder")}
         actionMeta={
           <div className="rounded-xl border border-[#063e8e]/15 bg-[#f8fbff] px-4 py-2 text-sm font-semibold text-[#163b73]">
-            Tổng số liên hệ: {total}
+            {t("total", { count: total })}
           </div>
         }
         filters={
@@ -168,15 +172,15 @@ export default function AdminContactRequestsPage() {
             }}
           >
             <SelectTrigger className={selectTriggerClassName}>
-              <SelectValue placeholder="Trạng thái" />
+              <SelectValue placeholder={tCommon("status")} />
             </SelectTrigger>
             <SelectContent className={selectContentClassName}>
               <SelectItem value="all" className={selectItemClassName}>
-                Tất cả trạng thái
+                {tCommon("allStatuses")}
               </SelectItem>
               {Object.entries(STATUS_LABELS).map(([value, label]) => (
                 <SelectItem key={value} value={value} className={selectItemClassName}>
-                  {label}
+                  {t(label)}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -191,13 +195,13 @@ export default function AdminContactRequestsPage() {
           <Table className="min-w-[1100px]">
             <TableHeader>
               <TableRow className="border-0 bg-[#063e8e] hover:bg-[#063e8e]">
-                <TableHead className="w-16 py-4 text-center text-white">STT</TableHead>
-                <TableHead className="py-4 text-center text-white">Tiêu đề</TableHead>
-                <TableHead className="py-4 text-center text-white">Người liên hệ</TableHead>
-                <TableHead className="w-[220px] py-4 text-center text-white">Email</TableHead>
-                <TableHead className="w-[130px] py-4 text-center text-white">Trạng thái</TableHead>
-                <TableHead className="w-[170px] py-4 text-center text-white">Ngày gửi</TableHead>
-                <TableHead className="w-[130px] py-4 text-center text-white">Thao tác</TableHead>
+                <TableHead className="w-16 py-4 text-center text-white">{tCommon("index")}</TableHead>
+                <TableHead className="py-4 text-center text-white">{t("columns.title")}</TableHead>
+                <TableHead className="py-4 text-center text-white">{t("columns.contact")}</TableHead>
+                <TableHead className="w-[220px] py-4 text-center text-white">{t("columns.email")}</TableHead>
+                <TableHead className="w-[130px] py-4 text-center text-white">{tCommon("status")}</TableHead>
+                <TableHead className="w-[170px] py-4 text-center text-white">{t("columns.sentAt")}</TableHead>
+                <TableHead className="w-[130px] py-4 text-center text-white">{tCommon("actions")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -212,7 +216,7 @@ export default function AdminContactRequestsPage() {
               ) : items.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={7} className="py-16 text-center text-gray-400">
-                    Không có lead nào
+                    {t("empty")}
                   </TableCell>
                 </TableRow>
               ) : (
@@ -241,7 +245,7 @@ export default function AdminContactRequestsPage() {
                         variant="outline"
                         className={STATUS_BADGE_CLASSES[item.status] ?? ""}
                       >
-                        {STATUS_LABELS[item.status] ?? item.status}
+                        {statusLabel(item.status)}
                       </Badge>
                     </TableCell>
                     <TableCell className="py-3 text-center text-sm text-gray-700">
@@ -252,14 +256,14 @@ export default function AdminContactRequestsPage() {
                         actions={[
                           {
                             kind: "view",
-                            label: "Xem chi tiết lead",
+                            label: t("view"),
                             onClick: () => void openDetail(item),
                           },
                           ...(item.status !== ContactStatus.replied
                             ? [
                               {
                                 kind: "check" as const,
-                                label: "Đánh dấu đã phản hồi",
+                                label: t("markReplied"),
                                 onClick: () =>
                                   void updateStatus(item, ContactStatus.replied),
                               },
@@ -267,7 +271,7 @@ export default function AdminContactRequestsPage() {
                             : []),
                           {
                             kind: "delete",
-                            label: "Xóa lead",
+                            label: t("delete"),
                             onClick: () => setDeleteTarget(item),
                           },
                         ]}
@@ -283,8 +287,12 @@ export default function AdminContactRequestsPage() {
         {totalPages > 1 ? (
           <div className="flex flex-col gap-3 border-t border-[#063e8e]/10 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="text-sm text-gray-700">
-              Hiển thị {(page - 1) * PAGE_SIZE + 1} đến{" "}
-              {Math.min(page * PAGE_SIZE, total)} của {total}
+              {tCommon("pageRange", {
+                from: (page - 1) * PAGE_SIZE + 1,
+                to: Math.min(page * PAGE_SIZE, total),
+                total,
+                unit: t("unit"),
+              })}
             </div>
             <Pagination page={page} pageCount={totalPages} onChangePage={setPage} />
           </div>
@@ -293,15 +301,15 @@ export default function AdminContactRequestsPage() {
 
       <ContactManagementDetailDialog
         open={!!detailTarget}
-        title="Chi tiết lead"
-        description="Thông tin đầy đủ của yêu cầu liên hệ được gửi từ website."
+        title={t("detailTitle")}
+        description={t("detailDesc")}
         badge={
           detailTarget ? (
             <Badge
               variant="outline"
               className={STATUS_BADGE_CLASSES[detailTarget.status] ?? ""}
             >
-              {STATUS_LABELS[detailTarget.status] ?? detailTarget.status}
+              {statusLabel(detailTarget.status)}
             </Badge>
           ) : null
         }
@@ -309,25 +317,24 @@ export default function AdminContactRequestsPage() {
           detailTarget
             ? [
               {
-                title: "Thông tin chung",
+                title: t("general"),
                 fields: [
-                  { label: "Tiêu đề", value: detailTarget.title, fullWidth: true },
-                  { label: "Ngày gửi", value: formatDateTime(detailTarget.created_at) },
+                  { label: t("columns.title"), value: detailTarget.title, fullWidth: true },
+                  { label: t("columns.sentAt"), value: formatDateTime(detailTarget.created_at) },
                   {
-                    label: "Trạng thái",
-                    value:
-                      STATUS_LABELS[detailTarget.status] ?? detailTarget.status,
+                    label: tCommon("status"),
+                    value: statusLabel(detailTarget.status),
                   },
                 ],
               },
               {
-                title: "Người liên hệ",
+                title: t("contactSection"),
                 fields: [
-                  { label: "Họ tên", value: detailTarget.fullname },
-                  { label: "Email", value: detailTarget.email },
-                  { label: "Điện thoại", value: detailTarget.phone },
+                  { label: t("fullName"), value: detailTarget.fullname },
+                  { label: t("columns.email"), value: detailTarget.email },
+                  { label: t("phone"), value: detailTarget.phone },
                   {
-                    label: "Nội dung",
+                    label: t("content"),
                     value: detailTarget.content,
                     fullWidth: true,
                   },
@@ -341,13 +348,12 @@ export default function AdminContactRequestsPage() {
 
       <AdminDeleteDialog
         open={!!deleteTarget}
-        title="Xóa lead"
+        title={t("deleteTitle")}
         description={
-          <>
-            Bạn có chắc muốn xóa lead của{" "}
-            <span className="font-semibold">{deleteTarget?.fullname}</span>? Hành động
-            này không thể hoàn tác.
-          </>
+          t.rich("deleteConfirm", {
+            name: deleteTarget?.fullname ?? "",
+            b: (chunks) => <span className="font-semibold">{chunks}</span>,
+          })
         }
         onOpenChange={(open) => !open && setDeleteTarget(null)}
         onConfirm={() => void handleDelete()}

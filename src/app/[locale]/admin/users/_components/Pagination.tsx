@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PAGE_SIZE } from "./types";
@@ -19,12 +20,17 @@ export function Pagination({
   usersLoading,
   setCurrentPage,
 }: PaginationProps) {
+  const t = useTranslations("admin.users");
   if (totalPages <= 1) return null;
 
   return (
     <div className="flex items-center justify-between">
       <p className="text-sm text-slate-500">
-        Hiển thị {(currentPage - 1) * PAGE_SIZE + 1} - {Math.min(currentPage * PAGE_SIZE, totalUsers)} trong {totalUsers} người dùng
+        {t("pageInfo", {
+          from: (currentPage - 1) * PAGE_SIZE + 1,
+          to: Math.min(currentPage * PAGE_SIZE, totalUsers),
+          total: totalUsers,
+        })}
       </p>
       <div className="flex items-center gap-2">
         <Button

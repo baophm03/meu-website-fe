@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { AdminDeleteDialog } from "@/components/admin/admin-delete-dialog";
 
 import type { Banner } from "./types";
@@ -12,15 +13,17 @@ interface BannerDeleteDialogProps {
 }
 
 export function BannerDeleteDialog({ target, onTargetChange, onConfirm }: BannerDeleteDialogProps) {
+  const t = useTranslations("admin.website.banner");
   return (
     <AdminDeleteDialog
       open={!!target}
-      title="Xóa banner"
+      title={t("deleteTitle")}
       description={
         target ? (
-          <>
-            Bạn có chắc chắn muốn xóa banner <strong>{target.title ?? "(không tiêu đề)"}</strong>?
-          </>
+          t.rich("deleteConfirm", {
+            title: target.title ?? t("untitled"),
+            b: (chunks) => <strong>{chunks}</strong>,
+          })
         ) : (
           ""
         )

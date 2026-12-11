@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useTranslations } from "next-intl";
 import { Image as ImageIcon, Pencil, Plus, Type, Upload, X } from "lucide-react";
 import { AdminImagePicker } from "@/components/admin/image-picker";
 import { AdminRichTextEditor } from "@/components/shared/rich-text-editor";
@@ -32,6 +33,8 @@ function CaptionEditor({
   caption: string;
   onCaptionChange: (caption: string) => void;
 }) {
+  const t = useTranslations("admin.contentEditor");
+  const tCommon = useTranslations("admin.common");
   const [isEditing, setIsEditing] = React.useState(false);
   const [value, setValue] = React.useState(caption);
 
@@ -60,7 +63,7 @@ function CaptionEditor({
             if (e.key === "Enter") handleSave();
             if (e.key === "Escape") handleCancel();
           }}
-          placeholder="Nhập chú thích cho ảnh..."
+          placeholder={t("captionPlaceholder")}
           className="w-full rounded-lg border border-[#063e8e]/15 bg-white px-3 py-2 text-sm text-gray-700 placeholder:text-gray-500 focus:border-[#063e8e]/30 focus:outline-none focus:ring-2 focus:ring-[#063e8e]/20"
           autoFocus
         />
@@ -70,14 +73,14 @@ function CaptionEditor({
             onClick={handleSave}
             className="flex-1 rounded-lg bg-[#063e8e] px-3 py-1.5 text-xs font-medium text-white transition hover:bg-[#063e8e]/90"
           >
-            Lưu
+            {tCommon("save")}
           </button>
           <button
             type="button"
             onClick={handleCancel}
             className="flex-1 rounded-lg border border-[#063e8e]/15 px-3 py-1.5 text-xs font-medium text-gray-700 transition hover:bg-[#063e8e]/5"
           >
-            Hủy
+            {tCommon("cancel")}
           </button>
         </div>
       </div>
@@ -90,14 +93,14 @@ function CaptionEditor({
         <p className="flex-1 text-center text-xs italic text-gray-700">{caption}</p>
       ) : (
         <p className="flex-1 text-center text-xs italic text-gray-500">
-          Thêm chú thích...
+          {t("addCaption")}
         </p>
       )}
       <button
         type="button"
         onClick={() => setIsEditing(true)}
         className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-gray-400 transition hover:bg-[#063e8e]/10 hover:text-[#063e8e]"
-        title="Sửa chú thích"
+        title={t("editCaption")}
       >
         <Pencil className="h-3.5 w-3.5" />
       </button>
@@ -109,6 +112,7 @@ export function AdminPostContentEditor({
   sections,
   onChange,
 }: AdminPostContentEditorProps) {
+  const t = useTranslations("admin.contentEditor");
   const [pickerState, setPickerState] = React.useState<{
     open: boolean;
     sectionId: string | null;
@@ -217,9 +221,9 @@ export function AdminPostContentEditor({
     <div className="space-y-5">
       {sections.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-[#063e8e]/20 bg-white px-6 py-10 text-center">
-          <p className="text-base font-medium text-black">Chưa có nội dung bài viết</p>
+          <p className="text-base font-medium text-black">{t("empty")}</p>
           <p className="mt-1 text-sm text-gray-700">
-            Bắt đầu bằng section văn bản hoặc section hình ảnh.
+            {t("emptyHint")}
           </p>
           <div className="mt-5 flex flex-wrap justify-center gap-3">
             <Button
@@ -229,7 +233,7 @@ export function AdminPostContentEditor({
               className="border-[#063e8e]/15 text-gray-700 hover:bg-[#063e8e]/[0.04]"
             >
               <Type className="mr-2 h-4 w-4" />
-              Thêm section văn bản
+              {t("addText")}
             </Button>
             <Button
               type="button"
@@ -238,7 +242,7 @@ export function AdminPostContentEditor({
               className="border-[#063e8e]/15 text-gray-700 hover:bg-[#063e8e]/[0.04]"
             >
               <ImageIcon className="mr-2 h-4 w-4" />
-              Thêm section hình ảnh
+              {t("addImage")}
             </Button>
           </div>
         </div>
@@ -262,9 +266,9 @@ export function AdminPostContentEditor({
                   )}
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-gray-700">Section {section.position}</p>
+                  <p className="text-sm font-medium text-gray-700">{t("section", { position: section.position })}</p>
                   <p className="text-base font-semibold text-black">
-                    {section.type === "text" ? "Văn bản" : "Hình ảnh"}
+                    {section.type === "text" ? t("text") : t("image")}
                   </p>
                 </div>
               </div>
@@ -283,7 +287,7 @@ export function AdminPostContentEditor({
             <div className="space-y-5 px-5 py-5">
               {section.type === "text" ? (
                 <div className="space-y-2">
-                  <Label className="text-sm font-medium text-gray-700">Nội dung</Label>
+                  <Label className="text-sm font-medium text-gray-700">{t("content")}</Label>
                   <AdminRichTextEditor
                     value={section.content}
                     onChange={(value) =>
@@ -292,7 +296,7 @@ export function AdminPostContentEditor({
                         content: value,
                       }))
                     }
-                    placeholder="Nhập nội dung section văn bản..."
+                    placeholder={t("textPlaceholder")}
                     minHeight={240}
                   />
                 </div>
@@ -300,7 +304,7 @@ export function AdminPostContentEditor({
                 <div className="space-y-5">
                   <div className="grid gap-4 md:grid-cols-2">
                     <div className="space-y-2">
-                      <Label className="text-sm font-medium text-gray-700">Số cột ảnh</Label>
+                      <Label className="text-sm font-medium text-gray-700">{t("columns")}</Label>
                       <Select
                         value={String(section.image_columns)}
                         onValueChange={(value) =>
@@ -311,16 +315,15 @@ export function AdminPostContentEditor({
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="1">1 cột</SelectItem>
-                          <SelectItem value="2">2 cột</SelectItem>
-                          <SelectItem value="3">3 cột</SelectItem>
-                          <SelectItem value="4">4 cột</SelectItem>
+                          {[1, 2, 3, 4].map((count) => (
+                            <SelectItem key={count} value={String(count)}>{t("columnOption", { count })}</SelectItem>
+                          ))}
                         </SelectContent>
                       </Select>
                     </div>
 
                     <div className="space-y-2">
-                      <Label className="text-sm font-medium text-gray-700">Số hàng ảnh</Label>
+                      <Label className="text-sm font-medium text-gray-700">{t("rows")}</Label>
                       <Select
                         value={String(section.image_rows)}
                         onValueChange={(value) =>
@@ -331,10 +334,9 @@ export function AdminPostContentEditor({
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="1">1 hàng</SelectItem>
-                          <SelectItem value="2">2 hàng</SelectItem>
-                          <SelectItem value="3">3 hàng</SelectItem>
-                          <SelectItem value="4">4 hàng</SelectItem>
+                          {[1, 2, 3, 4].map((count) => (
+                            <SelectItem key={count} value={String(count)}>{t("rowOption", { count })}</SelectItem>
+                          ))}
                         </SelectContent>
                       </Select>
                     </div>
@@ -343,7 +345,7 @@ export function AdminPostContentEditor({
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-3">
                       <Label className="text-sm font-medium text-gray-700">
-                        Hình ảnh ({section.images.length}/{maxSlots})
+                        {t("images", { count: section.images.length, max: maxSlots })}
                       </Label>
                       <Button
                         type="button"
@@ -361,7 +363,7 @@ export function AdminPostContentEditor({
                         className="border-[#063e8e]/15 text-gray-700 hover:bg-[#063e8e]/[0.04]"
                       >
                         <Plus className="mr-2 h-4 w-4" />
-                        Thêm ảnh
+                        {t("addPhoto")}
                       </Button>
                     </div>
 
@@ -468,7 +470,7 @@ export function AdminPostContentEditor({
                                 <div>
                                   <Upload className="mx-auto mb-2 h-5 w-5 text-[#063e8e]" />
                                   <p className="text-xs font-medium text-gray-700">
-                                    Chọn ảnh {position}
+                                    {t("choosePhoto", { position })}
                                   </p>
                                 </div>
                               </div>
@@ -493,7 +495,7 @@ export function AdminPostContentEditor({
           className="border-[#063e8e]/15 text-gray-700 hover:bg-[#063e8e]/[0.04]"
         >
           <Type className="mr-2 h-4 w-4" />
-          Thêm section văn bản
+          {t("addText")}
         </Button>
         <Button
           type="button"
@@ -502,7 +504,7 @@ export function AdminPostContentEditor({
           className="border-[#063e8e]/15 text-gray-700 hover:bg-[#063e8e]/[0.04]"
         >
           <ImageIcon className="mr-2 h-4 w-4" />
-          Thêm section hình ảnh
+          {t("addImage")}
         </Button>
       </div>
 

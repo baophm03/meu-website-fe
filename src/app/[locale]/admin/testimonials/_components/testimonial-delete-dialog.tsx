@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { AdminDeleteDialog } from "@/components/admin/admin-delete-dialog";
 
 import type { Testimonial } from "./types";
@@ -12,15 +13,14 @@ interface TestimonialDeleteDialogProps {
 }
 
 export function TestimonialDeleteDialog({ target, onTargetChange, onConfirm }: TestimonialDeleteDialogProps) {
+  const t = useTranslations("admin.testimonials");
   return (
     <AdminDeleteDialog
       open={!!target}
-      title="Xóa đánh giá"
+      title={t("deleteTitle")}
       description={
         target ? (
-          <>
-            Bạn có chắc chắn muốn xóa đánh giá của <strong>{target.author_name}</strong>?
-          </>
+          t.rich("deleteConfirm", { name: target.author_name, b: (chunks) => <strong>{chunks}</strong> })
         ) : (
           ""
         )

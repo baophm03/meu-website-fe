@@ -1,3 +1,4 @@
+import { getLocale } from "next-intl/server";
 import { getApiV10PageConfig } from "@/api/endpoints/page-config";
 import { getApiV10Post, getApiV10PostByPageConfigPageConfigId } from "@/api/endpoints/post";
 import type { PageConfig } from "@/api/models/pageConfig";
@@ -9,6 +10,11 @@ import { resolveCmsFileUrl } from "@/utils/file";
 export type PublicPost = Post & {
   thumbnail?: { id?: string; path?: string | null; original?: string | null; mime?: string | null } | null;
 };
+
+/** Ngôn ngữ post theo locale hiện tại - bài vi/en là 2 bản ghi riêng. */
+export type PostLanguage = "vi" | "en";
+export const postLanguageOf = (locale: string): PostLanguage => (locale === "en" ? "en" : "vi");
+const currentPostLanguage = async (): Promise<PostLanguage> => postLanguageOf(await getLocale());
 
 const rowsOf = <T>(res: { responseData?: unknown }): T[] => {
   const data = res?.responseData as { rows?: T[] } | undefined;
@@ -46,6 +52,7 @@ export async function fetchPostsPageByPageConfigId(
 ): Promise<{ posts: PublicPost[]; total: number }> {
   try {
     const res = await getApiV10PostByPageConfigPageConfigId(pageConfigId, {
+      language: await currentPostLanguage(),
       page,
       pageSize,
       sortField: "published_at",
@@ -133,6 +140,7 @@ export async function fetchPublicCaseStudyBySlug(
 ): Promise<{ post: MockPost; related: MockPost[] } | null> {
   try {
     const res = await getApiV10Post({
+      language: await currentPostLanguage(),
       page: 1,
       pageSize: 1,
       filters: `slug==${slug},is_active==true,is_hidden==false`,
@@ -162,6 +170,7 @@ export async function fetchPublicPostBySlug(
 ): Promise<{ post: MockPost; related: MockPost[] } | null> {
   try {
     const res = await getApiV10Post({
+      language: await currentPostLanguage(),
       page: 1,
       pageSize: 1,
       filters: `slug==${slug},is_active==true,is_hidden==false`,
@@ -193,6 +202,7 @@ export async function fetchPublicPostInGroupBySlug(
 ): Promise<{ post: MockPost; related: MockPost[] } | null> {
   try {
     const res = await getApiV10Post({
+      language: await currentPostLanguage(),
       page: 1,
       pageSize: 1,
       filters: `slug==${slug},is_active==true,is_hidden==false`,

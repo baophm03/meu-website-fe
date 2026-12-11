@@ -3,6 +3,7 @@
 import { type FormEvent, useEffect, useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import { useParams } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
 import { toast } from "sonner";
 import { AdminRichTextEditor } from "@/components/shared/rich-text-editor";
@@ -38,6 +39,8 @@ import {
 import { EMPTY_FORM, type JobFormValues } from "../_components/types";
 
 export default function AdminJobDetailPage() {
+  const t = useTranslations("admin.jobs.form");
+  const tCommon = useTranslations("admin.common");
   const params = useParams();
   const jobId = String(params.id ?? "");
   const isCreate = !jobId || jobId === "new";
@@ -96,11 +99,11 @@ export default function AdminJobDetailPage() {
     if (!form || isSubmitting) return;
 
     if (!form.title.trim()) {
-      toast.error("Tên vị trí là bắt buộc");
+      toast.error(t("titleRequired"));
       return;
     }
     if (!form.slug.trim()) {
-      toast.error("Slug là bắt buộc");
+      toast.error(t("slugRequired"));
       return;
     }
 
@@ -124,15 +127,15 @@ export default function AdminJobDetailPage() {
     try {
       if (isCreate) {
         await createJob.mutateAsync({ data: payload });
-        toast.success("Tạo vị trí tuyển dụng thành công");
+        toast.success(t("created"));
       } else {
         await updateJob.mutateAsync({ id: jobId, data: payload });
-        toast.success("Cập nhật vị trí tuyển dụng thành công");
+        toast.success(t("updated"));
       }
       await queryClient.invalidateQueries({ queryKey: getGetApiV10JobQueryKey() });
       router.push(backPath);
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Không thể lưu vị trí tuyển dụng");
+      toast.error(error instanceof Error ? error.message : t("saveFailed"));
     } finally {
       setIsSubmitting(false);
     }
@@ -141,7 +144,7 @@ export default function AdminJobDetailPage() {
   if (!form || (!isCreate && jobFetching)) {
     return (
       <div className="flex items-center justify-center rounded-3xl border border-[#063e8e]/10 bg-white/70 px-6 py-16 text-sm text-gray-700">
-        Đang tải dữ liệu...
+        {tCommon("loadingData")}
       </div>
     );
   }
@@ -163,12 +166,12 @@ export default function AdminJobDetailPage() {
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-5">
-        <FormSection title={isCreate ? "Tạo vị trí tuyển dụng" : "Chỉnh sửa vị trí tuyển dụng"}>
+        <FormSection title={isCreate ? t("createTitle") : t("editTitle")}>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {!isCreate ? (
               <>
                 <div>
-                  <Label className="mb-1.5 block text-gray-700">Ngày tạo</Label>
+                  <Label className="mb-1.5 block text-gray-700">{tCommon("createdAt")}</Label>
                   <Input
                     value={form.created_at ? formatDateTime(form.created_at) : ""}
                     readOnly
@@ -176,7 +179,7 @@ export default function AdminJobDetailPage() {
                   />
                 </div>
                 <div>
-                  <Label className="mb-1.5 block text-gray-700">Ngày cập nhật</Label>
+                  <Label className="mb-1.5 block text-gray-700">{tCommon("updatedAt")}</Label>
                   <Input
                     value={form.updated_at ? formatDateTime(form.updated_at) : ""}
                     readOnly
@@ -188,19 +191,19 @@ export default function AdminJobDetailPage() {
 
             <div className="md:col-span-2">
               <Label className="mb-1.5 block text-gray-700">
-                Tên vị trí <span className="text-red-600">*</span>
+                {t("title")} <span className="text-red-600">*</span>
               </Label>
               <Input
                 value={form.title}
                 onChange={(event) => handleTitleChange(event.target.value)}
-                placeholder="VD: Senior Backend Engineer (Node.js)"
+                placeholder={t("titlePlaceholder")}
                 className={fieldClassName}
               />
             </div>
 
             <div className="md:col-span-2">
               <Label className="mb-1.5 block text-gray-700">
-                Slug <span className="text-red-600">*</span>
+                {t("slug")} <span className="text-red-600">*</span>
               </Label>
               <Input
                 value={form.slug}
@@ -212,34 +215,34 @@ export default function AdminJobDetailPage() {
           </div>
         </FormSection>
 
-        <FormSection title="Thông tin tuyển dụng">
+        <FormSection title={t("info")}>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div>
-              <Label className="mb-1.5 block text-gray-700">Phòng ban</Label>
+              <Label className="mb-1.5 block text-gray-700">{t("department")}</Label>
               <Input
                 value={form.department}
                 onChange={(event) => handleField("department", event.target.value)}
-                placeholder="VD: Kỹ thuật"
+                placeholder={t("departmentPlaceholder")}
                 className={fieldClassName}
               />
             </div>
             <div>
-              <Label className="mb-1.5 block text-gray-700">Địa điểm</Label>
+              <Label className="mb-1.5 block text-gray-700">{t("location")}</Label>
               <Input
                 value={form.location}
                 onChange={(event) => handleField("location", event.target.value)}
-                placeholder="VD: TP. Hồ Chí Minh"
+                placeholder={t("locationPlaceholder")}
                 className={fieldClassName}
               />
             </div>
             <div>
-              <Label className="mb-1.5 block text-gray-700">Hình thức làm việc</Label>
+              <Label className="mb-1.5 block text-gray-700">{t("type")}</Label>
               <Select
                 value={form.employment_type}
                 onValueChange={(value) => handleField("employment_type", value)}
               >
                 <SelectTrigger className={fieldClassName}>
-                  <SelectValue placeholder="Chọn hình thức" />
+                  <SelectValue placeholder={t("typePlaceholder")} />
                 </SelectTrigger>
                 <SelectContent>
                   {EMPLOYMENT_TYPES.map((type) => (
@@ -251,7 +254,7 @@ export default function AdminJobDetailPage() {
               </Select>
             </div>
             <div>
-              <Label className="mb-1.5 block text-gray-700">Hạn nộp hồ sơ</Label>
+              <Label className="mb-1.5 block text-gray-700">{t("deadline")}</Label>
               <Input
                 type="date"
                 value={form.apply_deadline}
@@ -260,16 +263,16 @@ export default function AdminJobDetailPage() {
               />
             </div>
             <div>
-              <Label className="mb-1.5 block text-gray-700">Link ứng tuyển</Label>
+              <Label className="mb-1.5 block text-gray-700">{t("applyLink")}</Label>
               <Input
                 value={form.apply_url}
                 onChange={(event) => handleField("apply_url", event.target.value)}
-                placeholder="https://... (để trống sẽ dẫn tới trang liên hệ)"
+                placeholder={t("applyLinkPlaceholder")}
                 className={fieldClassName}
               />
             </div>
             <div>
-              <Label className="mb-1.5 block text-gray-700">Ngày đăng</Label>
+              <Label className="mb-1.5 block text-gray-700">{t("postedAt")}</Label>
               <Input
                 type="datetime-local"
                 value={form.published_at}
@@ -283,9 +286,9 @@ export default function AdminJobDetailPage() {
             <div className="rounded-xl bg-[#063e8e]/[0.04] px-4 py-3">
               <div className="flex items-center justify-between gap-3">
                 <div>
-                  <p className="text-sm font-medium text-gray-700">Trạng thái tuyển</p>
+                  <p className="text-sm font-medium text-gray-700">{t("status")}</p>
                   <p className="mt-1 text-sm font-medium text-[#063e8e]">
-                    {form.is_active ? "Đang mở" : "Đã đóng"}
+                    {form.is_active ? t("open") : t("closed")}
                   </p>
                 </div>
                 <Switch
@@ -297,9 +300,9 @@ export default function AdminJobDetailPage() {
             <div className="rounded-xl border border-[#063e8e]/15 bg-[#063e8e]/[0.02] px-4 py-3">
               <div className="flex items-center justify-between gap-3">
                 <div>
-                  <p className="text-sm font-medium text-gray-700">Vị trí nổi bật</p>
+                  <p className="text-sm font-medium text-gray-700">{t("featured")}</p>
                   <p className="mt-1 text-sm text-gray-700">
-                    Đánh dấu để ưu tiên hiển thị trên trang Careers.
+                    {t("featuredHint")}
                   </p>
                 </div>
                 <Switch
@@ -311,23 +314,23 @@ export default function AdminJobDetailPage() {
           </div>
         </FormSection>
 
-        <FormSection title="Mô tả ngắn">
+        <FormSection title={t("summary")}>
           <AdminRichTextEditor
             value={form.summary}
             onChange={(value) => handleField("summary", value)}
-            placeholder="Tóm tắt vị trí hiển thị trên danh sách tuyển dụng"
+            placeholder={t("summaryPlaceholder")}
             minHeight={160}
           />
         </FormSection>
 
         <FormSection
-          title="Mô tả chi tiết (JD)"
-          description="Nội dung đầy đủ: trách nhiệm, yêu cầu, phúc lợi..."
+          title={t("description")}
+          description={t("descriptionHint")}
         >
           <AdminRichTextEditor
             value={form.description}
             onChange={(value) => handleField("description", value)}
-            placeholder="Nhập nội dung mô tả công việc"
+            placeholder={t("descriptionPlaceholder")}
             minHeight={320}
           />
         </FormSection>
@@ -339,14 +342,14 @@ export default function AdminJobDetailPage() {
             asChild
             className="border-[#063e8e]/15 bg-white text-gray-700 hover:bg-[#063e8e]/10 hover:text-[#063e8e]"
           >
-            <Link href={backPath}>Hủy</Link>
+            <Link href={backPath}>{tCommon("cancel")}</Link>
           </Button>
           <Button
             className="bg-[#063e8e] text-white hover:bg-[#063e8e]/90"
             type="submit"
             disabled={isSubmitting}
           >
-            {isSubmitting ? "Đang lưu..." : isCreate ? "Tạo vị trí" : "Cập nhật"}
+            {isSubmitting ? tCommon("saving") : isCreate ? t("create") : tCommon("update")}
           </Button>
         </div>
       </form>

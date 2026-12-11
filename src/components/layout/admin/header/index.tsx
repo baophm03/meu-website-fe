@@ -16,6 +16,7 @@ import {
 import { usePostApiV10AuthLogout } from '@/api/endpoints/authentication';
 import { redirectToLogin } from '@/utils/admin-auth';
 import { useSidebarStore } from '@/hooks/use-admin-sidebar';
+import { LanguageSwitcher } from '@/components/layout/main/header/components/language-switcher';
 import useAuthStore from '@/store/useAuthStore';
 import useProfileStore from '@/store/useProfileStore';
 
@@ -25,6 +26,7 @@ export function AdminHeader() {
   const router = useRouter();
   const appUser = useProfileStore((state) => state.appUser);
   const t = useTranslations('admin.header');
+  const tLayout = useTranslations('admin.layout');
 
   const displayName =
     [appUser?.first_name, appUser?.last_name].filter(Boolean).join(' ').trim() ||
@@ -60,13 +62,15 @@ export function AdminHeader() {
             size="icon"
             onClick={toggle}
             className="text-[#063e8e]"
-            title="Toggle sidebar"
+            title={tLayout('toggleSidebar')}
+            aria-label={tLayout('toggleSidebar')}
           >
             <Menu className="h-5 w-5" />
           </Button>
         </div>
 
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <LanguageSwitcher dark={false} />
           <DropdownMenu>
             <DropdownMenuTrigger className="flex items-center gap-2 rounded-full p-0 outline-none transition-all duration-300 hover:bg-transparent">
               <Avatar className="size-10 overflow-hidden rounded-full">

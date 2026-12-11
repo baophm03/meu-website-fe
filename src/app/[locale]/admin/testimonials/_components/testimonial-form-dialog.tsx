@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { AdminImageField } from "@/components/admin/image-field";
 import { Button } from "@/components/ui/button";
 import {
@@ -32,16 +33,16 @@ type TextField = Exclude<keyof TestimonialFormValues, "id" | "avatar_id" | "is_a
 
 const LOCALE_FIELDS = {
   vi: {
-    label: "Tiếng Việt",
-    name: { key: "author_name", label: "Tên khách hàng", placeholder: "vd: Nguyễn Minh Anh", required: true },
-    role: { key: "author_role", label: "Chức vụ · Đơn vị", placeholder: "vd: Giám đốc vận hành · Doanh nghiệp bán lẻ" },
-    quote: { key: "quote", label: "Nội dung đánh giá", placeholder: "Chia sẻ của khách hàng...", required: true },
+    label: "languageVi",
+    name: { key: "author_name", label: "viName", placeholder: "viNamePlaceholder", required: true },
+    role: { key: "author_role", label: "viRole", placeholder: "viRolePlaceholder" },
+    quote: { key: "quote", label: "viQuote", placeholder: "viQuotePlaceholder", required: true },
   },
   en: {
-    label: "English",
-    name: { key: "author_name_en", label: "Client name", placeholder: "e.g. Minh Anh Nguyen" },
-    role: { key: "author_role_en", label: "Role · Organization", placeholder: "e.g. Operations Director · Retail business" },
-    quote: { key: "quote_en", label: "Testimonial", placeholder: "What the client says..." },
+    label: "languageEn",
+    name: { key: "author_name_en", label: "enName", placeholder: "enNamePlaceholder" },
+    role: { key: "author_role_en", label: "enRole", placeholder: "enRolePlaceholder" },
+    quote: { key: "quote_en", label: "enQuote", placeholder: "enQuotePlaceholder" },
   },
 } as const satisfies Record<
   string,
@@ -59,6 +60,9 @@ export function TestimonialFormDialog({
   isSubmitting,
   onSubmit,
 }: TestimonialFormDialogProps) {
+  const t = useTranslations("admin.testimonials");
+  const tWebsite = useTranslations("admin.website");
+  const tCommon = useTranslations("admin.common");
   const setField = (key: TextField, value: string) =>
     onFormValuesChange((previous) => ({ ...previous, [key]: value }));
 
@@ -69,11 +73,10 @@ export function TestimonialFormDialog({
       <DialogContent className="max-h-[90vh] overflow-y-auto rounded-3xl border-[#063e8e]/15 bg-white text-gray-700 shadow-xl sm:max-w-2xl">
         <DialogHeader>
           <DialogTitle className="text-[#063e8e]">
-            {formValues.id ? "Chỉnh sửa đánh giá" : "Thêm đánh giá"}
+            {formValues.id ? t("editTitle") : t("addTitle")}
           </DialogTitle>
           <DialogDescription className="text-gray-700">
-            Nhận xét của khách hàng hiển thị ở mục &quot;What clients say about MeU&quot; trên trang chủ.
-            Bản tiếng Anh để trống sẽ dùng nội dung tiếng Việt.
+            {t("formDesc")}
           </DialogDescription>
         </DialogHeader>
 
@@ -86,7 +89,7 @@ export function TestimonialFormDialog({
                   value={locale}
                   className="rounded-xl px-4 py-2 text-sm font-semibold data-[state=active]:bg-white data-[state=active]:text-[#063e8e]"
                 >
-                  {config.label}
+                  {tCommon(config.label)}
                 </TabsTrigger>
               ))}
             </TabsList>
@@ -96,12 +99,12 @@ export function TestimonialFormDialog({
                 {[config.name, config.role].map((field) => (
                   <div key={field.key}>
                     <Label className="mb-1.5 block text-gray-700">
-                      {field.label} {"required" in field && field.required ? requiredMark : null}
+                      {t(`fields.${field.label}`)} {"required" in field && field.required ? requiredMark : null}
                     </Label>
                     <Input
                       value={formValues[field.key]}
                       onChange={(event) => setField(field.key, event.target.value)}
-                      placeholder={field.placeholder}
+                      placeholder={t(`fields.${field.placeholder}`)}
                       maxLength={255}
                       className={fieldClassName}
                     />
@@ -109,12 +112,12 @@ export function TestimonialFormDialog({
                 ))}
                 <div>
                   <Label className="mb-1.5 block text-gray-700">
-                    {config.quote.label} {"required" in config.quote && config.quote.required ? requiredMark : null}
+                    {t(`fields.${config.quote.label}`)} {"required" in config.quote && config.quote.required ? requiredMark : null}
                   </Label>
                   <Textarea
                     value={formValues[config.quote.key]}
                     onChange={(event) => setField(config.quote.key, event.target.value)}
-                    placeholder={config.quote.placeholder}
+                    placeholder={t(`fields.${config.quote.placeholder}`)}
                     rows={5}
                     className={fieldClassName}
                   />
@@ -124,14 +127,14 @@ export function TestimonialFormDialog({
           </Tabs>
 
           <AdminImageField
-            label="Ảnh đại diện (không bắt buộc)"
+            label={t("avatar")}
             value={formValues.avatar_id}
             onChange={(avatarId) => onFormValuesChange((previous) => ({ ...previous, avatar_id: avatarId }))}
           />
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <Label className="mb-1.5 block text-gray-700">Số sao (1 - 5)</Label>
+              <Label className="mb-1.5 block text-gray-700">{t("rating")}</Label>
               <Input
                 type="number"
                 min={1}
@@ -142,7 +145,7 @@ export function TestimonialFormDialog({
               />
             </div>
             <div>
-              <Label className="mb-1.5 block text-gray-700">Thứ tự hiển thị</Label>
+              <Label className="mb-1.5 block text-gray-700">{tWebsite("displayOrder")}</Label>
               <Input
                 type="number"
                 min={0}
@@ -154,7 +157,7 @@ export function TestimonialFormDialog({
           </div>
 
           <div className="flex items-center justify-between rounded-xl border border-[#063e8e]/15 px-4 py-3">
-            <Label className="text-gray-700">Hiển thị trên website</Label>
+            <Label className="text-gray-700">{tWebsite("showOnWebsite")}</Label>
             <Switch
               checked={formValues.is_active}
               onCheckedChange={(checked) => onFormValuesChange((previous) => ({ ...previous, is_active: checked }))}
@@ -169,7 +172,7 @@ export function TestimonialFormDialog({
             className="border-[#063e8e]/15 bg-white text-gray-700 hover:bg-[#063e8e]/10 hover:text-[#063e8e]"
             onClick={() => onOpenChange(false)}
           >
-            Hủy
+            {tCommon("cancel")}
           </Button>
           <Button
             type="button"
@@ -177,7 +180,7 @@ export function TestimonialFormDialog({
             className="bg-[#063e8e] text-white hover:bg-[#063e8e]/90"
             onClick={() => void onSubmit()}
           >
-            {isSubmitting ? "Đang lưu..." : formValues.id ? "Cập nhật" : "Thêm mới"}
+            {isSubmitting ? tCommon("saving") : formValues.id ? tCommon("update") : tWebsite("addNew")}
           </Button>
         </DialogFooter>
       </DialogContent>

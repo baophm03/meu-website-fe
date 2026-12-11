@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -67,7 +68,9 @@ export function HeaderConfigFormDialog({
   onValuesChange,
   onSubmit,
 }: HeaderConfigFormDialogProps) {
-  const title = mode === "create" ? "Tạo danh mục" : "Chỉnh sửa danh mục";
+  const t = useTranslations("admin.headerConfig");
+  const tCommon = useTranslations("admin.common");
+  const title = mode === "create" ? t("createTitle") : t("editTitle");
 
   const setField = <K extends keyof HeaderConfigFormValues>(
     key: K,
@@ -86,35 +89,35 @@ export function HeaderConfigFormDialog({
         <DialogHeader>
           <DialogTitle className="text-[#063e8e]">{title}</DialogTitle>
           <DialogDescription className="text-gray-700">
-            Thiết lập cấu trúc danh mục hiển thị trên header của website.
+            {t("formDesc")}
           </DialogDescription>
         </DialogHeader>
 
         <div className="grid grid-cols-1 gap-4 py-2 md:grid-cols-2">
           <div className="md:col-span-2">
             <Label className="mb-1.5 block text-gray-700">
-              Tên danh mục (VI) <span className="text-red-600">*</span>
+              {t("nameVi")} <span className="text-red-600">*</span>
             </Label>
             <Input
               value={values.name}
               onChange={(event) => handleNameChange(event.target.value)}
-              placeholder="Nhập tên danh mục"
+              placeholder={t("namePlaceholder")}
               className={fieldClassName}
             />
           </div>
 
           <div className="md:col-span-2">
-            <Label className="mb-1.5 block text-gray-700">Tên danh mục (EN)</Label>
+            <Label className="mb-1.5 block text-gray-700">{t("nameEn")}</Label>
             <Input
               value={values.name_en}
               onChange={(event) => setField("name_en", event.target.value)}
-              placeholder="English name"
+              placeholder={t("nameEnPlaceholder")}
               className={fieldClassName}
             />
           </div>
 
           <div>
-            <Label className="mb-1.5 block text-gray-700">Danh mục cha</Label>
+            <Label className="mb-1.5 block text-gray-700">{t("parent")}</Label>
             <Select
               disabled={!canChangeParent}
               value={values.parent_id || "__root__"}
@@ -127,7 +130,7 @@ export function HeaderConfigFormDialog({
               </SelectTrigger>
               <SelectContent className={selectContentClassName}>
                 <SelectItem value="__root__" className={selectItemClassName}>
-                  Không có danh mục cha
+                  {t("noParent")}
                 </SelectItem>
                 {parentOptions
                   .filter((item) => item.id !== values.id)
@@ -144,14 +147,14 @@ export function HeaderConfigFormDialog({
             </Select>
             {!canChangeParent ? (
               <p className="mt-1 text-xs text-gray-700">
-                Danh mục đang có danh mục con nên không thể chuyển thành danh mục con.
+                {t("parentLocked")}
               </p>
             ) : null}
           </div>
 
           <div>
             <Label className="mb-1.5 block text-gray-700">
-              Thứ tự <span className="text-red-600">*</span>
+              {t("order")} <span className="text-red-600">*</span>
             </Label>
             <Input
               type="number"
@@ -164,7 +167,7 @@ export function HeaderConfigFormDialog({
           </div>
 
           <div className="md:col-span-2">
-            <Label className="mb-1.5 block text-gray-700">Đường dẫn (URL)</Label>
+            <Label className="mb-1.5 block text-gray-700">{t("url")}</Label>
             <Input
               value={values.url}
               onChange={(event) => setField("url", event.target.value)}
@@ -172,28 +175,28 @@ export function HeaderConfigFormDialog({
               className={fieldClassName}
             />
             <p className="mt-1 text-xs text-gray-700">
-              Đường dẫn hiển thị trên header. Để trống để tự tạo theo danh mục cha + tên.
+              {t("urlHint")}
             </p>
           </div>
 
           <div className="md:col-span-2">
-            <Label className="mb-1.5 block text-gray-700">Mô tả (VI)</Label>
+            <Label className="mb-1.5 block text-gray-700">{t("descVi")}</Label>
             <Textarea
               rows={3}
               value={values.description}
               onChange={(event) => setField("description", event.target.value)}
-              placeholder="Ghi mô tả về danh mục"
+              placeholder={t("descPlaceholder")}
               className={fieldClassName}
             />
           </div>
 
           <div className="md:col-span-2">
-            <Label className="mb-1.5 block text-gray-700">Mô tả (EN)</Label>
+            <Label className="mb-1.5 block text-gray-700">{t("descEn")}</Label>
             <Textarea
               rows={3}
               value={values.description_en}
               onChange={(event) => setField("description_en", event.target.value)}
-              placeholder="HeaderConfig description in English"
+              placeholder={t("descEnPlaceholder")}
               className={fieldClassName}
             />
           </div>
@@ -206,13 +209,13 @@ export function HeaderConfigFormDialog({
             className="border-[#063e8e]/15 bg-white text-gray-700 hover:bg-[#063e8e]/10 hover:text-[#063e8e]"
             onClick={() => onOpenChange(false)}
           >
-            Hủy
+            {tCommon("cancel")}
           </Button>
           <Button
             className="bg-[#063e8e] text-white hover:bg-[#063e8e]/90"
             onClick={onSubmit}
           >
-            {mode === "create" ? "Lưu danh mục" : "Cập nhật danh mục"}
+            {mode === "create" ? t("save") : t("update")}
           </Button>
         </DialogFooter>
       </DialogContent>

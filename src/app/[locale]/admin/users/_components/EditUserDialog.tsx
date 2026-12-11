@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -41,19 +42,21 @@ export function EditUserDialog({
   handleUpdateUser,
   isPending,
 }: EditUserDialogProps) {
+  const t = useTranslations("admin.users");
+  const tCommon = useTranslations("admin.common");
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-lg max-h-[90vh] overflow-hidden rounded-2xl border-[#063e8e]/15 p-6">
         <DialogHeader className="mb-4">
-          <DialogTitle className="text-xl font-bold text-[#163b73]">Chỉnh sửa người dùng</DialogTitle>
+          <DialogTitle className="text-xl font-bold text-[#163b73]">{t("editTitle")}</DialogTitle>
           <DialogDescription className="text-sm">
-            Cập nhật thông tin người dùng
+            {t("editDesc")}
           </DialogDescription>
         </DialogHeader>
 
         <div className="space-y-4 overflow-y-auto max-h-[60vh]">
           <div className="space-y-1.5">
-            <Label className="text-sm font-medium">Email</Label>
+            <Label className="text-sm font-medium">{t("email")}</Label>
             <Input
               type="email"
               value={selectedUser?.email || ""}
@@ -63,26 +66,26 @@ export function EditUserDialog({
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <Label className="text-sm font-medium">Họ</Label>
+              <Label className="text-sm font-medium">{t("firstName")}</Label>
               <Input
                 value={editForm.first_name}
                 onChange={(e) => setEditForm((prev) => ({ ...prev, first_name: e.target.value }))}
-                placeholder="Họ"
+                placeholder={t("firstName")}
                 className="h-10 rounded-xl border-[#063e8e]/15"
               />
             </div>
             <div className="space-y-1.5">
-              <Label className="text-sm font-medium">Tên</Label>
+              <Label className="text-sm font-medium">{t("lastName")}</Label>
               <Input
                 value={editForm.last_name}
                 onChange={(e) => setEditForm((prev) => ({ ...prev, last_name: e.target.value }))}
-                placeholder="Tên"
+                placeholder={t("lastName")}
                 className="h-10 rounded-xl border-[#063e8e]/15"
               />
             </div>
           </div>
           <div className="space-y-1.5">
-            <Label className="text-sm font-medium">Username</Label>
+            <Label className="text-sm font-medium">{t("username")}</Label>
             <Input
               value={editForm.username}
               onChange={(e) => setEditForm((prev) => ({ ...prev, username: e.target.value }))}
@@ -91,13 +94,13 @@ export function EditUserDialog({
             />
           </div>
           <div className="space-y-1.5">
-            <Label className="text-sm font-medium">Mật khẩu mới</Label>
+            <Label className="text-sm font-medium">{t("newPassword")}</Label>
             <div className="relative">
               <Input
                 type={showPassword ? "text" : "password"}
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                placeholder="Để trống nếu không đổi mật khẩu"
+                placeholder={t("newPasswordPlaceholder")}
                 className="h-10 rounded-xl border-[#063e8e]/15 pr-10"
               />
               <button
@@ -109,7 +112,7 @@ export function EditUserDialog({
               </button>
             </div>
             <p className="text-xs text-slate-500">
-              Để trống nếu không muốn thay đổi mật khẩu
+              {t("newPasswordHint")}
             </p>
           </div>
         </div>
@@ -120,7 +123,7 @@ export function EditUserDialog({
             onClick={() => onOpenChange(false)}
             className="h-10 rounded-xl border-[#063e8e]/15"
           >
-            Hủy
+            {tCommon("cancel")}
           </Button>
           <Button
             onClick={handleUpdateUser}
@@ -128,7 +131,7 @@ export function EditUserDialog({
             className="h-10 rounded-xl bg-[#063e8e] text-white hover:bg-[#063e8e]/90"
           >
             {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            Lưu thay đổi
+            {t("saveChanges")}
           </Button>
         </DialogFooter>
       </DialogContent>

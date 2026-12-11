@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   deleteApiV10TestimonialId,
@@ -41,11 +42,11 @@ const toFormValues = (item: Testimonial): TestimonialFormValues => ({
 const buildPayload = (values: TestimonialFormValues): { payload?: TestimonialCreate; error?: string } => {
   const rating = Number.parseInt(values.rating, 10);
   const displayOrder = Number.parseInt(values.display_order, 10);
-  if (!values.author_name.trim()) return { error: "Vui lòng nhập tên khách hàng" };
-  if (!values.quote.trim()) return { error: "Vui lòng nhập nội dung đánh giá" };
-  if (!Number.isInteger(rating) || rating < 1 || rating > 5) return { error: "Số sao phải từ 1 đến 5" };
+  if (!values.author_name.trim()) return { error: "errors.nameRequired" };
+  if (!values.quote.trim()) return { error: "errors.quoteRequired" };
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5) return { error: "errors.ratingRange" };
   if (!Number.isInteger(displayOrder) || displayOrder < 0) {
-    return { error: "Thứ tự hiển thị phải là số nguyên không âm" };
+    return { error: "errors.orderInvalid" };
   }
 
   return {
@@ -65,6 +66,7 @@ const buildPayload = (values: TestimonialFormValues): { payload?: TestimonialCre
 };
 
 export default function AdminTestimonialsPage() {
+  const t = useTranslations("admin.testimonials");
   const queryClient = useQueryClient();
   const [search, setSearch] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
@@ -122,7 +124,7 @@ export default function AdminTestimonialsPage() {
     if (isSubmitting) return;
     const { payload, error } = buildPayload(formValues);
     if (!payload) {
-      toast.error(error);
+      toast.error(error ? t(error) : undefined);
       return;
     }
 
@@ -130,16 +132,16 @@ export default function AdminTestimonialsPage() {
     try {
       if (formValues.id) {
         await putApiV10TestimonialId(formValues.id, payload);
-        toast.success("Cập nhật đánh giá thành công");
+        toast.success(t("updated"));
       } else {
         await postApiV10Testimonial(payload);
-        toast.success("Thêm đánh giá thành công");
+        toast.success(t("created"));
       }
       await reload();
       setFormOpen(false);
       setFormValues(EMPTY_TESTIMONIAL_FORM);
     } catch (submitError) {
-      toast.error(submitError instanceof Error ? submitError.message : "Không thể lưu đánh giá");
+      toast.error(submitError instanceof Error ? submitError.message : t("saveFailed"));
     } finally {
       setIsSubmitting(false);
     }
@@ -150,11 +152,11 @@ export default function AdminTestimonialsPage() {
     setIsSubmitting(true);
     try {
       await deleteApiV10TestimonialId(deleteTarget.id);
-      toast.success("Xóa đánh giá thành công");
+      toast.success(t("deleted"));
       setDeleteTarget(null);
       await reload();
     } catch (deleteError) {
-      toast.error(deleteError instanceof Error ? deleteError.message : "Không thể xóa đánh giá");
+      toast.error(deleteError instanceof Error ? deleteError.message : t("deleteFailed"));
     } finally {
       setIsSubmitting(false);
     }
@@ -163,9 +165,9 @@ export default function AdminTestimonialsPage() {
   return (
     <Card className="rounded-[30px] border-[#063e8e]/10 shadow-sm">
       <CardHeader className="pb-5">
-        <CardTitle className="text-2xl text-[#163b73]">Quản lý đánh giá khách hàng</CardTitle>
+        <CardTitle className="text-2xl text-[#163b73]">{t("title")}</CardTitle>
         <CardDescription className="mt-2 text-sm text-slate-600">
-          Nhận xét hiển thị ở mục &quot;What clients say about MeU&quot; trên trang chủ, sắp xếp theo thứ tự hiển thị.
+          {t("description")}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-8 px-4 sm:px-6">

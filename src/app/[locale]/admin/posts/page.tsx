@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   ChevronLeft,
   ChevronRight,
@@ -11,6 +11,7 @@ import {
   Trash2,
   X,
 } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { toast } from "sonner";
 import { AdminDeleteDialog } from "@/components/admin/admin-delete-dialog";
@@ -35,6 +36,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   deleteApiV10PostId,
@@ -49,8 +51,10 @@ import {
   transformPost,
 } from "@/utils/cms-transforms";
 import type { AdminNewsItem } from "@/utils/admin-news";
+import type { CmsPostLanguage } from "@/api/types/cms";
 import { AdminNewsTableLoading } from "./_components/admin-news-table-loading";
 import { useDebouncedValue } from "./_components/utils";
+import { POST_LANGUAGE_OPTIONS } from "./[id]/_components/constants";
 import { formatDateTime } from "@/utils/date";
 
 const selectTriggerClassName =
@@ -62,8 +66,12 @@ const selectItemClassName =
   "text-gray-700 focus:bg-[#063e8e]/10 focus:text-[#063e8e]";
 
 export default function AdminNewsPage() {
+  const t = useTranslations("admin.posts");
+  const tCommon = useTranslations("admin.common");
+  const uiLocale = useLocale();
   const router = useRouter();
   const queryClient = useQueryClient();
+  const [language, setLanguage] = useState<CmsPostLanguage>("vi");
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [deleteTargets, setDeleteTargets] = useState<AdminNewsItem[]>([]);
@@ -74,6 +82,11 @@ export default function AdminNewsPage() {
   const [page, setPage] = useState(1);
   const [pageSize] = useState(10);
   const debouncedSearch = useDebouncedValue(search);
+
+  useEffect(() => {
+    const queryLanguage = new URLSearchParams(window.location.search).get("language");
+    if (queryLanguage === "en") setLanguage("en");
+  }, []);
 
   const baseFilterParts = useMemo(() => {
     const filters: string[] = [];
@@ -111,6 +124,7 @@ export default function AdminNewsPage() {
   }, [baseFilterParts, statusFilterParts]);
 
   const { data: listData, isFetching } = useGetApiV10Post({
+    language,
     page,
     pageSize,
     sortField: "created_at",
@@ -118,11 +132,13 @@ export default function AdminNewsPage() {
     filters: apiFilters || undefined,
   });
   const { data: visibleStatsData } = useGetApiV10Post({
+    language,
     page: 1,
     pageSize: 1,
     filters: visibleStatsFilters || undefined,
   });
   const { data: featuredStatsData } = useGetApiV10Post({
+    language,
     page: 1,
     pageSize: 1,
     filters: featuredStatsFilters || undefined,
@@ -186,22 +202,22 @@ export default function AdminNewsPage() {
   const stats = useMemo(() => {
     return [
       {
-        label: "Tổng bài viết",
+        label: t("stats.total"),
         value: total,
         icon: <Tag className="h-4 w-4 text-[#063e8e]" />,
       },
       {
-        label: "Đang hiển thị",
+        label: t("stats.visible"),
         value: publishedTotal,
         icon: <Tag className="h-4 w-4 text-[#063e8e]" />,
       },
       {
-        label: "Tin nổi bật",
+        label: t("stats.featured"),
         value: featuredTotal,
         icon: <Tag className="h-4 w-4 text-[#063e8e]" />,
       },
     ];
-  }, [featuredTotal, publishedTotal, total]);
+  }, [featuredTotal, publishedTotal, total, t]);
 
   const handleDelete = async () => {
     if (deleteTargets.length === 0 || isDeleting) return;
@@ -227,19 +243,19 @@ export default function AdminNewsPage() {
       if (succeededIds.size > 0) {
         toast.success(
           succeededIds.size === 1
-            ? "Đã xóa bài viết"
-            : `Đã xóa ${succeededIds.size} bài viết`,
+            ? t("toast.deletedOne")
+            : t("toast.deletedMany", { count: succeededIds.size }),
         );
       }
       if (failedCount > 0) {
         toast.warning(
-          `${failedCount} bài viết chưa thể xóa. Vui lòng thử lại.`,
+          t("toast.deleteFailedSome", { count: failedCount }),
         );
       }
 
       await reload();
     } catch {
-      toast.error("Không thể xóa bài viết");
+      toast.error(t("toast.deleteFailed"));
     } finally {
       setIsDeleting(false);
     }
@@ -273,19 +289,19 @@ export default function AdminNewsPage() {
       if (succeededIds.size > 0) {
         toast.success(
           succeededIds.size === 1
-            ? "Đã ẩn bài viết"
-            : `Đã ẩn ${succeededIds.size} bài viết`,
+            ? t("toast.hiddenOne")
+            : t("toast.hiddenMany", { count: succeededIds.size }),
         );
       }
       if (failedCount > 0) {
         toast.warning(
-          `${failedCount} bài viết chưa thể ẩn. Vui lòng thử lại.`,
+          t("toast.hideFailedSome", { count: failedCount }),
         );
       }
 
       await reload();
     } catch {
-      toast.error("Không thể ẩn bài viết");
+      toast.error(t("toast.hideFailed"));
     } finally {
       setIsBulkHiding(false);
     }
@@ -305,11 +321,11 @@ export default function AdminNewsPage() {
           is_active: !nextIsHidden,
         },
       });
-      toast.success(nextIsHidden ? "Đã ẩn bài viết" : "Đã hiển thị bài viết");
+      toast.success(nextIsHidden ? t("toast.hiddenOne") : t("toast.shown"));
       await reload();
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : "Không thể thay đổi trạng thái hiển thị",
+        error instanceof Error ? error.message : t("toast.toggleFailed"),
       );
     } finally {
       setTogglingVisibilityId(null);
@@ -317,6 +333,15 @@ export default function AdminNewsPage() {
   };
 
   const totalPages = Math.ceil(total / pageSize);
+
+  const handleLanguageChange = (value: string) => {
+    const nextLanguage: CmsPostLanguage = value === "en" ? "en" : "vi";
+    if (nextLanguage === language) return;
+    clearSelection();
+    setLanguage(nextLanguage);
+    setPage(1);
+    router.replace(`/admin/posts?language=${nextLanguage}`);
+  };
 
   const handlePageChange = (newPage: number) => {
     if (newPage >= 1 && newPage <= totalPages) {
@@ -327,12 +352,26 @@ export default function AdminNewsPage() {
 
   return (
     <div className="space-y-8">
+      <Tabs value={language} onValueChange={handleLanguageChange}>
+        <TabsList className="h-auto rounded-2xl bg-[#eaf2ff] p-1.5">
+          {POST_LANGUAGE_OPTIONS.map((option) => (
+            <TabsTrigger
+              key={option}
+              value={option}
+              className="rounded-xl px-4 py-2 text-sm font-semibold data-[state=active]:bg-white data-[state=active]:text-[#063e8e]"
+            >
+              {t("languageTab", { language: t(`languageOption.${option}`) })}
+            </TabsTrigger>
+          ))}
+        </TabsList>
+      </Tabs>
+
       <AdminStatsGrid items={stats} />
 
       <AdminTableLayout
         searchValue={search}
-        searchPlaceholder="Tìm kiếm bài viết..."
-        actionLabel="Thêm bài viết"
+        searchPlaceholder={t("searchPlaceholder")}
+        actionLabel={t("add")}
         actionIcon={<Plus className="mr-2 h-4 w-4" />}
         onSearchChange={(value) => {
           clearSelection();
@@ -340,7 +379,7 @@ export default function AdminNewsPage() {
           setPage(1);
         }}
         onActionClick={() =>
-          router.push(`/admin/posts/new`)
+          router.push(`/admin/posts/new?language=${language}`)
         }
         filters={
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
@@ -353,17 +392,17 @@ export default function AdminNewsPage() {
               }}
             >
               <SelectTrigger className={selectTriggerClassName}>
-                <SelectValue placeholder="Trạng thái" />
+                <SelectValue placeholder={tCommon("status")} />
               </SelectTrigger>
               <SelectContent className={selectContentClassName}>
                 <SelectItem value="all" className={selectItemClassName}>
-                  Tất cả trạng thái
+                  {tCommon("allStatuses")}
                 </SelectItem>
                 <SelectItem value="visible" className={selectItemClassName}>
-                  Đang hiển thị
+                  {tCommon("visible")}
                 </SelectItem>
                 <SelectItem value="hidden" className={selectItemClassName}>
-                  Đang ẩn
+                  {tCommon("hidden")}
                 </SelectItem>
               </SelectContent>
             </Select>
@@ -373,8 +412,10 @@ export default function AdminNewsPage() {
         {selectedCount > 0 ? (
           <div className="flex flex-wrap items-center gap-3 border-b border-[#063e8e]/10 bg-[#063e8e]/[0.04] px-4 py-3">
             <p className="mr-auto text-sm text-gray-700">
-              Đã chọn <strong className="text-[#063e8e]">{selectedCount}</strong>{" "}
-              bài viết
+              {t.rich("selected", {
+                count: selectedCount,
+                strong: (chunks) => <strong className="text-[#063e8e]">{chunks}</strong>,
+              })}
             </p>
             <Button
               type="button"
@@ -385,7 +426,7 @@ export default function AdminNewsPage() {
               className="border-amber-200 bg-white text-amber-700 hover:bg-amber-50 hover:text-amber-800"
             >
               <EyeOff className="mr-2 h-4 w-4" />
-              {isBulkHiding ? "Đang ẩn..." : "Ẩn bài viết"}
+              {isBulkHiding ? t("hiding") : t("hide")}
             </Button>
             <Button
               type="button"
@@ -396,15 +437,15 @@ export default function AdminNewsPage() {
               className="border-red-200 bg-white text-red-600 hover:bg-red-50 hover:text-red-700"
             >
               <Trash2 className="mr-2 h-4 w-4" />
-              Xóa bài viết
+              {t("delete")}
             </Button>
             <Button
               type="button"
               size="icon"
               variant="ghost"
               onClick={clearSelection}
-              title="Bỏ chọn tất cả"
-              aria-label="Bỏ chọn tất cả"
+              title={t("clearSelection")}
+              aria-label={t("clearSelection")}
               className="h-8 w-8 text-gray-500 hover:bg-white hover:text-gray-700"
             >
               <X className="h-4 w-4" />
@@ -425,7 +466,7 @@ export default function AdminNewsPage() {
                           : "text-xs font-semibold uppercase tracking-[0.12em] text-white transition-opacity group-hover:opacity-0 group-focus-within:opacity-0"
                       }
                     >
-                      STT
+                      {tCommon("index")}
                     </span>
                     <Checkbox
                       checked={
@@ -439,8 +480,8 @@ export default function AdminNewsPage() {
                         handleSelectAll(checked === true)
                       }
                       disabled={!ready || items.length === 0}
-                      aria-label="Chọn tất cả bài viết trên trang"
-                      title="Chọn tất cả bài viết trên trang"
+                      aria-label={t("selectAllPage")}
+                      title={t("selectAllPage")}
                       className={
                         allPageSelected || somePageSelected
                           ? "absolute inset-0 m-auto border-white bg-white text-[#063e8e]"
@@ -450,25 +491,25 @@ export default function AdminNewsPage() {
                   </div>
                 </TableHead>
                 <TableHead className="w-[240px] py-4 text-center text-white">
-                  Tiêu đề
+                  {t("columns.title")}
                 </TableHead>
                 <TableHead className="w-[130px] py-4 text-center text-white">
-                  Hình ảnh đại diện
+                  {t("columns.thumbnail")}
                 </TableHead>
                 <TableHead className="w-[200px] py-4 text-center text-white">
-                  Trang hiển thị
+                  {t("columns.pages")}
                 </TableHead>
                 <TableHead className="w-[160px] py-4 text-center text-white">
-                  Ngày xuất bản / Hết hạn
+                  {t("columns.publishExpire")}
                 </TableHead>
                 <TableHead className="w-[140px] py-4 text-center text-white">
-                  Người tạo
+                  {tCommon("creator")}
                 </TableHead>
                 <TableHead className="w-[140px] py-4 text-center text-white">
-                  Cập nhật bởi
+                  {tCommon("updatedBy")}
                 </TableHead>
                 <TableHead className="w-[120px] py-4 text-center text-white">
-                  Thao tác
+                  {tCommon("actions")}
                 </TableHead>
               </TableRow>
             </TableHeader>
@@ -479,7 +520,7 @@ export default function AdminNewsPage() {
               ) : items.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={8} className="py-12 text-center text-sm text-gray-700">
-                    Không có bài viết nào phù hợp.
+                    {t("empty")}
                   </TableCell>
                 </TableRow>
               ) : (
@@ -512,8 +553,8 @@ export default function AdminNewsPage() {
                             onCheckedChange={(checked) =>
                               handleToggleSelect(item.id, checked === true)
                             }
-                            aria-label={`Chọn bài viết ${item.title}`}
-                            title={`Chọn bài viết ${item.title}`}
+                            aria-label={t("selectOne", { title: item.title })}
+                            title={t("selectOne", { title: item.title })}
                             className={
                               selectedIds.has(item.id)
                                 ? "absolute inset-0 m-auto border-[#063e8e] bg-[#063e8e]"
@@ -530,7 +571,7 @@ export default function AdminNewsPage() {
                           {item.is_featured ? (
                             <span className="inline-flex items-center rounded-full border border-[#063e8e]/20 bg-[#063e8e]/10 px-2.5 py-1 text-xs font-medium text-[#063e8e]">
                               <Star className="mr-1.5 h-3.5 w-3.5 fill-current" />
-                              Tin nổi bật
+                              {t("featured")}
                             </span>
                           ) : null}
                         </div>
@@ -547,7 +588,7 @@ export default function AdminNewsPage() {
                             />
                           ) : (
                             <div className="flex h-full items-center justify-center text-xs text-gray-700">
-                              Không có ảnh
+                              {t("noImage")}
                             </div>
                           )}
                         </div>
@@ -556,7 +597,11 @@ export default function AdminNewsPage() {
                       <TableCell className="text-center">
                         <span className="line-clamp-2 text-sm text-gray-700">
                           {item.page_configs.length > 0
-                            ? item.page_configs.map((pageConfig) => pageConfig.name).join(", ")
+                            ? item.page_configs
+                              .map((pageConfig) =>
+                                uiLocale === "en" ? pageConfig.name_en || pageConfig.name : pageConfig.name,
+                              )
+                              .join(", ")
                             : "-"}
                         </span>
                       </TableCell>
@@ -604,20 +649,20 @@ export default function AdminNewsPage() {
                             {
                               kind: item.is_hidden ? "hidden" : "visible",
                               label: item.is_hidden
-                                ? "B\u00e0i vi\u1ebft \u0111ang \u1ea9n, b\u1ea5m \u0111\u1ec3 hi\u1ec3n th\u1ecb"
-                                : "B\u00e0i vi\u1ebft \u0111ang hi\u1ec3n th\u1ecb, b\u1ea5m \u0111\u1ec3 \u1ea9n",
+                                ? t("hiddenClickToShow")
+                                : t("visibleClickToHide"),
                               disabled: togglingVisibilityId === item.id,
                               onClick: () => void handleToggleVisibility(item),
                             },
                             {
                               kind: "edit",
-                              label: "Chỉnh sửa bài viết",
+                              label: t("edit"),
                               onClick: () =>
                                 router.push(`/admin/posts/${item.id}`),
                             },
                             {
                               kind: "delete",
-                              label: "Xóa bài viết",
+                              label: t("delete"),
                               onClick: () => setDeleteTargets([item]),
                             },
                           ]}
@@ -634,8 +679,12 @@ export default function AdminNewsPage() {
         {totalPages > 1 && (
           <div className="flex items-center justify-between border-t border-[#063e8e]/10 px-4 py-3">
             <div className="text-sm text-gray-700">
-              Hiển thị {(page - 1) * pageSize + 1} đến{" "}
-              {Math.min(page * pageSize, total)} của {total} bài viết
+              {tCommon("pageRange", {
+                from: (page - 1) * pageSize + 1,
+                to: Math.min(page * pageSize, total),
+                total,
+                unit: t("unit"),
+              })}
             </div>
             <div className="flex items-center gap-2">
               <Button
@@ -692,16 +741,18 @@ export default function AdminNewsPage() {
 
       <AdminDeleteDialog
         open={deleteTargets.length > 0}
-        title="Xóa bài viết"
+        title={t("deleteTitle")}
         description={
           deleteTargets.length === 1 ? (
-            <>
-              Bài viết <strong>{deleteTargets[0].title}</strong> sẽ bị xóa khỏi dữ liệu quản trị.
-            </>
+            t.rich("deleteOne", {
+              title: deleteTargets[0].title,
+              strong: (chunks) => <strong>{chunks}</strong>,
+            })
           ) : deleteTargets.length > 1 ? (
-            <>
-              <strong>{deleteTargets.length} bài viết</strong> đã chọn sẽ bị xóa khỏi dữ liệu quản trị.
-            </>
+            t.rich("deleteMany", {
+              count: deleteTargets.length,
+              strong: (chunks) => <strong>{chunks}</strong>,
+            })
           ) : null
         }
         onOpenChange={(open) => {

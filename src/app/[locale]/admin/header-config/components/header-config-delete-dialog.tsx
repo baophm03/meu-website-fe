@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useTranslations } from "next-intl";
 import { AdminDeleteDialog } from "@/components/admin/admin-delete-dialog";
 import { HeaderConfigTreeItem } from "../types";
 
@@ -17,13 +18,14 @@ export function HeaderConfigDeleteDialog({
   onOpenChange,
   onConfirm,
 }: HeaderConfigDeleteDialogProps) {
+  const t = useTranslations("admin.headerConfig");
   return (
     <AdminDeleteDialog
       open={open}
-      title="Xóa danh mục"
+      title={t("deleteTitle")}
       description={
         target
-          ? `Bạn có chắc chắn muốn xóa "${target.name}"? Tất cả danh mục con trực thuộc cũng sẽ bị xóa.`
+          ? t("deleteConfirm", { name: target.name })
           : ""
       }
       onOpenChange={onOpenChange}

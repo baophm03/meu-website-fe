@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import type { Dispatch, SetStateAction } from "react";
 import { Check, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -45,6 +46,10 @@ export function EditPermissionsDialog({
   permissionModules,
   isLoadingPermissions,
 }: EditPermissionsDialogProps) {
+  const t = useTranslations("admin.roles");
+  const tCommon = useTranslations("admin.common");
+  const tPerm = useTranslations("admin.permissions");
+  const translated = (key: string, fallback?: string) => (tPerm.has(key) ? tPerm(key) : fallback ?? "");
   const totalPermissions = permissionModules.reduce(
     (sum, group) => sum + group.actions.length,
     0,
@@ -91,19 +96,19 @@ export function EditPermissionsDialog({
       <DialogContent className="max-h-[92vh] overflow-hidden rounded-3xl border-[#063e8e]/15 sm:max-w-4xl">
         <DialogHeader>
           <DialogTitle className="text-xl text-[#163b73]">
-            Phân quyền{selectedRole ? ` - ${selectedRole.name}` : ""}
+            {selectedRole ? t("permissionsTitleFor", { name: selectedRole.name }) : t("permissionsTitle")}
           </DialogTitle>
           <DialogDescription>
-            Chọn các quyền hạn áp dụng cho vai trò này
+            {t("permissionsDesc")}
           </DialogDescription>
         </DialogHeader>
 
         <div className="space-y-3 px-1 py-2">
           <div className="flex items-center justify-between">
-            <Label className="text-gray-700">Quyền hạn *</Label>
+            <Label className="text-gray-700">{t("permissions")}</Label>
             <div className="flex items-center gap-4">
               <span className="text-xs text-slate-500">
-                Đã chọn: {editForm.permissions.size}/{totalPermissions}
+                {t("selectedCount", { count: editForm.permissions.size, total: totalPermissions })}
               </span>
               <label className="flex cursor-pointer items-center gap-2">
                 <Checkbox
@@ -114,7 +119,7 @@ export function EditPermissionsDialog({
                   className="border-[#063e8e]/30 data-[state=checked]:bg-[#063e8e] data-[state=indeterminate]:bg-[#063e8e]/60 data-[state=checked]:border-[#063e8e]"
                 />
                 <span className="text-sm font-medium text-[#163b73]">
-                  Chọn tất cả
+                  {t("selectAll")}
                 </span>
               </label>
             </div>
@@ -127,7 +132,7 @@ export function EditPermissionsDialog({
             )}
             {!isLoadingPermissions && permissionModules.length === 0 && (
               <p className="py-4 text-center text-sm text-slate-500">
-                Không tải được danh sách quyền
+                {t("loadPermissionsFailed")}
               </p>
             )}
             {permissionModules.map((group) => {
@@ -153,7 +158,7 @@ export function EditPermissionsDialog({
                       />
                       <span className="leading-tight">
                         <span className="block text-sm font-semibold text-[#163b73]">
-                          {group.label}
+                          {translated(`modules.${group.module}.label`, group.label)}
                         </span>
                         <span className="mt-0.5 block text-[10px] font-medium uppercase tracking-wide text-slate-400">
                           {group.module} · {groupCheckedCount}/{group.actions.length}
@@ -162,7 +167,7 @@ export function EditPermissionsDialog({
                     </label>
                     {group.description ? (
                       <p className="hidden text-right text-xs text-slate-500 sm:block">
-                        {group.description}
+                        {translated(`modules.${group.module}.description`, group.description)}
                       </p>
                     ) : null}
                   </div>
@@ -181,7 +186,7 @@ export function EditPermissionsDialog({
                           />
                           <span className="leading-tight">
                             <span className="block text-sm text-slate-800">
-                              {perm.label}
+                              {translated(`actions.${perm.action}`, perm.label)}
                             </span>
                             <span className="mt-0.5 block text-[10px] uppercase tracking-wide text-slate-400">
                               {perm.action}
@@ -203,7 +208,7 @@ export function EditPermissionsDialog({
             onClick={() => onOpenChange(false)}
             className="rounded-xl border-[#063e8e]/15"
           >
-            Hủy
+            {tCommon("cancel")}
           </Button>
           <Button
             onClick={onSave}
@@ -214,7 +219,7 @@ export function EditPermissionsDialog({
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
             )}
             <Check className="mr-1 h-4 w-4" />
-            Lưu quyền hạn
+            {t("savePermissions")}
           </Button>
         </DialogFooter>
       </DialogContent>

@@ -1,8 +1,10 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { NoPermissionMessage } from "@/components/shared/no-permission-message";
 
 export default function NoPermissionPage() {
+  const t = useTranslations("admin.noPermission");
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#f6f9ff] via-[#edf4ff] to-[#f8fbff]">
       {/* Header */}
@@ -25,7 +27,7 @@ export default function NoPermissionPage() {
           </div>
           <div>
             <div className="text-sm font-semibold text-[#063e8e]">MeU Solutions Admin</div>
-            <div className="text-xs text-slate-500">Trang quản trị website</div>
+            <div className="text-xs text-slate-500">{t("subtitle")}</div>
           </div>
         </div>
       </div>

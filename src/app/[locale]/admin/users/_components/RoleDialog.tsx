@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Loader2, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -37,13 +38,15 @@ export function RoleDialog({
   assignRolePending,
   removeRolePending,
 }: RoleDialogProps) {
+  const t = useTranslations("admin.users");
+  const tCommon = useTranslations("admin.common");
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-lg rounded-2xl border-[#063e8e]/15 p-6">
         <DialogHeader className="mb-4">
-          <DialogTitle className="text-xl font-bold text-[#163b73]">Gán vai trò</DialogTitle>
+          <DialogTitle className="text-xl font-bold text-[#163b73]">{t("roleTitle")}</DialogTitle>
           <DialogDescription className="text-sm">
-            Gán vai trò cho người dùng: <strong>{selectedUser?.email}</strong>
+            {t.rich("roleDesc", { email: selectedUser?.email ?? "", b: (chunks) => <strong>{chunks}</strong> })}
           </DialogDescription>
         </DialogHeader>
 
@@ -69,12 +72,12 @@ export function RoleDialog({
                     <span className="font-semibold text-[#163b73]">{role.name}</span>
                     {role.name === "admin" && (
                       <Badge variant="outline" className="border-slate-200 bg-slate-50 text-slate-700 text-xs">
-                        Hệ thống
+                        {t("system")}
                       </Badge>
                     )}
                   </div>
                   <p className="mt-1 text-xs text-slate-500">
-                    {role.description || "Không có mô tả"}
+                    {role.description || t("noDescription")}
                   </p>
                 </div>
               </label>
@@ -88,7 +91,7 @@ export function RoleDialog({
             onClick={() => onOpenChange(false)}
             className="h-10 rounded-xl border-[#063e8e]/15"
           >
-            Hủy
+            {tCommon("cancel")}
           </Button>
           <Button
             onClick={handleSaveRoles}
@@ -96,7 +99,7 @@ export function RoleDialog({
             className="h-10 rounded-xl bg-[#063e8e] text-white hover:bg-[#063e8e]/90"
           >
             {assignRolePending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            Lưu vai trò
+            {t("saveRoles")}
           </Button>
         </DialogFooter>
       </DialogContent>

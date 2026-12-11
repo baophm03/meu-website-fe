@@ -5,6 +5,7 @@
  * Coded by Meu TEAM
  * OpenAPI spec version: 1.0.0
  */
+import type { PostLanguage } from './postLanguage';
 import type { PostReleaseMode } from './postReleaseMode';
 import type { PageConfig } from './pageConfig';
 import type { PostContentStructure } from './postContentStructure';
@@ -12,6 +13,7 @@ import type { PostContentStructure } from './postContentStructure';
 export interface Post {
   id: string;
   title: string;
+  language?: PostLanguage;
   /** @nullable */
   thumbnail_id?: string | null;
   external_link: string;

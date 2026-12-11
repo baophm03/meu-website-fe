@@ -6,10 +6,13 @@ import useAuthStore, {
 } from "@/store/useAuthStore";
 import useProfileStore from "@/store/useProfileStore";
 import { links } from "@/config/links";
-import { isAdminPathname } from "@/utils/admin-path";
+import { isAdminPathname, isUiEnglish } from "@/utils/admin-path";
 
 const AUTH_BASE_URL = `${links.apiEndpoint}/api/v1.0/auth`;
-const SESSION_EXPIRED_MESSAGE = "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.";
+const getSessionExpiredMessage = () =>
+  isUiEnglish()
+    ? "Your session has expired. Please sign in again."
+    : "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.";
 
 interface AuthEnvelope<T> {
   message?: string | null;
@@ -62,6 +65,9 @@ const getErrorMessage = (payload: unknown, fallback: string) => {
   if (!isObject(payload)) return fallback;
 
   const apiPayload = payload as AuthErrorPayload;
+  if (isUiEnglish()) {
+    return apiPayload.error?.message?.en ?? apiPayload.message_en ?? apiPayload.message ?? fallback;
+  }
   return (
     apiPayload.error?.message?.vi ??
     apiPayload.message ??
@@ -127,7 +133,7 @@ async function requestAuth<T>(
   const data = (await response.json().catch(() => ({}))) as AuthEnvelope<T> & AuthErrorPayload;
 
   if (!response.ok) {
-    const error = new Error(getErrorMessage(data, "Yêu cầu xác thực thất bại.")) as Error & {
+    const error = new Error(getErrorMessage(data, isUiEnglish() ? "Authentication request failed." : "Yêu cầu xác thực thất bại.")) as Error & {
       status?: number;
       payload?: unknown;
     };
@@ -163,7 +169,7 @@ const markSessionExpiredAndNotify = () => {
 
   if (!store.appSessionExpiredNotified) {
     store.markSessionExpiredNotified(true);
-    toast.error(SESSION_EXPIRED_MESSAGE);
+    toast.error(getSessionExpiredMessage());
   }
 };
 
@@ -293,4 +299,4 @@ export async function handleAdminUnauthorized() {
   redirectToLogin();
 }
 
-export const adminSessionExpiredMessage = SESSION_EXPIRED_MESSAGE;
+export const getAdminSessionExpiredMessage = getSessionExpiredMessage;

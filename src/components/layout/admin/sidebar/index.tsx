@@ -107,7 +107,7 @@ export function AdminSidebar() {
                   key={item.labelKey}
                   className={cn(
                     "rounded-[26px] border border-transparent transition-all duration-200",
-                    isOpen && expanded && "border-[#063e8e]/10 bg-white/70 p-2 shadow-sm"
+                    isOpen && expanded && "border-[#063e8e]/10 bg-white/70 p-2"
                   )}
                 >
                   <button
@@ -117,7 +117,7 @@ export function AdminSidebar() {
                     className={cn(
                       "flex w-full items-center rounded-2xl text-sm font-medium transition-all duration-200",
                       active
-                        ? "bg-[#063e8e] text-white shadow-[0_12px_24px_rgba(6,62,142,0.18)]"
+                        ? "bg-[#063e8e] text-white"
                         : "text-slate-700 hover:bg-white/85 hover:text-[#063e8e]",
                       isOpen ? "gap-3 px-4 py-3.5" : "mx-auto h-14 w-14 justify-center p-0"
                     )}
@@ -167,7 +167,7 @@ export function AdminSidebar() {
                 className={cn(
                   "flex items-center rounded-2xl text-sm font-medium transition-all duration-200",
                   active
-                    ? "bg-[#063e8e] text-white shadow-[0_12px_24px_rgba(6,62,142,0.18)]"
+                    ? "bg-[#063e8e] text-white"
                     : "text-slate-700 hover:bg-white/85 hover:text-[#063e8e]",
                   isOpen ? "gap-3 px-4 py-3.5" : "mx-auto h-14 w-14 justify-center p-0"
                 )}
@@ -201,7 +201,7 @@ export function AdminSidebar() {
                     className={cn(
                       "flex items-center rounded-2xl text-sm font-medium transition-all duration-200",
                       active
-                        ? "bg-[#063e8e] text-white shadow-[0_12px_24px_rgba(6,62,142,0.18)]"
+                        ? "bg-[#063e8e] text-white"
                         : "text-slate-700 hover:bg-white/85 hover:text-[#063e8e]",
                       isOpen ? "gap-3 px-4 py-3.5" : "mx-auto h-14 w-14 justify-center p-0"
                     )}

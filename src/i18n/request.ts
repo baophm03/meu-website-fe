@@ -51,6 +51,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
     `pages-trust-${locale}.json`,
     `pages-contact-${locale}.json`,
     `pages-solutions-${locale}.json`,
+    `admin-${locale}.json`,
   ];
   const pageMessages: Record<string, unknown>[] = [];
   for (const file of pageFiles) {

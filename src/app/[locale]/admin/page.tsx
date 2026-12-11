@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import useAuthStore from "@/store/useAuthStore";
 import useProfileStore from "@/store/useProfileStore";
@@ -53,6 +54,8 @@ const ADMIN_LANDING_ROUTES: AdminLandingRoute[] = [
 ];
 
 export default function AdminPage() {
+  const t = useTranslations("admin.landing");
+  const tCommon = useTranslations("admin.common");
   const router = useRouter();
   const appUser = useProfileStore((state) => state.appUser);
   const hasHydrated = useAuthStore((state) => state._hasHydrated);
@@ -118,26 +121,25 @@ export default function AdminPage() {
 
         {/* Title */}
         <h1 className="text-2xl font-bold text-[#163b73] md:text-3xl">
-          Tài khoản chưa được cấp quyền
+          {t("noAccessTitle")}
         </h1>
 
         {/* Message */}
         <p className="mx-auto mt-4 max-w-md text-sm text-slate-600 md:text-base">
-          Tài khoản của bạn hiện tại chưa có quyền quản trị chức năng nào.
-          Vui lòng liên hệ ban quản trị website hoặc bên kỹ thuật để được hỗ trợ.
+          {t("noAccessMessage")}
         </p>
 
         {/* User info */}
         <div className="mt-6 rounded-2xl border border-[#063e8e]/10 bg-[#f8fbff] px-6 py-4 text-left">
           <div className="grid grid-cols-1 gap-2 text-sm md:grid-cols-2">
             <div>
-              <span className="text-slate-500">Email:</span>{" "}
+              <span className="text-slate-500">{t("email")}</span>{" "}
               <span className="font-medium text-[#163b73]">{appUser?.email}</span>
             </div>
             <div>
-              <span className="text-slate-500">Vai trò:</span>{" "}
+              <span className="text-slate-500">{t("roles")}</span>{" "}
               <span className="font-medium text-[#163b73]">
-                {appUser?.roles?.length ? appUser.roles.join(", ") : "Chưa có"}
+                {appUser?.roles?.length ? appUser.roles.join(", ") : tCommon("none")}
               </span>
             </div>
           </div>
