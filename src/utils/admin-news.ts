@@ -1,5 +1,5 @@
 import { toCmsSlug } from "@/utils/cms-slug";
-import type { CmsPageConfigSummary } from "@/api/types/cms";
+import type { CmsPageConfigSummary, CmsPostLanguage } from "@/api/types/cms";
 
 export interface AdminMediaItem {
   id: string;
@@ -48,6 +48,7 @@ export interface AdminNewsUser {
 
 export interface AdminNewsItem {
   id: string;
+  language?: CmsPostLanguage;
   title: string;
   slug: string;
   summary: string;
@@ -67,6 +68,7 @@ export interface AdminNewsItem {
 }
 
 export interface AdminNewsFormValues {
+  language: CmsPostLanguage;
   title: string;
   slug: string;
   summary: string;
@@ -83,6 +85,7 @@ export interface AdminNewsFormValues {
 }
 
 export const EMPTY_ADMIN_NEWS_FORM: AdminNewsFormValues = {
+  language: "vi",
   title: "",
   slug: "",
   summary: "",
@@ -116,6 +119,7 @@ export function cloneAdminNewsFormValues(item?: AdminNewsItem | null): AdminNews
   }
 
   return {
+    language: item.language ?? "vi",
     title: item.title,
     slug: item.slug,
     summary: item.summary,

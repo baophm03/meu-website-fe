@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Linkedin, Mail, Plus, UserCircle2 } from "lucide-react";
 import { AdminRowActions } from "@/components/admin/admin-row-actions";
 import { AdminTableLayout } from "@/components/admin/admin-table-layout";
@@ -51,16 +52,18 @@ export function LeadersTable({
   onEdit,
   onDelete,
 }: LeadersTableProps) {
+  const t = useTranslations("admin.leaders");
+  const tCommon = useTranslations("admin.common");
   return (
     <AdminTableLayout
       searchValue={search}
-      searchPlaceholder="Tìm kiếm lãnh đạo..."
-      actionLabel="Thêm lãnh đạo"
+      searchPlaceholder={t("searchPlaceholder")}
+      actionLabel={t("add")}
       actionIcon={<Plus className="mr-2 h-4 w-4" />}
       actionDisabled={!isReady}
       actionMeta={
         <div className="rounded-xl border border-[#063e8e]/15 bg-[#f8fbff] px-4 py-2 text-sm font-semibold text-[#163b73]">
-          Tổng số: {total}
+          {t("total", { count: total })}
         </div>
       }
       onSearchChange={onSearchChange}
@@ -70,21 +73,21 @@ export function LeadersTable({
         <TableHeader>
           <TableRow className="bg-[#063e8e] hover:bg-[#063e8e]">
             <TableHead className="w-[280px] py-4 text-center text-white">
-              Lãnh đạo
+              {t("columns.leader")}
             </TableHead>
-            <TableHead className="py-4 text-center text-white">Chức vụ</TableHead>
+            <TableHead className="py-4 text-center text-white">{t("columns.position")}</TableHead>
             <TableHead className="w-[140px] py-4 text-center text-white">
-              Thời gian
+              {t("columns.term")}
             </TableHead>
-            <TableHead className="py-4 text-center text-white">Liên hệ</TableHead>
+            <TableHead className="py-4 text-center text-white">{t("columns.contact")}</TableHead>
             <TableHead className="w-[90px] py-4 text-center text-white">
-              Thứ tự
+              {t("columns.order")}
             </TableHead>
             <TableHead className="w-[110px] py-4 text-center text-white">
-              Trạng thái
+              {tCommon("status")}
             </TableHead>
             <TableHead className="w-[120px] py-4 text-center text-white">
-              Thao tác
+              {tCommon("actions")}
             </TableHead>
           </TableRow>
         </TableHeader>
@@ -102,7 +105,7 @@ export function LeadersTable({
           ) : items.length === 0 ? (
             <TableRow>
               <TableCell colSpan={7} className="py-14 text-center text-gray-700">
-                Không có lãnh đạo nào phù hợp.
+                {t("empty")}
               </TableCell>
             </TableRow>
           ) : (
@@ -166,14 +169,14 @@ export function LeadersTable({
                         : "bg-gray-100 text-gray-500"
                     }`}
                   >
-                    {item.is_active ? "Hiển thị" : "Ẩn"}
+                    {item.is_active ? t("shown") : t("hidden")}
                   </span>
                 </TableCell>
                 <TableCell className="px-4 py-4">
                   <AdminRowActions
                     actions={[
-                      { kind: "edit", label: "Chỉnh sửa", onClick: () => onEdit(item) },
-                      { kind: "delete", label: "Xóa lãnh đạo", onClick: () => onDelete(item) },
+                      { kind: "edit", label: tCommon("edit"), onClick: () => onEdit(item) },
+                      { kind: "delete", label: t("delete"), onClick: () => onDelete(item) },
                     ]}
                   />
                 </TableCell>
@@ -186,8 +189,12 @@ export function LeadersTable({
       {totalPages > 1 ? (
         <div className="flex flex-col gap-3 border-t border-[#063e8e]/10 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="text-sm text-gray-700">
-            Hiển thị {(page - 1) * PAGE_SIZE + 1} đến{" "}
-            {Math.min(page * PAGE_SIZE, total)} của {total} lãnh đạo
+            {tCommon("pageRange", {
+              from: (page - 1) * PAGE_SIZE + 1,
+              to: Math.min(page * PAGE_SIZE, total),
+              total,
+              unit: t("unit"),
+            })}
           </div>
           <Pagination
             page={page}

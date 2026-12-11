@@ -34,6 +34,7 @@ export default function PostGridInfinite({ pageConfigId,
 		try {
 			const nextPage = page + 1;
 			const res = await getApiV10PostByPageConfigPageConfigId(pageConfigId, {
+				language: isVi ? "vi" : "en",
 				page: nextPage,
 				pageSize,
 				sortField: "published_at",
@@ -49,7 +50,7 @@ export default function PostGridInfinite({ pageConfigId,
 		} catch {
 			// keep existing posts; next intersection retries
 		} finally { setLoading(false); }
-	}, [loading, hasMore, page, pageSize, pageConfigId]);
+	}, [loading, hasMore, page, pageSize, pageConfigId, isVi]);
 
 	useEffect(() => {
 		const node = sentinelRef.current;

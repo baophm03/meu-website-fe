@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Loader2, Lock, Eye, EyeOff, KeyRound, CheckCircle2, AlertCircle } from "lucide-react";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -13,6 +14,7 @@ import useAuthStore from "@/store/useAuthStore";
 import { redirectToLogin } from "@/utils/admin-auth";
 
 export default function ChangePasswordPage() {
+  const t = useTranslations("admin.changePassword");
   const appUser = useProfileStore((state) => state.appUser);
   const logoutMutation = usePostApiV10AuthLogout();
   const [oldPassword, setOldPassword] = useState("");
@@ -26,10 +28,10 @@ export default function ChangePasswordPage() {
   const changePasswordMutation = usePutApiV10UserChangePassword();
 
   const validate = (): string | null => {
-    if (!oldPassword.trim()) return "Vui lòng nhập mật khẩu cũ";
-    if (newPassword.length < 6) return "Mật khẩu mới phải có ít nhất 6 ký tự";
-    if (newPassword === oldPassword) return "Mật khẩu mới phải khác mật khẩu cũ";
-    if (newPassword !== confirmPassword) return "Xác nhận mật khẩu không khớp";
+    if (!oldPassword.trim()) return t("requireOld");
+    if (newPassword.length < 6) return t("minLength");
+    if (newPassword === oldPassword) return t("mustDiffer");
+    if (newPassword !== confirmPassword) return t("mismatch");
     return null;
   };
 
@@ -49,7 +51,7 @@ export default function ChangePasswordPage() {
         },
       });
       setDone(true);
-      toast.success("Đổi mật khẩu thành công!");
+      toast.success(t("success"));
 
       // Update store để bỏ must_change_password
       if (appUser) {
@@ -68,7 +70,7 @@ export default function ChangePasswordPage() {
       }, 2000);
     } catch (err: unknown) {
       const e = err as { message?: string };
-      toast.error(e?.message || "Đổi mật khẩu thất bại");
+      toast.error(e?.message || t("failed"));
     }
   };
 
@@ -79,14 +81,13 @@ export default function ChangePasswordPage() {
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
             <CheckCircle2 className="h-8 w-8 text-green-600" />
           </div>
-          <h1 className="text-2xl font-bold text-[#163b73]">Đổi mật khẩu thành công</h1>
+          <h1 className="text-2xl font-bold text-[#163b73]">{t("doneTitle")}</h1>
           <p className="mt-2 text-sm text-slate-600">
-            Mật khẩu của bạn đã được cập nhật. Bạn sẽ được chuyển về trang đăng nhập
-            để đăng nhập lại bằng mật khẩu mới.
+            {t("doneMessage")}
           </p>
           <div className="mt-6 flex items-center justify-center gap-2 text-sm text-slate-500">
             <Loader2 className="h-4 w-4 animate-spin" />
-            Đang chuyển hướng...
+            {t("redirecting")}
           </div>
         </div>
       </div>
@@ -101,9 +102,9 @@ export default function ChangePasswordPage() {
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-amber-100">
             <KeyRound className="h-8 w-8 text-amber-600" />
           </div>
-          <h1 className="text-2xl font-bold text-[#163b73]">Đổi mật khẩu</h1>
+          <h1 className="text-2xl font-bold text-[#163b73]">{t("title")}</h1>
           <p className="mt-2 text-sm text-slate-600">
-            Đây là lần đầu bạn đăng nhập. Vui lòng đổi mật khẩu để tiếp tục.
+            {t("firstLogin")}
           </p>
         </div>
 
@@ -111,22 +112,21 @@ export default function ChangePasswordPage() {
         <div className="mb-6 flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3">
           <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
           <p className="text-sm text-amber-800">
-            Mật khẩu mặc định không được phép sử dụng. Bạn cần tạo mật khẩu mới
-            để bảo vệ tài khoản.
+            {t("warning")}
           </p>
         </div>
 
         {/* Form */}
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-1.5">
-            <Label className="text-sm font-medium">Mật khẩu hiện tại *</Label>
+            <Label className="text-sm font-medium">{t("current")}</Label>
             <div className="relative">
               <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
               <Input
                 type={showOld ? "text" : "password"}
                 value={oldPassword}
                 onChange={(e) => setOldPassword(e.target.value)}
-                placeholder="Nhập mật khẩu hiện tại"
+                placeholder={t("currentPlaceholder")}
                 className="h-11 rounded-xl border-[#063e8e]/15 pl-10 pr-10"
                 autoFocus
               />
@@ -141,14 +141,14 @@ export default function ChangePasswordPage() {
           </div>
 
           <div className="space-y-1.5">
-            <Label className="text-sm font-medium">Mật khẩu mới *</Label>
+            <Label className="text-sm font-medium">{t("new")}</Label>
             <div className="relative">
               <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
               <Input
                 type={showNew ? "text" : "password"}
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                placeholder="Ít nhất 6 ký tự"
+                placeholder={t("newPlaceholder")}
                 className="h-11 rounded-xl border-[#063e8e]/15 pl-10 pr-10"
               />
               <button
@@ -162,14 +162,14 @@ export default function ChangePasswordPage() {
           </div>
 
           <div className="space-y-1.5">
-            <Label className="text-sm font-medium">Xác nhận mật khẩu mới *</Label>
+            <Label className="text-sm font-medium">{t("confirm")}</Label>
             <div className="relative">
               <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
               <Input
                 type={showConfirm ? "text" : "password"}
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                placeholder="Nhập lại mật khẩu mới"
+                placeholder={t("confirmPlaceholder")}
                 className="h-11 rounded-xl border-[#063e8e]/15 pl-10 pr-10"
               />
               <button
@@ -181,7 +181,7 @@ export default function ChangePasswordPage() {
               </button>
             </div>
             {confirmPassword && newPassword !== confirmPassword && (
-              <p className="text-xs text-red-600">Mật khẩu xác nhận không khớp</p>
+              <p className="text-xs text-red-600">{t("confirmMismatch")}</p>
             )}
           </div>
 
@@ -199,7 +199,7 @@ export default function ChangePasswordPage() {
             {changePasswordMutation.isPending && (
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
             )}
-            Đổi mật khẩu
+            {t("submit")}
           </Button>
         </form>
       </div>

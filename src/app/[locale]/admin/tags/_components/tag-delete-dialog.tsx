@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { AdminDeleteDialog } from "@/components/admin/admin-delete-dialog";
 
 import type { CmsTagItem } from "./types";
@@ -16,15 +17,14 @@ export function TagDeleteDialog({
   onTargetChange,
   onConfirm,
 }: TagDeleteDialogProps) {
+  const t = useTranslations("admin.tags");
   return (
     <AdminDeleteDialog
       open={!!target}
-      title="Xóa tag"
+      title={t("deleteTitle")}
       description={
         target ? (
-          <>
-            Bạn có chắc chắn muốn xóa tag <strong>{target.name}</strong>?
-          </>
+          t.rich("deleteConfirm", { name: target.name, b: (chunks) => <strong>{chunks}</strong> })
         ) : (
           ""
         )

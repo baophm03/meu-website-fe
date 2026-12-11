@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   deleteApiV10BannerId,
@@ -19,6 +20,7 @@ import { EMPTY_BANNER_FORM, PAGE_SIZE, type Banner, type BannerFormValues } from
 import { buildBannerFilters, fetchBanners } from "./utils";
 
 export function BannerPanel() {
+  const t = useTranslations("admin.website.banner");
   const queryClient = useQueryClient();
   const [search, setSearch] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
@@ -93,7 +95,7 @@ export function BannerPanel() {
   const buildPayload = (): { payload: BannerCreate; error: string | null } => {
     const displayOrder = Number.parseInt(formValues.display_order, 10);
     if (!Number.isInteger(displayOrder) || displayOrder < 0) {
-      return { payload: {}, error: "Thứ tự hiển thị phải là số nguyên không âm" };
+      return { payload: {}, error: t("orderInvalid") };
     }
 
     return {
@@ -124,17 +126,17 @@ export function BannerPanel() {
     try {
       if (formValues.id) {
         await putApiV10BannerId(formValues.id, payload);
-        toast.success("Cập nhật banner thành công");
+        toast.success(t("updated"));
       } else {
         await postApiV10Banner(payload);
-        toast.success("Thêm banner thành công");
+        toast.success(t("created"));
       }
 
       await reload();
       setFormOpen(false);
       setFormValues(EMPTY_BANNER_FORM);
     } catch (submitError) {
-      toast.error(submitError instanceof Error ? submitError.message : "Không thể lưu banner");
+      toast.error(submitError instanceof Error ? submitError.message : t("saveFailed"));
     } finally {
       setIsSubmitting(false);
     }
@@ -147,11 +149,11 @@ export function BannerPanel() {
 
     try {
       await deleteApiV10BannerId(deleteTarget.id);
-      toast.success("Xóa banner thành công");
+      toast.success(t("deleted"));
       setDeleteTarget(null);
       await reload();
     } catch (deleteError) {
-      toast.error(deleteError instanceof Error ? deleteError.message : "Không thể xóa banner");
+      toast.error(deleteError instanceof Error ? deleteError.message : t("deleteFailed"));
     } finally {
       setIsSubmitting(false);
     }

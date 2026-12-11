@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -32,6 +33,8 @@ export function TagFormDialog({
   isSubmitting,
   onSubmit,
 }: TagFormDialogProps) {
+  const t = useTranslations("admin.tags");
+  const tCommon = useTranslations("admin.common");
   const handleNameChange = (value: string) => {
     onFormValuesChange((previous) => ({
       ...previous,
@@ -45,22 +48,22 @@ export function TagFormDialog({
       <DialogContent className="rounded-3xl border-[#063e8e]/15 bg-white text-gray-700 shadow-xl">
         <DialogHeader>
           <DialogTitle className="text-[#063e8e]">
-            {formValues.id ? "Chỉnh sửa tag" : "Tạo tag"}
+            {formValues.id ? t("editTitle") : t("createTitle")}
           </DialogTitle>
           <DialogDescription className="text-gray-700">
-            Tag ở đây dùng cho phần tag tìm kiếm của bài viết.
+            {t("formDesc")}
           </DialogDescription>
         </DialogHeader>
 
         <div className="space-y-4 py-2">
           <div>
             <Label className="mb-1.5 block text-gray-700">
-              Tên tag <span className="text-red-600">*</span>
+              {t("name")} <span className="text-red-600">*</span>
             </Label>
             <Input
               value={formValues.name}
               onChange={(event) => handleNameChange(event.target.value)}
-              placeholder="Nhập tên tag"
+              placeholder={t("namePlaceholder")}
               className={fieldClassName}
             />
           </div>
@@ -88,7 +91,7 @@ export function TagFormDialog({
             className="border-[#063e8e]/15 bg-white text-gray-700 hover:bg-[#063e8e]/10 hover:text-[#063e8e]"
             onClick={() => onOpenChange(false)}
           >
-            Hủy
+            {tCommon("cancel")}
           </Button>
           <Button
             type="button"
@@ -96,7 +99,7 @@ export function TagFormDialog({
             className="bg-[#063e8e] text-white hover:bg-[#063e8e]/90"
             onClick={() => void onSubmit()}
           >
-            {isSubmitting ? "Đang lưu..." : formValues.id ? "Cập nhật tag" : "Lưu tag"}
+            {isSubmitting ? tCommon("saving") : formValues.id ? t("update") : t("save")}
           </Button>
         </DialogFooter>
       </DialogContent>

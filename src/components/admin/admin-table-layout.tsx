@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useTranslations } from "next-intl";
 import { Plus } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -22,7 +23,7 @@ interface AdminTableLayoutProps {
 
 export function AdminTableLayout({
   searchValue,
-  searchPlaceholder = "Tìm kiếm...",
+  searchPlaceholder,
   actionLabel,
   actionIcon,
   actionMeta,
@@ -33,13 +34,14 @@ export function AdminTableLayout({
   onSearchChange,
   onActionClick,
 }: AdminTableLayoutProps) {
+  const t = useTranslations("admin.common");
   return (
     <div className="space-y-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex min-w-0 flex-1 flex-col gap-3 lg:flex-row lg:items-center">
           <Input
             value={searchValue}
-            placeholder={searchPlaceholder}
+            placeholder={searchPlaceholder ?? t("search")}
             onChange={(event) => onSearchChange(event.target.value)}
             className="w-full rounded-xl border-[#063e8e]/15 bg-white text-gray-700 placeholder:text-gray-700 sm:max-w-sm"
           />

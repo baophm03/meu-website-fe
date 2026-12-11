@@ -149,7 +149,7 @@ async function dumpHome() {
 		const pageConfig = (await get("pageConfig", { page: 1, pageSize: 1, filters: `path==${path}` })).rows[0] ?? null;
 		const posts = pageConfig
 			? (await get(`post/byPageConfig/${pageConfig.id}`, {
-				page: 1, pageSize: 4, sortField: "published_at", sortOrder: "desc", filters: "is_active==true,is_hidden==false",
+				language: "vi", page: 1, pageSize: 4, sortField: "published_at", sortOrder: "desc", filters: "is_active==true,is_hidden==false",
 			})).rows
 			: [];
 		insightGroups[key] = {

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -30,6 +31,8 @@ export function RejectDialog({
   onConfirm,
   isRejecting,
 }: RejectDialogProps) {
+  const t = useTranslations("admin.passwordReset");
+  const tCommon = useTranslations("admin.common");
   const [rejectNote, setRejectNote] = useState("");
 
   const handleConfirm = () => {
@@ -40,19 +43,21 @@ export function RejectDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-md rounded-3xl border-[#063e8e]/15">
         <DialogHeader>
-          <DialogTitle className="text-xl text-[#163b73]">Từ chối yêu cầu</DialogTitle>
+          <DialogTitle className="text-xl text-[#163b73]">{t("rejectTitle")}</DialogTitle>
           <DialogDescription>
-            Từ chối yêu cầu reset mật khẩu cho email{" "}
-            <strong className="text-[#063e8e]">{request?.email}</strong>?
+            {t.rich("rejectDesc", {
+              email: request?.email ?? "",
+              b: (chunks) => <strong className="text-[#063e8e]">{chunks}</strong>,
+            })}
           </DialogDescription>
         </DialogHeader>
 
         <div className="space-y-2">
-          <Label className="text-sm font-medium">Lý do từ chối (tùy chọn)</Label>
+          <Label className="text-sm font-medium">{t("rejectReason")}</Label>
           <Textarea
             value={rejectNote}
             onChange={(e) => setRejectNote(e.target.value)}
-            placeholder="VD: Email không tồn tại trong hệ thống, không thể xác minh danh tính..."
+            placeholder={t("rejectPlaceholder")}
             rows={3}
             className="rounded-xl border-[#063e8e]/15 resize-none"
           />
@@ -64,7 +69,7 @@ export function RejectDialog({
             onClick={() => onOpenChange(false)}
             className="h-10 rounded-xl border-[#063e8e]/15"
           >
-            Hủy
+            {tCommon("cancel")}
           </Button>
           <Button
             onClick={handleConfirm}
@@ -72,7 +77,7 @@ export function RejectDialog({
             className="h-10 rounded-xl bg-red-600 text-white hover:bg-red-700"
           >
             {isRejecting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            Từ chối
+            {t("reject")}
           </Button>
         </DialogFooter>
       </DialogContent>

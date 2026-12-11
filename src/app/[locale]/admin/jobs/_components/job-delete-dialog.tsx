@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { AdminDeleteDialog } from "@/components/admin/admin-delete-dialog";
 
 import type { Job } from "./types";
@@ -16,15 +17,14 @@ export function JobDeleteDialog({
   onTargetChange,
   onConfirm,
 }: JobDeleteDialogProps) {
+  const t = useTranslations("admin.jobs");
   return (
     <AdminDeleteDialog
       open={!!target}
-      title="Xóa vị trí tuyển dụng"
+      title={t("deleteTitle")}
       description={
         target ? (
-          <>
-            Bạn có chắc chắn muốn xóa <strong>{target.title}</strong>?
-          </>
+          t.rich("deleteConfirm", { name: target.title, b: (chunks) => <strong>{chunks}</strong> })
         ) : (
           ""
         )

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import {
   Image as ImageIcon,
@@ -38,6 +39,8 @@ export function MediaFormDialog({
   onOpenChange,
   onSave,
 }: MediaFormDialogProps) {
+  const t = useTranslations("admin.media");
+  const tCommon = useTranslations("admin.common");
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [form, setForm] = useState<MediaFormValues>(EMPTY_MEDIA_FORM);
 
@@ -78,7 +81,7 @@ export function MediaFormDialog({
 
   const handleSave = async () => {
     if (!form.file) {
-      toast.error("Vui lòng chọn ảnh cần tải lên");
+      toast.error(t("selectRequired"));
       return;
     }
 
@@ -93,7 +96,7 @@ export function MediaFormDialog({
       <DialogContent className="flex max-h-[calc(100dvh-32px)] w-[calc(100vw-32px)] max-w-4xl flex-col overflow-hidden rounded-[32px] border border-[#063e8e]/15 bg-white p-0 shadow-[0_26px_70px_rgba(15,23,42,0.24)]">
         <DialogHeader className="shrink-0 border-b border-[#063e8e]/10 px-6 py-5 sm:px-7">
           <DialogTitle className="text-xl font-semibold text-[#063e8e]">
-            Tải ảnh lên
+            {t("upload")}
           </DialogTitle>
         </DialogHeader>
 
@@ -116,10 +119,10 @@ export function MediaFormDialog({
                       </div>
                       <div className="space-y-1">
                         <p className="text-sm font-semibold text-slate-700">
-                          Chưa có ảnh nào được chọn
+                          {t("noneSelected")}
                         </p>
                         <p className="text-xs text-slate-500">
-                          Chọn ảnh từ máy tính để tải lên hệ thống
+                          {t("noneSelectedHint")}
                         </p>
                       </div>
                     </div>
@@ -138,10 +141,10 @@ export function MediaFormDialog({
 
                 <div className="space-y-3">
                   <p className="text-sm font-semibold text-slate-700">
-                    Tải ảnh từ máy tính
+                    {t("fromComputer")}
                   </p>
                   <p className="text-sm text-slate-500">
-                    Hỗ trợ ảnh JPG, PNG, WEBP. Ảnh sẽ được lưu vào API /file/upload.
+                    {t("formats")}
                   </p>
                   <Button
                     type="button"
@@ -150,7 +153,7 @@ export function MediaFormDialog({
                     className="rounded-2xl border-[#063e8e]/15 bg-white text-[#063e8e] hover:bg-[#edf4ff]"
                   >
                     <Upload className="mr-2 h-4 w-4" />
-                    Chọn ảnh
+                    {t("choose")}
                   </Button>
                 </div>
               </div>
@@ -160,20 +163,20 @@ export function MediaFormDialog({
           <div className="p-6 lg:p-7">
             <div className="space-y-5">
               <div className="space-y-2">
-                <Label className="text-sm font-medium text-slate-700">Tên ảnh</Label>
+                <Label className="text-sm font-medium text-slate-700">{t("name")}</Label>
                 <Input
                   value={form.name}
                   onChange={(event) =>
                     setForm((previous) => ({ ...previous, name: event.target.value }))
                   }
-                  placeholder="Nhập tên ảnh"
+                  placeholder={t("namePlaceholder")}
                   className={inputClassName}
                 />
               </div>
 
               <div className="rounded-[24px] border border-[#063e8e]/10 bg-white p-4 text-sm text-slate-500">
                 <div className="flex items-center gap-2">
-                  <p className="text-xs uppercase tracking-[0.14em] text-slate-400">Dung lượng</p>
+                  <p className="text-xs uppercase tracking-[0.14em] text-slate-400">{t("size")}</p>
                   <p className="font-semibold text-slate-700">
                     {formatFileSize(form.file?.size)}
                   </p>
@@ -193,7 +196,7 @@ export function MediaFormDialog({
               disabled={saving}
             >
               <X className="mr-2 h-4 w-4" />
-              Hủy
+              {tCommon("cancel")}
             </Button>
             <Button
               type="button"
@@ -202,7 +205,7 @@ export function MediaFormDialog({
               disabled={saving}
             >
               <Save className="mr-2 h-4 w-4" />
-              {saving ? "Đang tải..." : "Tải ảnh lên"}
+              {saving ? t("uploading") : t("upload")}
             </Button>
           </div>
         </div>

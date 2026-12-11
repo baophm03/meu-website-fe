@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { formatDate } from "@/utils/date";
 import { Hash, Plus, Tag } from "lucide-react";
 import { AdminRowActions } from "@/components/admin/admin-row-actions";
@@ -44,16 +45,18 @@ export function TagsTable({
   onEdit,
   onDelete,
 }: TagsTableProps) {
+  const t = useTranslations("admin.tags");
+  const tCommon = useTranslations("admin.common");
   return (
     <AdminTableLayout
       searchValue={search}
-      searchPlaceholder="Tìm kiếm tag..."
-      actionLabel="Thêm tag"
+      searchPlaceholder={t("searchPlaceholder")}
+      actionLabel={t("add")}
       actionIcon={<Plus className="mr-2 h-4 w-4" />}
       actionDisabled={!isReady}
       actionMeta={
         <div className="rounded-xl border border-[#063e8e]/15 bg-[#f8fbff] px-4 py-2 text-sm font-semibold text-[#163b73]">
-          Tổng số tags: {total}
+          {t("total", { count: total })}
         </div>
       }
       onSearchChange={onSearchChange}
@@ -63,17 +66,17 @@ export function TagsTable({
         <TableHeader>
           <TableRow className="bg-[#063e8e] hover:bg-[#063e8e]">
             <TableHead className="w-[320px] py-4 text-center text-white">
-              Tên tag
+              {t("name")}
             </TableHead>
             <TableHead className="py-4 text-center text-white">Slug</TableHead>
             <TableHead className="w-[170px] py-4 text-center text-white">
-              Ngày tạo
+              {tCommon("createdAt")}
             </TableHead>
             <TableHead className="w-[170px] py-4 text-center text-white">
-              Ngày cập nhật
+              {tCommon("updatedAt")}
             </TableHead>
             <TableHead className="w-[120px] py-4 text-center text-white">
-              Thao tác
+              {tCommon("actions")}
             </TableHead>
           </TableRow>
         </TableHeader>
@@ -91,7 +94,7 @@ export function TagsTable({
           ) : items.length === 0 ? (
             <TableRow>
               <TableCell colSpan={5} className="py-14 text-center text-gray-700">
-                Không có tag nào phù hợp.
+                {t("empty")}
               </TableCell>
             </TableRow>
           ) : (
@@ -119,8 +122,8 @@ export function TagsTable({
                 <TableCell className="px-4 py-4">
                   <AdminRowActions
                     actions={[
-                      { kind: "edit", label: "Chỉnh sửa tag", onClick: () => onEdit(item) },
-                      { kind: "delete", label: "Xóa tag", onClick: () => onDelete(item) },
+                      { kind: "edit", label: t("edit"), onClick: () => onEdit(item) },
+                      { kind: "delete", label: t("delete"), onClick: () => onDelete(item) },
                     ]}
                   />
                 </TableCell>
@@ -133,8 +136,12 @@ export function TagsTable({
       {totalPages > 1 ? (
         <div className="flex flex-col gap-3 border-t border-[#063e8e]/10 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="text-sm text-gray-700">
-            Hiển thị {(page - 1) * PAGE_SIZE + 1} đến{" "}
-            {Math.min(page * PAGE_SIZE, total)} của {total} tag
+            {tCommon("pageRange", {
+              from: (page - 1) * PAGE_SIZE + 1,
+              to: Math.min(page * PAGE_SIZE, total),
+              total,
+              unit: t("unit"),
+            })}
           </div>
           <Pagination
             page={page}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { AdminDeleteDialog } from "@/components/admin/admin-delete-dialog";
 
 import type { ContactInfo } from "./types";
@@ -16,15 +17,17 @@ export function ContactInfoDeleteDialog({
   onTargetChange,
   onConfirm,
 }: ContactInfoDeleteDialogProps) {
+  const t = useTranslations("admin.website.contactInfo");
   return (
     <AdminDeleteDialog
       open={!!target}
-      title="Xóa thông tin liên hệ"
+      title={t("deleteTitle")}
       description={
         target ? (
-          <>
-            Bạn có chắc chắn muốn xóa mục <strong>{target.key}</strong>?
-          </>
+          t.rich("deleteConfirm", {
+            key: target.key,
+            b: (chunks) => <strong>{chunks}</strong>,
+          })
         ) : (
           ""
         )

@@ -1,5 +1,6 @@
 ﻿"use client";
 
+import { useTranslations } from "next-intl";
 import {
   CheckCircle,
   Clock,
@@ -54,19 +55,21 @@ export function UserTable({
   handleToggleStatus,
   onRequestDelete,
 }: UserTableProps) {
+  const t = useTranslations("admin.users");
+  const tCommon = useTranslations("admin.common");
   return (
     <div className="overflow-x-auto rounded-xl border border-[#063e8e]/20 bg-white shadow-sm [&_table]:min-w-[760px] [&_tbody_td:not(:last-child)]:border-r [&_tbody_td:not(:last-child)]:border-[#063e8e]/20 [&_thead_th:not(:last-child)]:border-r [&_thead_th:not(:last-child)]:border-white/15">
       <Table>
           <TableHeader>
             <TableRow className="border-0 bg-[#063e8e] hover:bg-[#063e8e]">
-              <TableHead className="py-4 text-center text-white">STT</TableHead>
-              <TableHead className="py-4 text-center text-white">Email</TableHead>
-              <TableHead className="py-4 text-center text-white">Họ tên</TableHead>
-              <TableHead className="py-4 text-center text-white">Vai trò</TableHead>
-              <TableHead className="py-4 text-center text-white">Trạng thái</TableHead>
-              <TableHead className="py-4 text-center text-white">Ngày tạo</TableHead>
-              <TableHead className="py-4 text-center text-white">Cập nhật</TableHead>
-              <TableHead className="w-24 py-4 text-center text-white">Thao tác</TableHead>
+              <TableHead className="py-4 text-center text-white">{tCommon("index")}</TableHead>
+              <TableHead className="py-4 text-center text-white">{t("email")}</TableHead>
+              <TableHead className="py-4 text-center text-white">{t("columns.fullName")}</TableHead>
+              <TableHead className="py-4 text-center text-white">{t("columns.role")}</TableHead>
+              <TableHead className="py-4 text-center text-white">{tCommon("status")}</TableHead>
+              <TableHead className="py-4 text-center text-white">{tCommon("createdAt")}</TableHead>
+              <TableHead className="py-4 text-center text-white">{t("columns.updated")}</TableHead>
+              <TableHead className="w-24 py-4 text-center text-white">{tCommon("actions")}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -79,7 +82,7 @@ export function UserTable({
             ) : users.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={8} className="px-4 py-12 text-center text-slate-500">
-                  Không tìm thấy người dùng nào
+                  {t("empty")}
                 </TableCell>
               </TableRow>
             ) : (
@@ -134,9 +137,9 @@ export function UserTable({
                             : "bg-gray-100 text-gray-500"
                       }`}
                     >
-                      {user.status === "active" ? "Hoạt động" :
-                        user.status === "pending_verification" ? "Chờ duyệt" :
-                          user.status === "inactive" ? "Khóa" : user.status}
+                      {user.status === "active" ? t("statusActive") :
+                        user.status === "pending_verification" ? t("statusPending") :
+                          user.status === "inactive" ? t("statusLocked") : user.status}
                     </span>
                   </TableCell>
                   <TableCell className="px-4 py-4 text-center">
@@ -164,15 +167,15 @@ export function UserTable({
                         <DropdownMenuContent align="end" className="w-48">
                           <DropdownMenuItem onClick={() => handleOpenEdit(user)}>
                             <UserCog className="mr-2 h-4 w-4" />
-                            Chỉnh sửa
+                            {t("edit")}
                           </DropdownMenuItem>
                           <DropdownMenuItem onClick={() => handleOpenRoleDialog(user)}>
                             <Shield className="mr-2 h-4 w-4" />
-                            Gán vai trò
+                            {t("assignRole")}
                           </DropdownMenuItem>
                           <DropdownMenuItem onClick={() => handleResetPassword(user)}>
                             <RefreshCw className="mr-2 h-4 w-4" />
-                            Reset mật khẩu
+                            {t("resetPassword")}
                           </DropdownMenuItem>
                           <DropdownMenuSeparator />
                           <DropdownMenuItem
@@ -182,12 +185,12 @@ export function UserTable({
                             {user.status === "active" ? (
                               <>
                                 <XCircle className="mr-2 h-4 w-4" />
-                                Vô hiệu hóa
+                                {t("deactivate")}
                               </>
                             ) : (
                               <>
                                 <CheckCircle className="mr-2 h-4 w-4" />
-                                Kích hoạt
+                                {t("activate")}
                               </>
                             )}
                           </DropdownMenuItem>
@@ -198,7 +201,7 @@ export function UserTable({
                               className="text-red-600"
                             >
                               <Trash2 className="mr-2 h-4 w-4" />
-                              Xóa
+                              {tCommon("delete")}
                             </DropdownMenuItem>
                           </Can>
                         </DropdownMenuContent>

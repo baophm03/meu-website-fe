@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -34,6 +35,9 @@ export function ContactInfoFormDialog({
   isSubmitting,
   onSubmit,
 }: ContactInfoFormDialogProps) {
+  const t = useTranslations("admin.website.contactInfo");
+  const tWebsite = useTranslations("admin.website");
+  const tCommon = useTranslations("admin.common");
   const normalized = normalizeKey(formValues.key);
 
   return (
@@ -41,52 +45,54 @@ export function ContactInfoFormDialog({
       <DialogContent className="rounded-3xl border-[#063e8e]/15 bg-white text-gray-700 shadow-xl">
         <DialogHeader>
           <DialogTitle className="text-[#063e8e]">
-            {formValues.id ? "Chỉnh sửa thông tin liên hệ" : "Thêm thông tin liên hệ"}
+            {formValues.id ? t("editTitle") : t("addTitle")}
           </DialogTitle>
           <DialogDescription className="text-gray-700">
-            Mỗi mục là một cặp key/value hiển thị trên trang liên hệ - ví dụ key{" "}
-            <code className="rounded bg-[#063e8e]/[0.06] px-1">email</code>,{" "}
-            <code className="rounded bg-[#063e8e]/[0.06] px-1">phone</code> hoặc{" "}
-            <code className="rounded bg-[#063e8e]/[0.06] px-1">address</code>.
+            {t.rich("formDesc", {
+              code: (chunks) => <code className="rounded bg-[#063e8e]/[0.06] px-1">{chunks}</code>,
+            })}
           </DialogDescription>
         </DialogHeader>
 
         <div className="space-y-4 py-2">
           <div>
             <Label className="mb-1.5 block text-gray-700">
-              Key <span className="text-red-600">*</span>
+              {t("key")} <span className="text-red-600">*</span>
             </Label>
             <Input
               value={formValues.key}
               onChange={(event) =>
                 onFormValuesChange((previous) => ({ ...previous, key: event.target.value }))
               }
-              placeholder="vd: email, phone, zalo"
+              placeholder={t("keyPlaceholder")}
               disabled={!!formValues.id}
               className={fieldClassName}
             />
             {normalized ? (
               <p className="mt-1.5 text-xs text-gray-500">
-                Lưu dưới dạng: <code className="font-mono">{normalized}</code>
+                {t.rich("savedAs", {
+                  key: normalized,
+                  code: (chunks) => <code className="font-mono">{chunks}</code>,
+                })}
               </p>
             ) : null}
           </div>
 
           <div>
-            <Label className="mb-1.5 block text-gray-700">Giá trị</Label>
+            <Label className="mb-1.5 block text-gray-700">{t("value")}</Label>
             <Textarea
               value={formValues.value}
               onChange={(event) =>
                 onFormValuesChange((previous) => ({ ...previous, value: event.target.value }))
               }
-              placeholder="vd: hello@meusolutions.com"
+              placeholder={t("valuePlaceholder")}
               rows={3}
               className={fieldClassName}
             />
           </div>
 
           <div>
-            <Label className="mb-1.5 block text-gray-700">Thứ tự hiển thị</Label>
+            <Label className="mb-1.5 block text-gray-700">{tWebsite("displayOrder")}</Label>
             <Input
               type="number"
               value={formValues.display_order}
@@ -98,7 +104,7 @@ export function ContactInfoFormDialog({
           </div>
 
           <div className="flex items-center justify-between rounded-xl border border-[#063e8e]/15 px-4 py-3">
-            <Label className="text-gray-700">Hiển thị trên website</Label>
+            <Label className="text-gray-700">{tWebsite("showOnWebsite")}</Label>
             <Switch
               checked={formValues.is_active}
               onCheckedChange={(checked) =>
@@ -115,7 +121,7 @@ export function ContactInfoFormDialog({
             className="border-[#063e8e]/15 bg-white text-gray-700 hover:bg-[#063e8e]/10 hover:text-[#063e8e]"
             onClick={() => onOpenChange(false)}
           >
-            Hủy
+            {tCommon("cancel")}
           </Button>
           <Button
             type="button"
@@ -123,7 +129,7 @@ export function ContactInfoFormDialog({
             className="bg-[#063e8e] text-white hover:bg-[#063e8e]/90"
             onClick={() => void onSubmit()}
           >
-            {isSubmitting ? "Đang lưu..." : formValues.id ? "Cập nhật" : "Thêm mới"}
+            {isSubmitting ? tCommon("saving") : formValues.id ? tCommon("update") : tWebsite("addNew")}
           </Button>
         </DialogFooter>
       </DialogContent>

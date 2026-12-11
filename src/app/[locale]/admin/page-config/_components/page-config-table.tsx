@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { formatDate } from "@/utils/date";
 import { AdminRowActions } from "@/components/admin/admin-row-actions";
 import { AdminTableLayout } from "@/components/admin/admin-table-layout";
@@ -43,30 +44,32 @@ export function PageConfigTable({
 	onDelete,
 	onCreate,
 }: PageConfigTableProps) {
+	const t = useTranslations("admin.pageConfig");
+	const tCommon = useTranslations("admin.common");
 	return (
 		<AdminTableLayout
 			searchValue={search}
-			searchPlaceholder="Tìm kiếm trang theo tên hoặc đường dẫn..."
+			searchPlaceholder={t("searchPlaceholder")}
 			actionMeta={
 				<div className="rounded-xl border border-[#063e8e]/15 bg-[#f8fbff] px-4 py-2 text-sm font-semibold text-[#163b73]">
-					Tổng số trang: {total}
+					{t("total", { count: total })}
 				</div>
 			}
 			onSearchChange={onSearchChange}
-			actionLabel="Thêm trang"
+			actionLabel={t("add")}
 			onActionClick={onCreate}
 		>
 			<Table>
 				<TableHeader>
 					<TableRow className="bg-[#063e8e] hover:bg-[#063e8e]">
-						<TableHead className="w-[240px] py-4 text-center text-white">Tên trang (VI)</TableHead>
-						<TableHead className="w-[240px] py-4 text-center text-white">Tên trang (EN)</TableHead>
-						<TableHead className="py-4 text-center text-white">Đường dẫn</TableHead>
-						<TableHead className="w-[140px] py-4 text-center text-white">Loại trang</TableHead>
-						<TableHead className="w-[140px] py-4 text-center text-white">Trạng thái</TableHead>
-						<TableHead className="w-[170px] py-4 text-center text-white">Ngày tạo</TableHead>
-						<TableHead className="w-[170px] py-4 text-center text-white">Ngày cập nhật</TableHead>
-						<TableHead className="w-[120px] py-4 text-center text-white">Thao tác</TableHead>
+						<TableHead className="w-[240px] py-4 text-center text-white">{t("nameVi")}</TableHead>
+						<TableHead className="w-[240px] py-4 text-center text-white">{t("nameEn")}</TableHead>
+						<TableHead className="py-4 text-center text-white">{t("path")}</TableHead>
+						<TableHead className="w-[140px] py-4 text-center text-white">{t("type")}</TableHead>
+						<TableHead className="w-[140px] py-4 text-center text-white">{tCommon("status")}</TableHead>
+						<TableHead className="w-[170px] py-4 text-center text-white">{tCommon("createdAt")}</TableHead>
+						<TableHead className="w-[170px] py-4 text-center text-white">{tCommon("updatedAt")}</TableHead>
+						<TableHead className="w-[120px] py-4 text-center text-white">{tCommon("actions")}</TableHead>
 					</TableRow>
 				</TableHeader>
 				<TableBody>
@@ -83,7 +86,7 @@ export function PageConfigTable({
 					) : items.length === 0 ? (
 						<TableRow>
 							<TableCell colSpan={8} className="py-14 text-center text-gray-700">
-								Không có trang nào phù hợp.
+								{t("empty")}
 							</TableCell>
 						</TableRow>
 					) : (
@@ -101,22 +104,22 @@ export function PageConfigTable({
 								<TableCell className="px-4 py-4 text-center">
 									{item.type === "content" ? (
 										<Badge className="border-transparent bg-blue-100 text-blue-700 hover:bg-blue-100">
-											Nội dung
+											{t("typeContent")}
 										</Badge>
 									) : (
 										<Badge variant="outline" className="border-[#063e8e]/20 text-[#063e8e]">
-											Thiết kế sẵn
+											{t("typeDesigned")}
 										</Badge>
 									)}
 								</TableCell>
 								<TableCell className="px-4 py-4 text-center">
 									{item.is_active ? (
 										<Badge className="border-transparent bg-emerald-100 text-emerald-700 hover:bg-emerald-100">
-											Đang hoạt động
+											{t("active")}
 										</Badge>
 									) : (
 										<Badge variant="outline" className="border-gray-300 text-gray-500">
-											Ẩn
+											{t("hidden")}
 										</Badge>
 									)}
 								</TableCell>
@@ -129,8 +132,8 @@ export function PageConfigTable({
 								<TableCell className="px-4 py-4">
 									<AdminRowActions
 										actions={[
-											{ kind: "edit", label: "Chỉnh sửa", onClick: () => onEdit(item) },
-											{ kind: "delete", label: "Xóa trang", onClick: () => onDelete(item) },
+											{ kind: "edit", label: tCommon("edit"), onClick: () => onEdit(item) },
+											{ kind: "delete", label: t("delete"), onClick: () => onDelete(item) },
 										]}
 									/>
 								</TableCell>
@@ -143,8 +146,12 @@ export function PageConfigTable({
 			{totalPages > 1 ? (
 				<div className="flex flex-col gap-3 border-t border-[#063e8e]/10 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
 					<div className="text-sm text-gray-700">
-						Hiển thị {(page - 1) * PAGE_SIZE + 1} đến{" "}
-						{Math.min(page * PAGE_SIZE, total)} của {total} trang
+						{tCommon("pageRange", {
+							from: (page - 1) * PAGE_SIZE + 1,
+							to: Math.min(page * PAGE_SIZE, total),
+							total,
+							unit: t("unit"),
+						})}
 					</div>
 					<Pagination
 						page={page}

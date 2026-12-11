@@ -80,6 +80,7 @@ const normalizeDraftForm = (value: unknown): AdminNewsFormValues => {
   const form = isRecord(value) ? value : {};
 
   return {
+    language: form.language === "en" ? "en" : "vi",
     title: toStringValue(form.title),
     slug: toStringValue(form.slug),
     summary: toStringValue(form.summary),

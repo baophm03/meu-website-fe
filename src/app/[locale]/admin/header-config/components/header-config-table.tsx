@@ -8,6 +8,7 @@ import {
   FolderTree,
   Plus,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { AdminRowActions } from "@/components/admin/admin-row-actions";
 import { AdminTableLayout } from "@/components/admin/admin-table-layout";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -97,11 +98,13 @@ export function HeaderConfigTable({
   onEdit,
   onDelete,
 }: HeaderConfigTableProps) {
+  const t = useTranslations("admin.headerConfig");
+  const tCommon = useTranslations("admin.common");
   return (
     <AdminTableLayout
       searchValue={searchValue}
-      searchPlaceholder="Tìm kiếm danh mục..."
-      actionLabel="Thêm danh mục"
+      searchPlaceholder={t("searchPlaceholder")}
+      actionLabel={t("add")}
       actionIcon={<Plus className="mr-2 h-4 w-4" />}
       onSearchChange={onSearchChange}
       onActionClick={onCreateRoot}
@@ -110,16 +113,16 @@ export function HeaderConfigTable({
         <TableHeader>
           <TableRow className="border-0 bg-[#063e8e] hover:bg-[#063e8e]">
             <TableHead className="w-[40%] py-4 pl-4 text-center text-white">
-              Tên danh mục
+              {t("columns.name")}
             </TableHead>
             <TableHead className="w-[140px] py-4 text-center text-white">
-              Thứ tự
+              {t("columns.order")}
             </TableHead>
             <TableHead className="w-[280px] py-4 text-center text-white">
-              Liên kết
+              {t("columns.link")}
             </TableHead>
             <TableHead className="w-[120px] py-4 text-center text-white">
-              Thao tác
+              {tCommon("actions")}
             </TableHead>
           </TableRow>
         </TableHeader>
@@ -129,7 +132,7 @@ export function HeaderConfigTable({
           ) : rows.length === 0 ? (
             <TableRow>
               <TableCell colSpan={4} className="py-12 text-center text-sm text-gray-700">
-                Không có danh mục nào phù hợp.
+                {t("empty")}
               </TableCell>
             </TableRow>
           ) : (
@@ -199,21 +202,21 @@ export function HeaderConfigTable({
                       actions={[
                         {
                           kind: "edit" as const,
-                          label: "Chỉnh sửa danh mục",
+                          label: t("edit"),
                           onClick: () => onEdit(item),
                         },
                         ...(canCreateChild
                           ? [
                             {
                               kind: "create-child" as const,
-                              label: "Thêm danh mục con",
+                              label: t("addChild"),
                               onClick: () => onCreateChild(item),
                             },
                           ]
                           : []),
                         {
                           kind: "delete" as const,
-                          label: "Xóa danh mục",
+                          label: t("delete"),
                           onClick: () => onDelete(item),
                         },
                       ]}

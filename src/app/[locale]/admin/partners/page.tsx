@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   getGetApiV10PartnerQueryKey,
@@ -24,6 +25,7 @@ import {
 import { slugifyPartner } from "./_components/utils";
 
 export default function AdminPartnersPage() {
+  const t = useTranslations("admin.partners");
   const queryClient = useQueryClient();
   const [search, setSearch] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -83,14 +85,14 @@ export default function AdminPartnersPage() {
     if (isSubmitting) return;
 
     if (!formValues.name.trim()) {
-      toast.error("Tên đối tác là bắt buộc");
+      toast.error(t("nameRequired"));
       return;
     }
 
     const ratingValue = formValues.rating.trim();
     const rating = ratingValue === "" ? null : Number(ratingValue);
     if (rating != null && (!Number.isFinite(rating) || rating < 0 || rating > 5)) {
-      toast.error("Đánh giá phải trong khoảng 0 - 5");
+      toast.error(t("ratingRange"));
       return;
     }
 
@@ -109,17 +111,17 @@ export default function AdminPartnersPage() {
     try {
       if (formValues.id) {
         await updatePartner.mutateAsync({ id: formValues.id, data: payload });
-        toast.success("Cập nhật đối tác thành công");
+        toast.success(t("updated"));
       } else {
         await createPartner.mutateAsync({ data: payload });
-        toast.success("Tạo đối tác thành công");
+        toast.success(t("created"));
       }
 
       await reload();
       setFormOpen(false);
       setFormValues(EMPTY_FORM);
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Không thể lưu đối tác");
+      toast.error(error instanceof Error ? error.message : t("saveFailed"));
     } finally {
       setIsSubmitting(false);
     }
@@ -132,11 +134,11 @@ export default function AdminPartnersPage() {
 
     try {
       await deletePartner.mutateAsync({ id: deleteTarget.id });
-      toast.success("Xóa đối tác thành công");
+      toast.success(t("deleted"));
       setDeleteTarget(null);
       await reload();
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Không thể xóa đối tác");
+      toast.error(error instanceof Error ? error.message : t("deleteFailed"));
     } finally {
       setIsSubmitting(false);
     }

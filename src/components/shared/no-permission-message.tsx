@@ -1,14 +1,16 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 
 export function NoPermissionMessage({
-  message = "Tài khoản của bạn hiện không có quyền hạn để truy cập trang này. Vui lòng liên hệ bộ phận kỹ thuật để được hỗ trợ.",
+  message,
   showContactButton = true,
 }: {
   message?: string;
   showContactButton?: boolean;
 }) {
+  const t = useTranslations("admin.noPermission");
   return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center px-4 text-center">
       <div className="mb-6 rounded-full bg-red-50 p-6">
@@ -27,9 +29,9 @@ export function NoPermissionMessage({
         </svg>
       </div>
 
-      <h2 className="mb-3 text-2xl font-bold text-gray-900">Không có quyền truy cập</h2>
+      <h2 className="mb-3 text-2xl font-bold text-gray-900">{t("title")}</h2>
 
-      <p className="mb-8 max-w-md text-gray-600">{message}</p>
+      <p className="mb-8 max-w-md text-gray-600">{message ?? t("message")}</p>
 
       {showContactButton && (
         <div className="flex gap-4">
@@ -37,13 +39,13 @@ export function NoPermissionMessage({
             onClick={() => window.history.back()}
             className="rounded-xl border border-gray-300 px-6 py-3 font-medium text-gray-700 transition-colors hover:bg-gray-50"
           >
-            Quay lại
+            {t("back")}
           </button>
           <Link
             href="/admin"
             className="rounded-xl bg-[#063e8e] px-6 py-3 font-medium text-white transition-colors hover:bg-[#063e8e]/90"
           >
-            Về trang chính
+            {t("home")}
           </Link>
         </div>
       )}

@@ -13,3 +13,5 @@ export const selectItemClassName =
   "text-gray-700 focus:bg-[#063e8e]/10 focus:text-[#063e8e]";
 
 export const SEARCH_TAG_VISIBLE_LIMIT = 20;
+
+export const POST_LANGUAGE_OPTIONS = ["vi", "en"] as const;

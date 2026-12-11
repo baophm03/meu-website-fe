@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { AdminImageField } from "@/components/admin/image-field";
 import { Button } from "@/components/ui/button";
 import {
@@ -36,16 +37,18 @@ export function BannerFormDialog({
   isSubmitting,
   onSubmit,
 }: BannerFormDialogProps) {
+  const t = useTranslations("admin.website.banner");
+  const tWebsite = useTranslations("admin.website");
+  const tCommon = useTranslations("admin.common");
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[90vh] overflow-y-auto rounded-3xl border-[#063e8e]/15 bg-white text-gray-700 shadow-xl">
         <DialogHeader>
           <DialogTitle className="text-[#063e8e]">
-            {formValues.id ? "Chỉnh sửa banner" : "Thêm banner"}
+            {formValues.id ? t("editTitle") : t("addTitle")}
           </DialogTitle>
           <DialogDescription className="text-gray-700">
-            Banner hiển thị ở hero trang chủ. Tiêu đề và mô tả (vi/en) đều có thể để trống khi slide
-            chỉ cần hình ảnh. Hai nút CTA được dùng mặc định chung cho toàn bộ banner.
+            {t("formDesc")}
           </DialogDescription>
         </DialogHeader>
 
@@ -56,19 +59,19 @@ export function BannerFormDialog({
                 value="vi"
                 className="rounded-xl px-4 py-2 text-sm font-semibold data-[state=active]:bg-white data-[state=active]:text-[#063e8e]"
               >
-                Tiếng Việt
+                {tCommon("languageVi")}
               </TabsTrigger>
               <TabsTrigger
                 value="en"
                 className="rounded-xl px-4 py-2 text-sm font-semibold data-[state=active]:bg-white data-[state=active]:text-[#063e8e]"
               >
-                English
+                {tCommon("languageEn")}
               </TabsTrigger>
             </TabsList>
 
             <TabsContent value="vi" className="space-y-4">
               <div>
-                <Label className="mb-1.5 block text-gray-700">Tiêu đề (Tiếng Việt)</Label>
+                <Label className="mb-1.5 block text-gray-700">{t("titleVi")}</Label>
                 <Input
                   value={formValues.title}
                   onChange={(event) =>
@@ -80,7 +83,7 @@ export function BannerFormDialog({
               </div>
 
               <div>
-                <Label className="mb-1.5 block text-gray-700">Mô tả (Tiếng Việt)</Label>
+                <Label className="mb-1.5 block text-gray-700">{t("descVi")}</Label>
                 <Textarea
                   value={formValues.description}
                   onChange={(event) =>
@@ -95,7 +98,7 @@ export function BannerFormDialog({
 
             <TabsContent value="en" className="space-y-4">
               <div>
-                <Label className="mb-1.5 block text-gray-700">Title (English)</Label>
+                <Label className="mb-1.5 block text-gray-700">{t("titleEn")}</Label>
                 <Input
                   value={formValues.title_en}
                   onChange={(event) =>
@@ -107,7 +110,7 @@ export function BannerFormDialog({
               </div>
 
               <div>
-                <Label className="mb-1.5 block text-gray-700">Description (English)</Label>
+                <Label className="mb-1.5 block text-gray-700">{t("descEn")}</Label>
                 <Textarea
                   value={formValues.description_en}
                   onChange={(event) =>
@@ -122,13 +125,13 @@ export function BannerFormDialog({
           </Tabs>
 
           <AdminImageField
-            label="Ảnh banner"
+            label={t("image")}
             value={formValues.image_id}
             onChange={(imageId) => onFormValuesChange((previous) => ({ ...previous, image_id: imageId }))}
           />
 
           <div>
-            <Label className="mb-1.5 block text-gray-700">Thứ tự hiển thị</Label>
+            <Label className="mb-1.5 block text-gray-700">{tWebsite("displayOrder")}</Label>
             <Input
               type="number"
               value={formValues.display_order}
@@ -140,7 +143,7 @@ export function BannerFormDialog({
           </div>
 
           <div className="flex items-center justify-between rounded-xl border border-[#063e8e]/15 px-4 py-3">
-            <Label className="text-gray-700">Hiển thị trên website</Label>
+            <Label className="text-gray-700">{tWebsite("showOnWebsite")}</Label>
             <Switch
               checked={formValues.is_active}
               onCheckedChange={(checked) =>
@@ -157,7 +160,7 @@ export function BannerFormDialog({
             className="border-[#063e8e]/15 bg-white text-gray-700 hover:bg-[#063e8e]/10 hover:text-[#063e8e]"
             onClick={() => onOpenChange(false)}
           >
-            Hủy
+            {tCommon("cancel")}
           </Button>
           <Button
             type="button"
@@ -165,7 +168,7 @@ export function BannerFormDialog({
             className="bg-[#063e8e] text-white hover:bg-[#063e8e]/90"
             onClick={() => void onSubmit()}
           >
-            {isSubmitting ? "Đang lưu..." : formValues.id ? "Cập nhật" : "Thêm mới"}
+            {isSubmitting ? tCommon("saving") : formValues.id ? tCommon("update") : tWebsite("addNew")}
           </Button>
         </DialogFooter>
       </DialogContent>

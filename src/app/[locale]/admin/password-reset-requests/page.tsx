@@ -1,5 +1,6 @@
 ﻿"use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import {
   CheckCircle,
@@ -46,6 +47,8 @@ import { ResolveDialog } from "./_components/resolve-dialog";
 import { RejectDialog } from "./_components/reject-dialog";
 
 export default function PasswordResetRequestsPage() {
+  const t = useTranslations("admin.passwordReset");
+  const tCommon = useTranslations("admin.common");
   const canWrite = ability.can("UPDATE", "USERS");
 
   const [currentPage, setCurrentPage] = useState(1);
@@ -86,14 +89,14 @@ export default function PasswordResetRequestsPage() {
   const resolveMutation = usePostApiV10PasswordResetRequestIdResolve({
     mutation: {
       onSuccess: () => {
-        toast.success("Đã reset mật khẩu thành công!");
+        toast.success(t("resolved"));
         setIsResolveDialogOpen(false);
         queryClient.invalidateQueries({
           queryKey: getGetApiV10PasswordResetRequestQueryKey(),
         });
       },
       onError: (error: unknown) => {
-        toast.error(error instanceof Error ? error.message : "Xử lý yêu cầu thất bại");
+        toast.error(error instanceof Error ? error.message : t("failed"));
       },
       onSettled: () => setIsResolving(false),
     },
@@ -102,14 +105,14 @@ export default function PasswordResetRequestsPage() {
   const rejectMutation = usePostApiV10PasswordResetRequestIdReject({
     mutation: {
       onSuccess: () => {
-        toast.success("Đã từ chối yêu cầu");
+        toast.success(t("rejected"));
         setIsRejectDialogOpen(false);
         queryClient.invalidateQueries({
           queryKey: getGetApiV10PasswordResetRequestQueryKey(),
         });
       },
       onError: (error: unknown) => {
-        toast.error(error instanceof Error ? error.message : "Xử lý yêu cầu thất bại");
+        toast.error(error instanceof Error ? error.message : t("failed"));
       },
       onSettled: () => setIsRejecting(false),
     },
@@ -128,7 +131,7 @@ export default function PasswordResetRequestsPage() {
   const handleConfirmResolve = (newPassword: string, resolveNote: string) => {
     if (!selectedRequest) return;
     if (!newPassword || newPassword.length < 6) {
-      toast.error("Mật khẩu mới phải có ít nhất 6 ký tự");
+      toast.error(t("minLength"));
       return;
     }
     setIsResolving(true);
@@ -156,15 +159,15 @@ export default function PasswordResetRequestsPage() {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-bold text-[#163b73]">Yêu cầu reset mật khẩu</h1>
+        <h1 className="text-3xl font-bold text-[#163b73]">{t("title")}</h1>
         <p className="mt-1 text-sm text-slate-600">
-          Danh sách yêu cầu reset mật khẩu từ user quên mật khẩu ({total} yêu cầu)
+          {t("subtitle", { count: total })}
         </p>
       </div>
 
       {/* Filter */}
       <div className="flex items-center gap-2">
-        <Label className="text-sm text-slate-600">Trạng thái:</Label>
+        <Label className="text-sm text-slate-600">{t("statusLabel")}</Label>
         <Select
           value={filterStatus}
           onValueChange={(v) => {
@@ -176,10 +179,10 @@ export default function PasswordResetRequestsPage() {
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="PENDING">Chờ xử lý</SelectItem>
-            <SelectItem value="RESOLVED">Đã xử lý</SelectItem>
-            <SelectItem value="REJECTED">Từ chối</SelectItem>
-            <SelectItem value="all">Tất cả</SelectItem>
+            <SelectItem value="PENDING">{t("pending")}</SelectItem>
+            <SelectItem value="RESOLVED">{t("resolvedStatus")}</SelectItem>
+            <SelectItem value="REJECTED">{t("rejectedStatus")}</SelectItem>
+            <SelectItem value="all">{t("all")}</SelectItem>
           </SelectContent>
         </Select>
       </div>
@@ -190,25 +193,25 @@ export default function PasswordResetRequestsPage() {
           <TableHeader>
             <TableRow className="border-0 bg-[#063e8e] hover:bg-[#063e8e]">
               <TableHead className="w-16 py-4 text-center text-white">
-                STT
+                {tCommon("index")}
               </TableHead>
               <TableHead className="py-4 text-center text-white">
-                Email
+                {t("columns.email")}
               </TableHead>
               <TableHead className="py-4 text-center text-white">
-                Ghi chú
+                {t("columns.note")}
               </TableHead>
               <TableHead className="py-4 text-center text-white">
-                Trạng thái
+                {tCommon("status")}
               </TableHead>
               <TableHead className="py-4 text-center text-white">
-                Thời gian
+                {t("columns.time")}
               </TableHead>
               <TableHead className="py-4 text-center text-white">
-                Người xử lý
+                {t("columns.handler")}
               </TableHead>
               <TableHead className="w-32 py-4 text-center text-white">
-                Thao tác
+                {tCommon("actions")}
               </TableHead>
             </TableRow>
           </TableHeader>
@@ -216,7 +219,7 @@ export default function PasswordResetRequestsPage() {
             {rows.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={7} className="px-4 py-12 text-center text-slate-500">
-                  Không có yêu cầu nào
+                  {t("empty")}
                 </TableCell>
               </TableRow>
             ) : (
@@ -245,19 +248,19 @@ export default function PasswordResetRequestsPage() {
                     {req.status === "PENDING" && (
                       <Badge variant="outline" className="text-sm border-amber-200 bg-amber-50 text-amber-700 whitespace-nowrap">
                         <Clock className="mr-1 h-4 w-4" />
-                        Chờ xử lý
+                        {t("pending")}
                       </Badge>
                     )}
                     {req.status === "RESOLVED" && (
                       <Badge variant="outline" className="text-sm border-green-200 bg-green-50 text-green-700 whitespace-nowrap">
                         <CheckCircle className="mr-1 h-4 w-4" />
-                        Đã xử lý
+                        {t("resolvedStatus")}
                       </Badge>
                     )}
                     {req.status === "REJECTED" && (
                       <Badge variant="outline" className="text-sm border-red-200 bg-red-50 text-red-700 whitespace-nowrap">
                         <XCircle className="mr-1 h-4 w-4" />
-                        Từ chối
+                        {t("rejectedStatus")}
                       </Badge>
                     )}
                   </TableCell>
@@ -283,7 +286,7 @@ export default function PasswordResetRequestsPage() {
                           size="sm"
                           onClick={() => handleOpenResolve(req)}
                           className="h-9 rounded-lg text-green-600 hover:bg-green-50"
-                          title="Reset mật khẩu"
+                          title={t("resetPassword")}
                         >
                           <KeyRound className="h-4 w-4" />
                         </Button>
@@ -292,7 +295,7 @@ export default function PasswordResetRequestsPage() {
                           size="sm"
                           onClick={() => handleOpenReject(req)}
                           className="h-9 rounded-lg text-red-600 hover:bg-red-50"
-                          title="Từ chối"
+                          title={t("reject")}
                         >
                           <XCircle className="h-4 w-4" />
                         </Button>
@@ -312,8 +315,11 @@ export default function PasswordResetRequestsPage() {
       {total > PAGE_SIZE && (
         <div className="flex items-center justify-between">
           <p className="text-sm text-slate-500">
-            Hiển thị {(currentPage - 1) * PAGE_SIZE + 1} -{" "}
-            {Math.min(currentPage * PAGE_SIZE, total)} trong {total} yêu cầu
+            {t("pageInfo", {
+              from: (currentPage - 1) * PAGE_SIZE + 1,
+              to: Math.min(currentPage * PAGE_SIZE, total),
+              total,
+            })}
           </p>
           <div className="flex items-center gap-2">
             <Button

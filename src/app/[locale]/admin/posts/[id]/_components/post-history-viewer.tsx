@@ -1,6 +1,7 @@
 "use client";
 
 import { type ComponentType, useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
 import { Clock, ChevronDown, ChevronUp, Plus, Pencil, Trash2, Loader2 } from "lucide-react";
 import { useGetApiV10PostIdHistory } from "@/api/endpoints/post";
 import type { PostHistory } from "@/api/models/postHistory";
@@ -17,44 +18,32 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 
 const ACTION_CONFIG: Record<
   PostHistoryAction,
-  { label: string; icon: ComponentType<{ className?: string }>; className: string }
+  { icon: ComponentType<{ className?: string }>; className: string }
 > = {
   CREATE: {
-    label: "Tạo bài viết",
     icon: Plus,
     className: "bg-green-100 text-green-700 border-green-200",
   },
   UPDATE: {
-    label: "Cập nhật",
     icon: Pencil,
     className: "bg-blue-100 text-blue-700 border-blue-200",
   },
   DELETE: {
-    label: "Xóa bài viết",
     icon: Trash2,
     className: "bg-red-100 text-red-700 border-red-200",
   },
 };
 
-function formatFieldName(field: string): string {
-  const fieldMap: Record<string, string> = {
-    title: "Tiêu đề",
-    content: "Nội dung",
-    summary: "Tóm tắt",
-    status: "Trạng thái",
-    is_hidden: "Ẩn/Hiện",
-    is_featured: "Tin nổi bật",
-    thumbnail_id: "Hình đại diện",
-    slug: "Slug",
-    published_at: "Ngày xuất bản",
-    expired_at: "Ngày hết hạn",
-  };
-  return fieldMap[field] || field;
+type Translator = ReturnType<typeof useTranslations>;
+
+function formatFieldName(field: string, t: Translator): string {
+  const key = `fields.${field}`;
+  return t.has(key) ? t(key) : field;
 }
 
-function formatValue(value: unknown): string {
-  if (value === null || value === undefined) return "(trống)";
-  if (typeof value === "boolean") return value ? "Có" : "Không";
+function formatValue(value: unknown, t: Translator, tCommon: Translator): string {
+  if (value === null || value === undefined) return t("empty");
+  if (typeof value === "boolean") return value ? tCommon("yes") : tCommon("no");
   if (typeof value === "object") {
     try {
       return JSON.stringify(value);
@@ -66,6 +55,8 @@ function formatValue(value: unknown): string {
 }
 
 function HistoryItem({ item }: { item: PostHistoryItem }) {
+  const t = useTranslations("admin.postHistory");
+  const tCommon = useTranslations("admin.common");
   const action = item.action === "CREATE" || item.action === "DELETE" ? item.action : "UPDATE";
   const config = ACTION_CONFIG[action];
   const Icon = config.icon;
@@ -83,10 +74,13 @@ function HistoryItem({ item }: { item: PostHistoryItem }) {
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-medium text-gray-900">{config.label}</span>
+              <span className="font-medium text-gray-900">{t(`actions.${action}`)}</span>
               {item.actor && (
                 <span className="text-sm text-gray-500">
-                  bởi <span className="font-medium">{item.actor.full_name || item.actor.email}</span>
+                  {t.rich("by", {
+                    name: item.actor.full_name || item.actor.email || "",
+                    b: (chunks) => <span className="font-medium">{chunks}</span>,
+                  })}
                 </span>
               )}
             </div>
@@ -104,41 +98,41 @@ function HistoryItem({ item }: { item: PostHistoryItem }) {
         <div className="border-t border-gray-100 p-3">
           {item.action === "UPDATE" && item.changes && Object.keys(item.changes).length > 0 ? (
             <div className="space-y-2">
-              <p className="text-sm font-medium text-gray-700">Các thay đổi:</p>
+              <p className="text-sm font-medium text-gray-700">{t("changes")}</p>
               {Object.entries(item.changes as Record<string, { old?: unknown; new?: unknown }>).map(([field, { old: oldVal, new: newVal }]) => (
                 <div key={field} className="grid grid-cols-[120px_1fr_1fr] items-center gap-2 text-sm">
-                  <span className="font-medium text-gray-600">{formatFieldName(field)}:</span>
+                  <span className="font-medium text-gray-600">{formatFieldName(field, t)}:</span>
                   <div className="rounded bg-red-50 px-2 py-1 text-red-700 line-through">
-                    {formatValue(oldVal)}
+                    {formatValue(oldVal, t, tCommon)}
                   </div>
                   <div className="rounded bg-green-50 px-2 py-1 text-green-700">
-                    {formatValue(newVal)}
+                    {formatValue(newVal, t, tCommon)}
                   </div>
                 </div>
               ))}
             </div>
           ) : item.action === "DELETE" && item.snapshot ? (
             <div className="space-y-1 text-sm text-gray-600">
-              <p className="font-medium text-gray-700">Dữ liệu bài viết trước khi xóa:</p>
+              <p className="font-medium text-gray-700">{t("beforeDelete")}</p>
               <div className="grid grid-cols-2 gap-x-4 gap-y-1">
-                <span>Tiêu đề:</span>
+                <span>{t("title")}</span>
                 <span className="font-medium">{String(item.snapshot.title || "")}</span>
-                <span>Trạng thái:</span>
+                <span>{t("status")}</span>
                 <span className="font-medium">{String(item.snapshot.status || "")}</span>
               </div>
             </div>
           ) : item.snapshot ? (
             <div className="space-y-1 text-sm text-gray-600">
-              <p className="font-medium text-gray-700">Trạng thái ban đầu:</p>
+              <p className="font-medium text-gray-700">{t("initial")}</p>
               <div className="grid grid-cols-2 gap-x-4 gap-y-1">
-                <span>Tiêu đề:</span>
+                <span>{t("title")}</span>
                 <span className="font-medium">{String(item.snapshot.title || item.snapshot.name || "")}</span>
-                <span>Trạng thái:</span>
+                <span>{t("status")}</span>
                 <span className="font-medium">{String(item.snapshot.status || "")}</span>
               </div>
             </div>
           ) : (
-            <p className="text-sm text-gray-500 italic">Không có chi tiết</p>
+            <p className="text-sm text-gray-500 italic">{t("noDetail")}</p>
           )}
         </div>
       )}
@@ -147,27 +141,30 @@ function HistoryItem({ item }: { item: PostHistoryItem }) {
 }
 
 function HistoryLoadingState() {
+  const t = useTranslations("admin.postHistory");
   return (
     <div className="flex items-center justify-center py-8">
       <Loader2 className="h-6 w-6 animate-spin text-[#063e8e]" />
-      <span className="ml-2 text-gray-600">Đang tải lịch sử...</span>
+      <span className="ml-2 text-gray-600">{t("loading")}</span>
     </div>
   );
 }
 
 function HistoryEmptyState() {
+  const t = useTranslations("admin.postHistory");
   return (
     <div className="py-8 text-center text-gray-500">
       <Clock className="mx-auto mb-2 h-8 w-8 text-gray-300" />
-      <p>Chưa có lịch sử chỉnh sửa</p>
+      <p>{t("noHistory")}</p>
     </div>
   );
 }
 
 function HistoryErrorState({ error }: { error: string }) {
+  const t = useTranslations("admin.postHistory");
   return (
     <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-red-700">
-      <p>Không thể tải lịch sử: {error}</p>
+      <p>{t("loadFailed", { error })}</p>
     </div>
   );
 }
@@ -177,6 +174,8 @@ interface PostHistoryViewerProps {
 }
 
 export function PostHistoryViewer({ postId }: PostHistoryViewerProps) {
+  const t = useTranslations("admin.postHistory");
+  const tCommon = useTranslations("admin.common");
   const [isOpen, setIsOpen] = useState(false);
   const { data, isLoading, isError, error } = useGetApiV10PostIdHistory(postId);
 
@@ -198,9 +197,9 @@ export function PostHistoryViewer({ postId }: PostHistoryViewerProps) {
               <Clock className="h-5 w-5 text-[#063e8e]" />
             </div>
             <div>
-              <p className="font-semibold text-[#063e8e]">Lịch sử chỉnh sửa</p>
+              <p className="font-semibold text-[#063e8e]">{t("heading")}</p>
               <p className="text-sm text-gray-500">
-                {isLoading ? "Đang tải..." : `${historyItems.length} thay đổi`}
+                {isLoading ? tCommon("loading") : t("count", { count: historyItems.length })}
               </p>
             </div>
           </div>
@@ -216,7 +215,7 @@ export function PostHistoryViewer({ postId }: PostHistoryViewerProps) {
           {isLoading ? (
             <HistoryLoadingState />
           ) : isError ? (
-            <HistoryErrorState error={error?.message || "Lỗi không xác định"} />
+            <HistoryErrorState error={error?.message || t("unknownError")} />
           ) : historyItems.length === 0 ? (
             <HistoryEmptyState />
           ) : (

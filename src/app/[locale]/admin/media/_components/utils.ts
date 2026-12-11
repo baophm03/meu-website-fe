@@ -1,4 +1,7 @@
 import { type CmsFileItem } from "@/utils/file";
+import { isUiEnglish } from "@/utils/admin-path";
+
+const errorLabel = () => (isUiEnglish() ? "Error" : "Lỗi");
 
 export function resolveApiError(error: unknown, fallback: string) {
   if (error && typeof error === "object" && "response" in error) {
@@ -6,10 +9,10 @@ export function resolveApiError(error: unknown, fallback: string) {
     const status = axiosError.response?.status;
     const apiMessage = axiosError.response?.data?.message || axiosError.response?.data?.error;
     if (status && apiMessage) {
-      return `[Lỗi ${status}] ${apiMessage}`;
+      return `[${errorLabel()} ${status}] ${apiMessage}`;
     }
     if (status) {
-      return `[Lỗi ${status}] ${fallback}`;
+      return `[${errorLabel()} ${status}] ${fallback}`;
     }
   }
   if (error instanceof Error && error.message) {
@@ -19,7 +22,7 @@ export function resolveApiError(error: unknown, fallback: string) {
 }
 
 export function formatFileSize(size?: number | null) {
-  if (!size) return "Ảnh hệ thống";
+  if (!size) return isUiEnglish() ? "System image" : "Ảnh hệ thống";
   if (size < 1024) return `${size} B`;
   if (size < 1024 * 1024) return `${(size / 1024).toFixed(1)} KB`;
   return `${(size / (1024 * 1024)).toFixed(1)} MB`;

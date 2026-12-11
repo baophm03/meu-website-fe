@@ -1,6 +1,7 @@
 'use client';
 
 import { ReactNode, useEffect } from 'react';
+import { useTranslations } from 'next-intl';
 import { usePathname } from '@/i18n/navigation';
 import { AbilityProvider } from '@casl/react';
 import { ability } from '@/config/casl/ability';
@@ -14,6 +15,7 @@ import { cn } from '@/lib/utils';
 
 function AdminShell({ children }: { children: ReactNode }) {
   const { close, isOpen } = useSidebarStore();
+  const tLayout = useTranslations('admin.layout');
   const meQuery = useGetApiV10AuthMe({ query: { enabled: false } });
   const refetchMe = meQuery.refetch;
 
@@ -68,7 +70,7 @@ function AdminShell({ children }: { children: ReactNode }) {
       {isOpen ? (
         <button
           type="button"
-          aria-label="Close sidebar"
+          aria-label={tLayout('closeSidebar')}
           className="fixed inset-0 z-30 bg-slate-950/35 backdrop-blur-[1px] lg:hidden"
           onClick={close}
         />

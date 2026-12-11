@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
@@ -22,6 +23,7 @@ import { EMPTY_FORM, PAGE_SIZE, type TagFormValues } from "./_components/types";
 import { slugifyTag } from "./_components/utils";
 
 export default function AdminTagsPage() {
+  const t = useTranslations("admin.tags");
   const queryClient = useQueryClient();
   const [search, setSearch] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -76,7 +78,7 @@ export default function AdminTagsPage() {
     if (isSubmitting) return;
 
     if (!formValues.name.trim()) {
-      toast.error("Tên tag là bắt buộc");
+      toast.error(t("nameRequired"));
       return;
     }
 
@@ -96,7 +98,7 @@ export default function AdminTagsPage() {
             slug: payload.slug,
           },
         });
-        toast.success("Cập nhật tag thành công");
+        toast.success(t("updated"));
       } else {
         await createTag.mutateAsync({
           data: {
@@ -104,14 +106,14 @@ export default function AdminTagsPage() {
             slug: payload.slug,
           },
         });
-        toast.success("Tạo tag thành công");
+        toast.success(t("created"));
       }
 
       await reload();
       setFormOpen(false);
       setFormValues(EMPTY_FORM);
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Không thể lưu tag");
+      toast.error(error instanceof Error ? error.message : t("saveFailed"));
     } finally {
       setIsSubmitting(false);
     }
@@ -124,11 +126,11 @@ export default function AdminTagsPage() {
 
     try {
       await deleteTag.mutateAsync({ id: deleteTarget.id });
-      toast.success("Xóa tag thành công");
+      toast.success(t("deleted"));
       setDeleteTarget(null);
       await reload();
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Không thể xóa tag");
+      toast.error(error instanceof Error ? error.message : t("deleteFailed"));
     } finally {
       setIsSubmitting(false);
     }

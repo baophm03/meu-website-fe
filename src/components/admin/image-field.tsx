@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useTranslations } from "next-intl";
 import { ImagePlus, X } from "lucide-react";
 import { AdminImagePicker } from "@/components/admin/image-picker";
 import { SafeImage } from "@/components/shared/safe-image";
@@ -24,6 +25,7 @@ export function AdminImageField({
   value,
   onChange,
 }: AdminImageFieldProps) {
+  const t = useTranslations("admin.imageField");
   const [pickerOpen, setPickerOpen] = useState(false);
   const [picked, setPicked] = useState<{ id: string; url: string } | null>(null);
 
@@ -58,7 +60,7 @@ export function AdminImageField({
             className="border-[#063e8e]/15 text-gray-700 hover:bg-[#063e8e]/10 hover:text-[#063e8e]"
             onClick={() => setPickerOpen(true)}
           >
-            {value ? "Đổi hình" : "Chọn hình"}
+            {value ? t("change") : t("choose")}
           </Button>
           {value ? (
             <button
@@ -66,7 +68,7 @@ export function AdminImageField({
               className="flex items-center gap-1 text-xs text-red-600 hover:underline"
               onClick={() => onChange(null)}
             >
-              <X className="h-3 w-3" /> Xóa hình
+              <X className="h-3 w-3" /> {t("remove")}
             </button>
           ) : null}
         </div>

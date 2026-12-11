@@ -9,6 +9,7 @@ import {
 } from "react";
 import { ArrowLeft, Eye, Save, Upload, X } from "lucide-react";
 import { useParams } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
 import { toast } from "sonner";
 import { AdminImagePicker } from "@/components/admin/image-picker";
@@ -31,6 +32,13 @@ import {
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { useQueryClient } from "@tanstack/react-query";
 import {
@@ -77,8 +85,12 @@ import {
 import useProfileStore from "@/store/useProfileStore";
 import {
   fieldClassName,
+  POST_LANGUAGE_OPTIONS,
   readOnlyFieldClassName,
   SEARCH_TAG_VISIBLE_LIMIT,
+  selectContentClassName,
+  selectItemClassName,
+  selectTriggerClassName,
 } from "./_components/constants";
 import { PageConfigMultiPicker } from "./_components/page-config-multi-picker";
 import { FormSection } from "./_components/form-section";
@@ -90,6 +102,9 @@ import {
 } from "./_components/utils";
 
 export default function AdminNewsDetailPage() {
+  const t = useTranslations("admin.postForm");
+  const tPosts = useTranslations("admin.posts");
+  const tCommon = useTranslations("admin.common");
   const params = useParams();
   const newsId = String(params.id ?? "");
 
@@ -98,8 +113,8 @@ export default function AdminNewsDetailPage() {
   const userId = useProfileStore((state) => state.appUser?.id ?? null);
   const profileHydrated = useProfileStore((state) => state._hasHydrated);
   const isCreate = !newsId || newsId === "new";
-  const backPath = "/admin/posts";
   const [form, setForm] = useState<AdminNewsFormValues | null>(null);
+  const backPath = `/admin/posts?language=${form?.language ?? "vi"}`;
   const [pickerOpen, setPickerOpen] = useState(false);
   const [previewOpen, setPreviewOpen] = useState(false);
   const [tagSearch, setTagSearch] = useState("");
@@ -189,8 +204,10 @@ export default function AdminNewsDetailPage() {
 
     if (isCreate) {
       const now = new Date().toISOString();
+      const queryLanguage = new URLSearchParams(window.location.search).get("language");
       setForm({
         ...cloneAdminNewsFormValues(),
+        language: queryLanguage === "en" ? "en" : "vi",
         created_at: now,
         updated_at: now,
       });
@@ -204,9 +221,9 @@ export default function AdminNewsDetailPage() {
 
   useEffect(() => {
     if (postError) {
-      toast.error("Không thể tải bài viết");
+      toast.error(t("loadFailed"));
     }
-  }, [postError]);
+  }, [postError, t]);
 
   useEffect(() => {
     if (
@@ -266,7 +283,7 @@ export default function AdminNewsDetailPage() {
     draftSavedRef.current = true;
     setDraftSavedAt(draftToRestore.savedAt);
     setDraftToRestore(null);
-    toast.success("Đã khôi phục bản nháp");
+    toast.success(t("draftRestored"));
   };
 
   const handleDiscardDraft = () => {
@@ -274,7 +291,7 @@ export default function AdminNewsDetailPage() {
     draftSavedRef.current = false;
     setDraftSavedAt(null);
     setDraftToRestore(null);
-    toast.info("Đã xóa bản nháp");
+    toast.info(t("draftDiscarded"));
   };
 
   const syncPostTags = async (postId: string, tagIds: string[]) => {
@@ -396,16 +413,17 @@ export default function AdminNewsDetailPage() {
     if (!form || isSubmitting) return;
 
     if (!form.title.trim()) {
-      toast.error("Tiêu đề bài viết là bắt buộc");
+      toast.error(t("titleRequired"));
       return;
     }
 
     if (!form.slug.trim()) {
-      toast.error("Slug bài viết là bắt buộc");
+      toast.error(t("slugRequired"));
       return;
     }
 
     const payload = {
+      language: form.language,
       title: form.title.trim(),
       slug: slugifyAdminNews(form.slug.trim()),
       summary: form.summary,
@@ -453,10 +471,10 @@ export default function AdminNewsDetailPage() {
         setDraftSavedAt(null);
       }
 
-      toast.success(isCreate ? "Đã tạo bài viết" : "Đã cập nhật bài viết");
+      toast.success(isCreate ? t("created") : t("updated"));
       router.push(backPath);
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Không thể lưu bài viết");
+      toast.error(error instanceof Error ? error.message : t("saveFailed"));
     } finally {
       setIsSubmitting(false);
     }
@@ -469,15 +487,15 @@ export default function AdminNewsDetailPage() {
   if (isMissingPost && !isCreate) {
     return (
       <div className="rounded-2xl border border-[#063e8e]/15 bg-white px-6 py-12 text-center">
-        <p className="text-lg font-semibold text-black">Không tìm thấy bài viết</p>
+        <p className="text-lg font-semibold text-black">{t("notFound")}</p>
         <p className="mt-2 text-sm text-gray-700">
-          Bài viết không tồn tại trong dữ liệu hiện tại.
+          {t("notFoundDesc")}
         </p>
         <Button
           asChild
           className="mt-5 bg-[#063e8e] text-white hover:bg-[#063e8e]/90"
         >
-          <Link href={backPath}>Quay lại danh sách</Link>
+          <Link href={backPath}>{t("backToList")}</Link>
         </Button>
       </div>
     );
@@ -486,7 +504,7 @@ export default function AdminNewsDetailPage() {
   if (!form) {
     return (
       <div className="rounded-2xl border border-[#063e8e]/15 bg-white px-6 py-12 text-center text-sm text-gray-700">
-        Đang tải dữ liệu...
+        {tCommon("loadingData")}
       </div>
     );
   }
@@ -508,10 +526,10 @@ export default function AdminNewsDetailPage() {
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-5">
-        <FormSection title={isCreate ? "Tạo bài viết" : "Chỉnh sửa bài viết"}>
+        <FormSection title={isCreate ? t("createTitle") : t("editTitle")}>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div>
-              <Label className="mb-1.5 block text-gray-700">Ngày tạo</Label>
+              <Label className="mb-1.5 block text-gray-700">{tCommon("createdAt")}</Label>
               <Input
                 value={
                   form.created_at ? formatDateTime(form.created_at) : ""
@@ -522,7 +540,7 @@ export default function AdminNewsDetailPage() {
             </div>
 
             <div>
-              <Label className="mb-1.5 block text-gray-700">Ngày cập nhật</Label>
+              <Label className="mb-1.5 block text-gray-700">{tCommon("updatedAt")}</Label>
               <Input
                 value={
                   form.updated_at ? formatDateTime(form.updated_at) : ""
@@ -534,36 +552,66 @@ export default function AdminNewsDetailPage() {
 
             <div className="md:col-span-2">
               <Label className="mb-1.5 block text-gray-700">
-                Tiêu đề <span className="text-red-600">*</span>
+                {t("language")} <span className="text-red-600">*</span>
+              </Label>
+              <Select
+                value={form.language}
+                onValueChange={(value) =>
+                  handleField("language", value === "en" ? "en" : "vi")
+                }
+              >
+                <SelectTrigger className={selectTriggerClassName}>
+                  <SelectValue placeholder={t("languagePlaceholder")} />
+                </SelectTrigger>
+                <SelectContent className={selectContentClassName}>
+                  {POST_LANGUAGE_OPTIONS.map((option) => (
+                    <SelectItem
+                      key={option}
+                      value={option}
+                      className={selectItemClassName}
+                    >
+                      {tPosts(`languageOption.${option}`)}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <p className="mt-1.5 text-xs text-gray-500">
+                {t("languageHint")}
+              </p>
+            </div>
+
+            <div className="md:col-span-2">
+              <Label className="mb-1.5 block text-gray-700">
+                {t("title")} <span className="text-red-600">*</span>
               </Label>
               <Input
                 value={form.title}
                 onChange={(event) => handleTitleChange(event.target.value)}
-                placeholder="Nhập tiêu đề bài viết"
+                placeholder={t("titlePlaceholder")}
                 className={fieldClassName}
               />
             </div>
 
             <div className="md:col-span-2">
               <Label className="mb-1.5 block text-gray-700">
-                Slug <span className="text-red-600">*</span>
+                {t("slug")} <span className="text-red-600">*</span>
               </Label>
               <Input
                 value={form.slug}
                 onChange={(event) => handleField("slug", event.target.value)}
-                placeholder="slug-bai-viet"
+                placeholder={t("slugPlaceholder")}
                 className={fieldClassName}
               />
             </div>
           </div>
         </FormSection>
 
-        <FormSection title="Thể loại, hình ảnh và hiển thị">
+        <FormSection title={t("mediaSection")}>
           <div className="grid grid-cols-1 gap-5 xl:grid-cols-[300px_minmax(0,1fr)]">
             <div className="rounded-xl border border-[#063e8e]/15 bg-[#063e8e]/[0.02] p-4">
               <div className="space-y-3">
                 <div>
-                  <Label className="block text-gray-700">Hình ảnh đại diện</Label>
+                  <Label className="block text-gray-700">{t("thumbnail")}</Label>
                 </div>
 
                 <div className="relative overflow-hidden rounded-2xl border border-[#063e8e]/15 bg-white">
@@ -577,7 +625,7 @@ export default function AdminNewsDetailPage() {
                       />
                     ) : (
                       <div className="flex h-full items-center justify-center px-6 text-center text-sm text-gray-700">
-                        Chưa chọn ảnh đại diện
+                        {t("noThumbnail")}
                       </div>
                     )}
                   </div>
@@ -600,7 +648,7 @@ export default function AdminNewsDetailPage() {
                   className="w-full border-[#063e8e]/15 bg-white text-gray-700 hover:bg-[#063e8e]/10 hover:text-[#063e8e]"
                 >
                   <Upload className="mr-2 h-4 w-4" />
-                  {form.thumbnail ? "Đổi hình đại diện" : "Chọn hình đại diện"}
+                  {form.thumbnail ? t("changeThumbnail") : t("chooseThumbnail")}
                 </Button>
               </div>
             </div>
@@ -615,7 +663,7 @@ export default function AdminNewsDetailPage() {
 
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                   <div>
-                    <Label className="mb-1.5 block text-gray-700">Ngày xuất bản</Label>
+                    <Label className="mb-1.5 block text-gray-700">{t("publishedAt")}</Label>
                     <Input
                       type="datetime-local"
                       value={form.published_at}
@@ -627,7 +675,7 @@ export default function AdminNewsDetailPage() {
                   </div>
 
                   <div>
-                    <Label className="mb-1.5 block text-gray-700">Ngày hết hạn</Label>
+                    <Label className="mb-1.5 block text-gray-700">{t("expiredAt")}</Label>
                     <Input
                       type="datetime-local"
                       value={form.expired_at}
@@ -643,10 +691,10 @@ export default function AdminNewsDetailPage() {
                   <div className="flex items-center justify-between gap-3">
                     <div>
                       <p className="text-sm font-medium text-gray-700">
-                        Trạng thái hiển thị
+                        {t("visibility")}
                       </p>
                       <p className="mt-1 text-sm font-medium text-[#063e8e]">
-                        {form.is_hidden ? "Đang ẩn" : "Đang hiển thị"}
+                        {form.is_hidden ? tCommon("hidden") : tCommon("visible")}
                       </p>
                     </div>
                     <Switch
@@ -659,9 +707,9 @@ export default function AdminNewsDetailPage() {
                 {/* <div className="rounded-xl border border-[#063e8e]/15 bg-[#063e8e]/[0.02] px-4 py-3">
                   <div className="flex items-center justify-between gap-3">
                     <div>
-                      <p className="text-sm font-medium text-gray-700">Tin nổi bật</p>
+                      <p className="text-sm font-medium text-gray-700">{t("featured")}</p>
                       <p className="mt-1 text-sm text-gray-700">
-                        Đánh dấu để ưu tiên hiển thị như một tin nổi bật.
+                        {t("featuredHint")}
                       </p>
                     </div>
                     <Switch
@@ -677,16 +725,16 @@ export default function AdminNewsDetailPage() {
             <div className="rounded-xl border border-[#063e8e]/15 bg-[#063e8e]/[0.02] p-4 xl:col-span-2">
               <div className="mb-3 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
                 <div className="min-w-0 flex-1">
-                  <Label className="mb-1.5 block text-gray-700">Tag tìm kiếm</Label>
+                  <Label className="mb-1.5 block text-gray-700">{t("searchTags")}</Label>
                   <Input
                     value={tagSearch}
                     onChange={(event) => setTagSearch(event.target.value)}
-                    placeholder="Tìm tag theo tên"
+                    placeholder={t("searchTagsPlaceholder")}
                     className={fieldClassName}
                   />
                 </div>
                 <div className="rounded-lg border border-[#063e8e]/10 bg-white px-3 py-2 text-sm text-gray-700">
-                  Đã chọn {form.tagsearch_values.length} tag
+                  {t("tagsSelected", { count: form.tagsearch_values.length })}
                 </div>
               </div>
               {availableSearchTags.length > 0 ? (
@@ -715,37 +763,36 @@ export default function AdminNewsDetailPage() {
                     </div>
                   ) : (
                     <p className="rounded-lg border border-dashed border-[#063e8e]/20 bg-white px-3 py-2 text-sm text-gray-700">
-                      Không tìm thấy tag phù hợp.
+                      {t("noTagMatch")}
                     </p>
                   )}
                   {matchedSearchTagTotal > visibleSearchTags.length ? (
                     <p className="mt-2 text-sm text-gray-700">
-                      Đang hiển thị {visibleSearchTags.length} trong{" "}
-                      {matchedSearchTagTotal} tag phù hợp. Nhập thêm từ khóa để lọc nhanh hơn.
+                      {t("tagsShowing", { shown: visibleSearchTags.length, total: matchedSearchTagTotal })}
                     </p>
                   ) : null}
                 </>
               ) : (
                 <p className="rounded-lg border border-dashed border-[#063e8e]/20 bg-white px-3 py-2 text-sm text-gray-700">
-                  {"Ch\u01b0a c\u00f3 tag t\u00ecm ki\u1ebfm n\u00e0o. Vui l\u00f2ng t\u1ea1o tag trong m\u1ee5c qu\u1ea3n l\u00fd tag tr\u01b0\u1edbc khi g\u00e1n cho b\u00e0i vi\u1ebft."}
+                  {t("noTags")}
                 </p>
               )}
             </div>
           </div>
         </FormSection>
 
-        <FormSection title="Tóm tắt">
+        <FormSection title={t("summary")}>
           <AdminRichTextEditor
             value={form.summary}
             onChange={(value) => handleField("summary", value)}
-            placeholder="Nhập tóm tắt bài viết"
+            placeholder={t("summaryPlaceholder")}
             minHeight={180}
           />
         </FormSection>
 
         <FormSection
-          title="Nội dung bài viết"
-          description="Thêm section văn bản và hình ảnh theo đúng cấu trúc nội dung mong muốn."
+          title={t("content")}
+          description={t("contentDesc")}
         >
           <AdminPostContentEditor
             sections={form.post_content}
@@ -757,8 +804,8 @@ export default function AdminNewsDetailPage() {
           {isCreate ? (
             <p className="mr-auto text-sm text-gray-500">
               {draftSavedAt
-                ? `Đã tự động lưu nháp lúc ${formatDateTime(draftSavedAt)}`
-                : "Nội dung bài viết được tự động lưu nháp"}
+                ? t("draftSavedAt", { time: formatDateTime(draftSavedAt) })
+                : t("draftAuto")}
             </p>
           ) : null}
           <Button
@@ -768,7 +815,7 @@ export default function AdminNewsDetailPage() {
             className="border-[#063e8e]/15 bg-white text-[#063e8e] hover:bg-[#063e8e]/10"
           >
             <Eye className="mr-2 h-4 w-4" />
-            Xem trước
+            {t("preview")}
           </Button>
           <Button
             type="button"
@@ -776,7 +823,7 @@ export default function AdminNewsDetailPage() {
             asChild
             className="border-[#063e8e]/15 bg-white text-gray-700 hover:bg-[#063e8e]/10 hover:text-[#063e8e]"
           >
-            <Link href={backPath}>Hủy</Link>
+            <Link href={backPath}>{tCommon("cancel")}</Link>
           </Button>
           <Button
             className="bg-[#063e8e] text-white hover:bg-[#063e8e]/90"
@@ -785,10 +832,10 @@ export default function AdminNewsDetailPage() {
           >
             <Save className="mr-2 h-4 w-4" />
             {isSubmitting
-              ? "Đang lưu..."
+              ? tCommon("saving")
               : isCreate
-                ? "Lưu bài viết"
-                : "Cập nhật bài viết"}
+                ? t("savePost")
+                : t("updatePost")}
           </Button>
         </div>
       </form>
@@ -811,14 +858,13 @@ export default function AdminNewsDetailPage() {
         <AlertDialogContent className="border-[#063e8e]/15 bg-white">
           <AlertDialogHeader>
             <AlertDialogTitle className="text-black">
-              Khôi phục bài viết nháp?
+              {t("restoreTitle")}
             </AlertDialogTitle>
             <AlertDialogDescription className="text-gray-700">
-              Bạn có muốn khôi phục lại bài viết đã lưu nháp lúc{" "}
-              <span className="font-semibold text-[#063e8e]">
-                {draftToRestore ? formatDateTime(draftToRestore.savedAt) : ""}
-              </span>{" "}
-              không?
+              {t.rich("restoreDesc", {
+                time: draftToRestore ? formatDateTime(draftToRestore.savedAt) : "",
+                hl: (chunks) => <span className="font-semibold text-[#063e8e]">{chunks}</span>,
+              })}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -826,13 +872,13 @@ export default function AdminNewsDetailPage() {
               onClick={handleDiscardDraft}
               className="border-[#063e8e]/15 bg-white text-gray-700 hover:bg-[#063e8e]/10 hover:text-[#063e8e]"
             >
-              Không
+              {tCommon("no")}
             </AlertDialogCancel>
             <AlertDialogAction
               onClick={handleRestoreDraft}
               className="bg-[#063e8e] text-white hover:bg-[#063e8e]/90"
             >
-              Có
+              {tCommon("yes")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

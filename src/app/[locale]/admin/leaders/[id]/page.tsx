@@ -3,6 +3,7 @@
 import { type FormEvent, useEffect, useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import { useParams } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
 import { toast } from "sonner";
 import { AdminImageField } from "@/components/admin/image-field";
@@ -31,6 +32,8 @@ import {
 import { EMPTY_FORM, type LeaderFormValues } from "../_components/types";
 
 export default function AdminLeaderDetailPage() {
+  const t = useTranslations("admin.leaders.form");
+  const tCommon = useTranslations("admin.common");
   const params = useParams();
   const leaderId = String(params.id ?? "");
   const isCreate = !leaderId || leaderId === "new";
@@ -89,18 +92,18 @@ export default function AdminLeaderDetailPage() {
     if (!form || isSubmitting) return;
 
     if (!form.name.trim()) {
-      toast.error("Tên lãnh đạo là bắt buộc");
+      toast.error(t("nameRequired"));
       return;
     }
     if (!form.slug.trim()) {
-      toast.error("Slug là bắt buộc");
+      toast.error(t("slugRequired"));
       return;
     }
 
     const orderRaw = form.display_order.trim();
     const displayOrder = orderRaw === "" ? 0 : Number(orderRaw);
     if (!Number.isInteger(displayOrder) || displayOrder < 0) {
-      toast.error("Thứ tự hiển thị phải là số nguyên không âm");
+      toast.error(t("orderInvalid"));
       return;
     }
 
@@ -124,15 +127,15 @@ export default function AdminLeaderDetailPage() {
     try {
       if (isCreate) {
         await createLeader.mutateAsync({ data: payload });
-        toast.success("Tạo lãnh đạo thành công");
+        toast.success(t("created"));
       } else {
         await updateLeader.mutateAsync({ id: leaderId, data: payload });
-        toast.success("Cập nhật lãnh đạo thành công");
+        toast.success(t("updated"));
       }
       await queryClient.invalidateQueries({ queryKey: getGetApiV10LeaderQueryKey() });
       router.push(backPath);
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Không thể lưu lãnh đạo");
+      toast.error(error instanceof Error ? error.message : t("saveFailed"));
     } finally {
       setIsSubmitting(false);
     }
@@ -141,7 +144,7 @@ export default function AdminLeaderDetailPage() {
   if (!form || (!isCreate && leaderFetching)) {
     return (
       <div className="flex items-center justify-center rounded-3xl border border-[#063e8e]/10 bg-white/70 px-6 py-16 text-sm text-gray-700">
-        Đang tải dữ liệu...
+        {tCommon("loadingData")}
       </div>
     );
   }
@@ -163,12 +166,12 @@ export default function AdminLeaderDetailPage() {
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-5">
-        <FormSection title={isCreate ? "Thêm lãnh đạo" : "Chỉnh sửa lãnh đạo"}>
+        <FormSection title={isCreate ? t("createTitle") : t("editTitle")}>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {!isCreate ? (
               <>
                 <div>
-                  <Label className="mb-1.5 block text-gray-700">Ngày tạo</Label>
+                  <Label className="mb-1.5 block text-gray-700">{tCommon("createdAt")}</Label>
                   <Input
                     value={form.created_at ? formatDateTime(form.created_at) : ""}
                     readOnly
@@ -176,7 +179,7 @@ export default function AdminLeaderDetailPage() {
                   />
                 </div>
                 <div>
-                  <Label className="mb-1.5 block text-gray-700">Ngày cập nhật</Label>
+                  <Label className="mb-1.5 block text-gray-700">{tCommon("updatedAt")}</Label>
                   <Input
                     value={form.updated_at ? formatDateTime(form.updated_at) : ""}
                     readOnly
@@ -188,18 +191,18 @@ export default function AdminLeaderDetailPage() {
 
             <div>
               <Label className="mb-1.5 block text-gray-700">
-                Họ và tên <span className="text-red-600">*</span>
+                {t("name")} <span className="text-red-600">*</span>
               </Label>
               <Input
                 value={form.name}
                 onChange={(event) => handleNameChange(event.target.value)}
-                placeholder="VD: Nguyễn Văn An"
+                placeholder={t("namePlaceholder")}
                 className={fieldClassName}
               />
             </div>
             <div>
               <Label className="mb-1.5 block text-gray-700">
-                Slug <span className="text-red-600">*</span>
+                {t("slug")} <span className="text-red-600">*</span>
               </Label>
               <Input
                 value={form.slug}
@@ -211,7 +214,7 @@ export default function AdminLeaderDetailPage() {
 
             <div className="md:col-span-2">
               <AdminImageField
-                label="Ảnh đại diện"
+                label={t("avatar")}
                 value={form.avatar_id}
                 onChange={(id) => handleField("avatar_id", id)}
               />
@@ -219,19 +222,19 @@ export default function AdminLeaderDetailPage() {
           </div>
         </FormSection>
 
-        <FormSection title="Thông tin lãnh đạo">
+        <FormSection title={t("info")}>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div>
-              <Label className="mb-1.5 block text-gray-700">Chức vụ</Label>
+              <Label className="mb-1.5 block text-gray-700">{t("position")}</Label>
               <Input
                 value={form.position}
                 onChange={(event) => handleField("position", event.target.value)}
-                placeholder="VD: Giám đốc điều hành (CEO)"
+                placeholder={t("positionPlaceholder")}
                 className={fieldClassName}
               />
             </div>
             <div>
-              <Label className="mb-1.5 block text-gray-700">Email cá nhân</Label>
+              <Label className="mb-1.5 block text-gray-700">{t("email")}</Label>
               <Input
                 type="email"
                 value={form.email}
@@ -241,7 +244,7 @@ export default function AdminLeaderDetailPage() {
               />
             </div>
             <div>
-              <Label className="mb-1.5 block text-gray-700">Điện thoại</Label>
+              <Label className="mb-1.5 block text-gray-700">{t("phone")}</Label>
               <Input
                 value={form.phone}
                 onChange={(event) => handleField("phone", event.target.value)}
@@ -250,7 +253,7 @@ export default function AdminLeaderDetailPage() {
               />
             </div>
             <div>
-              <Label className="mb-1.5 block text-gray-700">LinkedIn</Label>
+              <Label className="mb-1.5 block text-gray-700">{t("linkedin")}</Label>
               <Input
                 value={form.linkedin_url}
                 onChange={(event) => handleField("linkedin_url", event.target.value)}
@@ -259,7 +262,7 @@ export default function AdminLeaderDetailPage() {
               />
             </div>
             <div>
-              <Label className="mb-1.5 block text-gray-700">Thời gian nhậm chức</Label>
+              <Label className="mb-1.5 block text-gray-700">{t("startedAt")}</Label>
               <Input
                 type="date"
                 value={form.started_at}
@@ -269,7 +272,7 @@ export default function AdminLeaderDetailPage() {
             </div>
             <div>
               <Label className="mb-1.5 block text-gray-700">
-                Thời gian kết thúc
+                {t("endedAt")}
               </Label>
               <Input
                 type="date"
@@ -278,7 +281,7 @@ export default function AdminLeaderDetailPage() {
                 className={fieldClassName}
               />
               <p className="mt-1 text-xs text-gray-500">
-                Để trống nếu đang đương nhiệm.
+                {t("endedHint")}
               </p>
             </div>
           </div>
@@ -287,9 +290,9 @@ export default function AdminLeaderDetailPage() {
             <div className="rounded-xl bg-[#063e8e]/[0.04] px-4 py-3">
               <div className="flex items-center justify-between gap-3">
                 <div>
-                  <p className="text-sm font-medium text-gray-700">Trạng thái</p>
+                  <p className="text-sm font-medium text-gray-700">{tCommon("status")}</p>
                   <p className="mt-1 text-sm font-medium text-[#063e8e]">
-                    {form.is_active ? "Hiển thị" : "Ẩn"}
+                    {form.is_active ? tCommon("visible") : tCommon("hidden")}
                   </p>
                 </div>
                 <Switch
@@ -299,7 +302,7 @@ export default function AdminLeaderDetailPage() {
               </div>
             </div>
             <div>
-              <Label className="mb-1.5 block text-gray-700">Thứ tự hiển thị</Label>
+              <Label className="mb-1.5 block text-gray-700">{t("displayOrder")}</Label>
               <Input
                 type="number"
                 min={0}
@@ -310,20 +313,20 @@ export default function AdminLeaderDetailPage() {
                 className={fieldClassName}
               />
               <p className="mt-1 text-xs text-gray-500">
-                Số nhỏ hiển thị trước trên trang giới thiệu.
+                {t("orderHint")}
               </p>
             </div>
           </div>
         </FormSection>
 
         <FormSection
-          title="Tiểu sử / Giới thiệu"
-          description="Đoạn giới thiệu ngắn về lãnh đạo, hỗ trợ định dạng rich text."
+          title={t("bio")}
+          description={t("bioHint")}
         >
           <AdminRichTextEditor
             value={form.bio}
             onChange={(value) => handleField("bio", value)}
-            placeholder="Nhập tiểu sử lãnh đạo"
+            placeholder={t("bioPlaceholder")}
             minHeight={240}
           />
         </FormSection>
@@ -335,14 +338,14 @@ export default function AdminLeaderDetailPage() {
             asChild
             className="border-[#063e8e]/15 bg-white text-gray-700 hover:bg-[#063e8e]/10 hover:text-[#063e8e]"
           >
-            <Link href={backPath}>Hủy</Link>
+            <Link href={backPath}>{tCommon("cancel")}</Link>
           </Button>
           <Button
             className="bg-[#063e8e] text-white hover:bg-[#063e8e]/90"
             type="submit"
             disabled={isSubmitting}
           >
-            {isSubmitting ? "Đang lưu..." : isCreate ? "Thêm lãnh đạo" : "Cập nhật"}
+            {isSubmitting ? tCommon("saving") : isCreate ? t("create") : tCommon("update")}
           </Button>
         </div>
       </form>

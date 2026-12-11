@@ -83,7 +83,8 @@ export async function Insights() {
     const apiPageConfig = await fetchPageConfigByPath([group.path]);
     const apiPosts = apiPageConfig?.id ? await fetchPostsByPageConfigId(apiPageConfig.id, 4) : [];
     const pageConfig = apiPageConfig ?? snapshot.pageConfig;
-    const posts: SnapshotPost[] = apiPosts.length > 0 ? apiPosts : snapshot.posts;
+    // Snapshot chỉ chứa bài tiếng Việt -> trang EN không fallback để tránh hiện sai ngôn ngữ.
+    const posts: SnapshotPost[] = apiPosts.length > 0 || !isVi ? apiPosts : snapshot.posts;
     return {
       ...group,
       title: pageConfig ? (isVi ? pageConfig.name : pageConfig.name_en || pageConfig.name) : group.fallbackTitle,

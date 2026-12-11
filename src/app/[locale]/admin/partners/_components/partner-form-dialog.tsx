@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { AdminImageField } from "@/components/admin/image-field";
 import { Button } from "@/components/ui/button";
 import {
@@ -33,6 +34,8 @@ export function PartnerFormDialog({
   isSubmitting,
   onSubmit,
 }: PartnerFormDialogProps) {
+  const t = useTranslations("admin.partners");
+  const tCommon = useTranslations("admin.common");
   const setField = <K extends keyof PartnerFormValues>(key: K, value: PartnerFormValues[K]) =>
     onFormValuesChange((previous) => ({ ...previous, [key]: value }));
 
@@ -49,34 +52,34 @@ export function PartnerFormDialog({
       <DialogContent className="rounded-3xl border-[#063e8e]/15 bg-white text-gray-700 shadow-xl">
         <DialogHeader>
           <DialogTitle className="text-[#063e8e]">
-            {formValues.id ? "Chỉnh sửa đối tác" : "Thêm đối tác"}
+            {formValues.id ? t("editTitle") : t("addTitle")}
           </DialogTitle>
           <DialogDescription className="text-gray-700">
-            Đối tác hiển thị trên trang Partners &amp; Clients và các block logo trên website.
+            {t("formDesc")}
           </DialogDescription>
         </DialogHeader>
 
         <div className="space-y-4 py-2">
           <AdminImageField
-            label="Logo"
+            label={t("logo")}
             value={formValues.logo_id}
             onChange={(id) => setField("logo_id", id)}
           />
 
           <div>
             <Label className="mb-1.5 block text-gray-700">
-              Tên đối tác <span className="text-red-600">*</span>
+              {t("name")} <span className="text-red-600">*</span>
             </Label>
             <Input
               value={formValues.name}
               onChange={(event) => handleNameChange(event.target.value)}
-              placeholder="VD: Vingroup"
+              placeholder={t("namePlaceholder")}
               className={fieldClassName}
             />
           </div>
 
           <div>
-            <Label className="mb-1.5 block text-gray-700">Slug</Label>
+            <Label className="mb-1.5 block text-gray-700">{t("slug")}</Label>
             <Input
               value={formValues.slug}
               onChange={(event) => setField("slug", event.target.value)}
@@ -87,7 +90,7 @@ export function PartnerFormDialog({
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <Label className="mb-1.5 block text-gray-700">Website</Label>
+              <Label className="mb-1.5 block text-gray-700">{t("website")}</Label>
               <Input
                 value={formValues.website}
                 onChange={(event) => setField("website", event.target.value)}
@@ -96,7 +99,7 @@ export function PartnerFormDialog({
               />
             </div>
             <div>
-              <Label className="mb-1.5 block text-gray-700">Điện thoại</Label>
+              <Label className="mb-1.5 block text-gray-700">{t("phone")}</Label>
               <Input
                 value={formValues.phone}
                 onChange={(event) => setField("phone", event.target.value)}
@@ -108,16 +111,16 @@ export function PartnerFormDialog({
 
           <div className="grid gap-4 sm:grid-cols-[1fr_140px]">
             <div>
-              <Label className="mb-1.5 block text-gray-700">Địa chỉ</Label>
+              <Label className="mb-1.5 block text-gray-700">{t("address")}</Label>
               <Input
                 value={formValues.address}
                 onChange={(event) => setField("address", event.target.value)}
-                placeholder="Quận 1, TP. Hồ Chí Minh"
+                placeholder={t("addressPlaceholder")}
                 className={fieldClassName}
               />
             </div>
             <div>
-              <Label className="mb-1.5 block text-gray-700">Đánh giá (0-5)</Label>
+              <Label className="mb-1.5 block text-gray-700">{t("rating")}</Label>
               <Input
                 type="number"
                 min={0}
@@ -140,7 +143,7 @@ export function PartnerFormDialog({
             disabled={isSubmitting}
             className="rounded-xl border-[#063e8e]/20 text-[#063e8e]"
           >
-            Hủy
+            {tCommon("cancel")}
           </Button>
           <Button
             type="button"
@@ -148,7 +151,7 @@ export function PartnerFormDialog({
             disabled={isSubmitting}
             className="rounded-xl bg-[#063e8e] text-white hover:bg-[#063e8e]/90"
           >
-            {isSubmitting ? "Đang lưu..." : "Lưu đối tác"}
+            {isSubmitting ? tCommon("saving") : t("save")}
           </Button>
         </DialogFooter>
       </DialogContent>

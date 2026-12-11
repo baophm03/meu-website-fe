@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   getGetApiV10ContactInfoQueryKey,
@@ -19,6 +20,7 @@ import { EMPTY_FORM, PAGE_SIZE, type ContactInfo, type ContactInfoFormValues } f
 import { normalizeKey } from "./utils";
 
 export function ContactInfoPanel() {
+  const t = useTranslations("admin.website.contactInfo");
   const queryClient = useQueryClient();
   const [search, setSearch] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -76,7 +78,7 @@ export function ContactInfoPanel() {
 
     const key = normalizeKey(formValues.key);
     if (!key) {
-      toast.error("Key là bắt buộc");
+      toast.error(t("keyRequired"));
       return;
     }
 
@@ -95,7 +97,7 @@ export function ContactInfoPanel() {
             is_active: formValues.is_active,
           },
         });
-        toast.success("Cập nhật thông tin liên hệ thành công");
+        toast.success(t("updated"));
       } else {
         await createContactInfo.mutateAsync({
           data: {
@@ -105,14 +107,14 @@ export function ContactInfoPanel() {
             is_active: formValues.is_active,
           },
         });
-        toast.success("Thêm thông tin liên hệ thành công");
+        toast.success(t("created"));
       }
 
       await reload();
       setFormOpen(false);
       setFormValues(EMPTY_FORM);
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Không thể lưu thông tin liên hệ");
+      toast.error(error instanceof Error ? error.message : t("saveFailed"));
     } finally {
       setIsSubmitting(false);
     }
@@ -125,11 +127,11 @@ export function ContactInfoPanel() {
 
     try {
       await deleteContactInfo.mutateAsync({ id: deleteTarget.id });
-      toast.success("Xóa thông tin liên hệ thành công");
+      toast.success(t("deleted"));
       setDeleteTarget(null);
       await reload();
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Không thể xóa thông tin liên hệ");
+      toast.error(error instanceof Error ? error.message : t("deleteFailed"));
     } finally {
       setIsSubmitting(false);
     }

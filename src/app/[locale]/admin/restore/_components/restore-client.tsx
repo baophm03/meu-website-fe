@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AlertCircle, CheckCircle2, DatabaseBackup, FileJson, Loader2, RotateCcw, Upload } from "lucide-react";
 import { toast } from "sonner";
+import { useLocale, useTranslations } from "next-intl";
 import { useGetApiV10RestoreId, usePostApiV10Restore } from "@/api/endpoints/restore";
 import type { ApiResponse } from "@/api/models/apiResponse";
 import type { PostApiV10RestoreBodyDryRun } from "@/api/models/postApiV10RestoreBodyDryRun";
@@ -52,12 +53,13 @@ const formatBytes = (bytes?: number) => {
 	return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 };
 
-const extractApiError = (error: unknown): string => {
+const extractApiError = (error: unknown, fallback: string): string => {
 	const axiosError = error as ErrorType<ApiResponse>;
-	return axiosError?.response?.data?.message || axiosError?.message || "Lỗi không xác định";
+	return axiosError?.response?.data?.message || axiosError?.message || fallback;
 };
 
 export default function RestoreClient() {
+	const t = useTranslations("admin.restore");
 	const inputRef = useRef<HTMLInputElement | null>(null);
 	const notifiedJobRef = useRef<string | null>(null);
 	const [file, setFile] = useState<File | null>(null);
@@ -91,8 +93,8 @@ export default function RestoreClient() {
 	const pollNotFound = !!pollError && pollError?.response?.status === 404;
 	const failedMessage = pollError
 		? pollNotFound
-			? "Không tìm thấy job restore (server có thể đã restart). Hãy upload lại - dữ liệu import an toàn nhờ cơ chế idempotent."
-			: extractApiError(pollError)
+			? t("jobNotFound")
+			: extractApiError(pollError, t("unknownError"))
 		: submitError;
 
 	// -- Toast khi job kết thúc (chỉ 1 lần mỗi job) --
@@ -102,11 +104,15 @@ export default function RestoreClient() {
 		if (notifiedJobRef.current === key) return;
 		notifiedJobRef.current = key;
 		if (job.status === "completed") {
-			toast.success(`Restore hoàn tất: tạo ${job.created}, bỏ qua ${job.skipped}${job.errors.length ? `, ${job.errors.length} lỗi` : ""}`);
+			toast.success(
+				job.errors.length
+					? t("completedWithErrors", { created: job.created, skipped: job.skipped, errors: job.errors.length })
+					: t("completed", { created: job.created, skipped: job.skipped }),
+			);
 		} else {
-			toast.error("Restore job thất bại - xem chi tiết bên dưới.");
+			toast.error(t("jobFailed"));
 		}
-	}, [job]);
+	}, [job, t]);
 
 	const pickFile = (event: React.ChangeEvent<HTMLInputElement>) => {
 		const selected = event.target.files?.[0] ?? null;
@@ -126,7 +132,7 @@ export default function RestoreClient() {
 	// -- Gửi file (dry-run hoặc bắt đầu job) --
 	const handleSubmit = async () => {
 		if (!file) {
-			toast.error("Vui lòng chọn file seed .json");
+			toast.error(t("fileRequired"));
 			return;
 		}
 		setJobId(null);
@@ -145,20 +151,20 @@ export default function RestoreClient() {
 
 			const data = res.responseData;
 			if (!data) {
-				setSubmitError(res.message || "Phản hồi không hợp lệ từ máy chủ.");
+				setSubmitError(res.message || t("invalidResponse"));
 				return;
 			}
 			if (data.dry_run === true) {
 				setDryReport(data as unknown as DryRunReport);
-				toast.success("Kiểm tra file thành công (dry-run, chưa ghi dữ liệu)");
+				toast.success(t("dryRunOk"));
 				return;
 			}
 			const jobState = data as unknown as RestoreJobState;
 			setInitialJob(jobState);
 			setJobId(jobState.id);
-			toast.success("Đã bắt đầu job restore - đang import nền");
+			toast.success(t("started"));
 		} catch (error) {
-			const message = extractApiError(error);
+			const message = extractApiError(error, t("unknownError"));
 			setSubmitError(message);
 			toast.error(message);
 		}
@@ -169,19 +175,18 @@ export default function RestoreClient() {
 			<div className="flex flex-col gap-1">
 				<h1 className="flex items-center gap-2 text-2xl font-bold text-foreground">
 					<DatabaseBackup className="h-6 w-6" />
-					Restore seed dữ liệu
+					{t("title")}
 				</h1>
 				<p className="text-sm text-muted-foreground">
-					Upload file seed JSON (xuất từ WordPress migration) để import bài viết, tag và thumbnail vào database của hệ thống này.
+					{t("subtitle")}
 				</p>
 			</div>
 
 			<Alert>
 				<AlertCircle className="h-4 w-4" />
-				<AlertTitle>Lưu ý trước khi chạy</AlertTitle>
+				<AlertTitle>{t("noteTitle")}</AlertTitle>
 				<AlertDescription>
-					Import chỉ <strong>thêm mới</strong>, không xoá/sửa dữ liệu hiện có và <strong>idempotent</strong> - bài đã import
-					(trùng mã bài gốc) sẽ được bỏ qua nên bạn có thể upload lại nhiều lần. Nên chạy dry-run để kiểm tra file trước.
+					{t.rich("note", { b: (chunks) => <strong>{chunks}</strong> })}
 				</AlertDescription>
 			</Alert>
 
@@ -205,7 +210,7 @@ export default function RestoreClient() {
 								disabled={running}
 							>
 								<FileJson className="mr-2 h-4 w-4" />
-								Chọn file seed
+								{t("chooseFile")}
 							</Button>
 							{file ? (
 								<span className="text-sm text-muted-foreground">
@@ -214,7 +219,7 @@ export default function RestoreClient() {
 									{formatBytes(file.size)}
 								</span>
 							) : (
-								<span className="text-sm text-muted-foreground">Chưa chọn file (.json)</span>
+								<span className="text-sm text-muted-foreground">{t("noFile")}</span>
 							)}
 						</div>
 
@@ -226,7 +231,7 @@ export default function RestoreClient() {
 								disabled={running}
 							/>
 							<Label htmlFor="restore-dry-run" className="cursor-pointer text-sm">
-								Chỉ kiểm tra (dry-run)
+								{t("dryRun")}
 							</Label>
 						</div>
 					</div>
@@ -243,12 +248,12 @@ export default function RestoreClient() {
 							) : (
 								<Upload className="mr-2 h-4 w-4" />
 							)}
-							{dryRun ? "Kiểm tra file" : "Bắt đầu restore"}
+							{dryRun ? t("checkFile") : t("start")}
 						</Button>
 						{(finished || dryReport || failedMessage) && (
 							<Button type="button" variant="ghost" onClick={resetAll} disabled={running}>
 								<RotateCcw className="mr-2 h-4 w-4" />
-								Làm lại
+								{t("reset")}
 							</Button>
 						)}
 					</div>
@@ -258,7 +263,7 @@ export default function RestoreClient() {
 							<div className="flex items-center justify-between text-sm">
 								<span className="flex items-center gap-2 font-medium">
 									<Loader2 className="h-4 w-4 animate-spin" />
-									Đang import {job.processed}/{job.total} bài viết...
+									{t("importing", { processed: job.processed, total: job.total })}
 								</span>
 								<span className="text-muted-foreground">{progressPercent}%</span>
 							</div>
@@ -271,7 +276,7 @@ export default function RestoreClient() {
 			{failedMessage && (
 				<Alert variant="destructive">
 					<AlertCircle className="h-4 w-4" />
-					<AlertTitle>Có lỗi xảy ra</AlertTitle>
+					<AlertTitle>{t("errorTitle")}</AlertTitle>
 					<AlertDescription>{failedMessage}</AlertDescription>
 				</Alert>
 			)}
@@ -281,21 +286,21 @@ export default function RestoreClient() {
 					<CardContent className="space-y-4 p-6">
 						<div className="flex items-center gap-2 text-lg font-semibold">
 							<CheckCircle2 className="h-5 w-5 text-green-600" />
-							File hợp lệ - chưa ghi dữ liệu (dry-run)
+							{t("dryRunValid")}
 						</div>
 						<div className="grid gap-3 sm:grid-cols-3">
-							<StatBox label="Bài viết" value={dryReport.posts} />
-							<StatBox label="Tag" value={dryReport.tags} />
-							<StatBox label="Trang đích" value={Object.keys(dryReport.posts_per_path).length} />
+							<StatBox label={t("posts")} value={dryReport.posts} />
+							<StatBox label={t("tags")} value={dryReport.tags} />
+							<StatBox label={t("targetPages")} value={Object.keys(dryReport.posts_per_path).length} />
 						</div>
 						<PerPathTable
 							rows={Object.entries(dryReport.posts_per_path).map(([path, count]) => ({ path, created: count, skipped: 0 }))}
-							dryRunCaption="số post sẽ import"
+							dryRunCaption={t("willImport")}
 						/>
 						{dryReport.warnings.length > 0 && (
 							<div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
 								<p className="mb-2 text-sm font-semibold text-amber-800">
-									Cảnh báo ({dryReport.warnings.length})
+									{t("warnings", { count: dryReport.warnings.length })}
 								</p>
 								<ul className="max-h-40 list-disc space-y-1 overflow-y-auto pl-5 text-xs text-amber-700">
 									{dryReport.warnings.map((warning) => (
@@ -315,20 +320,20 @@ export default function RestoreClient() {
 							{job.status === "completed" ? (
 								<>
 									<CheckCircle2 className="h-5 w-5 text-green-600" />
-									Hoàn tất import
+									{t("done")}
 								</>
 							) : (
 								<>
 									<AlertCircle className="h-5 w-5 text-red-600" />
-									Job thất bại
+									{t("failed")}
 								</>
 							)}
 						</div>
 						<div className="grid gap-3 sm:grid-cols-4">
-							<StatBox label="Đã tạo" value={job.created} tone="green" />
-							<StatBox label="Bỏ qua (đã có)" value={job.skipped} />
-							<StatBox label="Tag tạo mới" value={job.tags_created} />
-							<StatBox label="Thumbnail tạo mới" value={job.files_created} />
+							<StatBox label={t("created")} value={job.created} tone="green" />
+							<StatBox label={t("skippedExisting")} value={job.skipped} />
+							<StatBox label={t("tagsCreated")} value={job.tags_created} />
+							<StatBox label={t("thumbnailsCreated")} value={job.files_created} />
 						</div>
 						<PerPathTable
 							rows={Object.entries(job.per_path).map(([path, v]) => ({ path, created: v.created, skipped: v.skipped }))}
@@ -336,7 +341,7 @@ export default function RestoreClient() {
 						{job.errors.length > 0 && (
 							<div className="rounded-xl border border-red-200 bg-red-50 p-4">
 								<p className="mb-2 text-sm font-semibold text-red-800">
-									Lỗi ({job.errors.length} bài)
+									{t("errors", { count: job.errors.length })}
 								</p>
 								<ul className="max-h-40 list-disc space-y-1 overflow-y-auto pl-5 text-xs text-red-700">
 									{job.errors.map((error) => (
@@ -372,23 +377,25 @@ function PerPathTable({
 	rows: Array<{ path: string; created: number; skipped: number }>;
 	dryRunCaption?: string;
 }) {
-	const createdLabel = dryRunCaption ?? "Đã tạo";
+	const t = useTranslations("admin.restore");
+	const numberLocale = useLocale() === "en" ? "en-US" : "vi-VN";
+	const createdLabel = dryRunCaption ?? t("created");
 	return (
 		<div className="rounded-2xl border">
 			<Table>
 				<TableHeader>
 					<TableRow>
-						<TableHead>Trang đích (page_config)</TableHead>
+						<TableHead>{t("targetPage")}</TableHead>
 						<TableHead className="text-right">{createdLabel}</TableHead>
-						<TableHead className="text-right">Bỏ qua</TableHead>
+						<TableHead className="text-right">{t("skipped")}</TableHead>
 					</TableRow>
 				</TableHeader>
 				<TableBody>
 					{rows.map((row) => (
 						<TableRow key={row.path}>
 							<TableCell className="font-medium">{row.path}</TableCell>
-							<TableCell className="text-right">{row.created.toLocaleString("vi-VN")}</TableCell>
-							<TableCell className="text-right text-muted-foreground">{row.skipped.toLocaleString("vi-VN")}</TableCell>
+							<TableCell className="text-right">{row.created.toLocaleString(numberLocale)}</TableCell>
+							<TableCell className="text-right text-muted-foreground">{row.skipped.toLocaleString(numberLocale)}</TableCell>
 						</TableRow>
 					))}
 				</TableBody>

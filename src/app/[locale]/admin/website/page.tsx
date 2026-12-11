@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import {
   Card,
   CardContent,
@@ -14,6 +15,7 @@ import { BannerPanel } from "./_components/banner/banner-panel";
 import { ContactInfoPanel } from "./_components/contact-info/contact-info-panel";
 
 export default function AdminWebsitePage() {
+  const t = useTranslations("admin.website");
   const [activeTab, setActiveTab] = useState("banner");
 
   return (
@@ -25,13 +27,13 @@ export default function AdminWebsitePage() {
               value="banner"
               className="rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-600 hover:text-[#063e8e] data-[state=active]:bg-white data-[state=active]:text-[#063e8e]"
             >
-              Banner
+              {t("tabs.banner")}
             </TabsTrigger>
             <TabsTrigger
               value="contact-info"
               className="rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-600 hover:text-[#063e8e] data-[state=active]:bg-white data-[state=active]:text-[#063e8e]"
             >
-              Thông tin liên hệ
+              {t("tabs.contactInfo")}
             </TabsTrigger>
           </TabsList>
         </div>
@@ -40,10 +42,10 @@ export default function AdminWebsitePage() {
           <Card className="rounded-[30px] border-[#063e8e]/10 shadow-sm">
             <CardHeader className="pb-5">
               <CardTitle className="text-2xl text-[#163b73]">
-                Quản lý banner
+                {t("bannerTitle")}
               </CardTitle>
               <CardDescription className="mt-2 text-sm text-slate-600">
-                Quản lý các banner hiển thị ở trang chủ (tiêu đề, mô tả, ảnh và các nút liên kết).
+                {t("bannerDesc")}
               </CardDescription>
             </CardHeader>
             <CardContent className="px-4 sm:px-6">
@@ -56,10 +58,10 @@ export default function AdminWebsitePage() {
           <Card className="rounded-[30px] border-[#063e8e]/10 shadow-sm">
             <CardHeader className="pb-5">
               <CardTitle className="text-2xl text-[#163b73]">
-                Thông tin liên hệ website
+                {t("contactTitle")}
               </CardTitle>
               <CardDescription className="mt-2 text-sm text-slate-600">
-                Quản lý các mục liên hệ (email, điện thoại, địa chỉ...) hiển thị trên trang liên hệ.
+                {t("contactDesc")}
               </CardDescription>
             </CardHeader>
             <CardContent className="px-4 sm:px-6">

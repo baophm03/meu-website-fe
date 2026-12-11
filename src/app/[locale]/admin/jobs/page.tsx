@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   getGetApiV10JobQueryKey,
@@ -16,6 +17,7 @@ import { JobsTable } from "./_components/jobs-table";
 import { PAGE_SIZE, type Job } from "./_components/types";
 
 export default function AdminJobsPage() {
+  const t = useTranslations("admin.jobs");
   const router = useRouter();
   const queryClient = useQueryClient();
   const [search, setSearch] = useState("");
@@ -55,13 +57,13 @@ export default function AdminJobsPage() {
 
     try {
       await deleteJob.mutateAsync({ id: deleteTarget.id });
-      toast.success("Xóa vị trí thành công");
+      toast.success(t("deleted"));
       setDeleteTarget(null);
       await queryClient.invalidateQueries({
         queryKey: getGetApiV10JobQueryKey(),
       });
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Không thể xóa vị trí");
+      toast.error(error instanceof Error ? error.message : t("deleteFailed"));
     } finally {
       setIsSubmitting(false);
     }

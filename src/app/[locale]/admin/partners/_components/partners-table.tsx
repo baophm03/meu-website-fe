@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { formatDate } from "@/utils/date";
 import { Building2, Globe, Phone, Plus, Star } from "lucide-react";
 import { AdminRowActions } from "@/components/admin/admin-row-actions";
@@ -45,16 +46,18 @@ export function PartnersTable({
   onEdit,
   onDelete,
 }: PartnersTableProps) {
+  const t = useTranslations("admin.partners");
+  const tCommon = useTranslations("admin.common");
   return (
     <AdminTableLayout
       searchValue={search}
-      searchPlaceholder="Tìm kiếm đối tác..."
-      actionLabel="Thêm đối tác"
+      searchPlaceholder={t("searchPlaceholder")}
+      actionLabel={t("add")}
       actionIcon={<Plus className="mr-2 h-4 w-4" />}
       actionDisabled={!isReady}
       actionMeta={
         <div className="rounded-xl border border-[#063e8e]/15 bg-[#f8fbff] px-4 py-2 text-sm font-semibold text-[#163b73]">
-          Tổng số: {total}
+          {t("total", { count: total })}
         </div>
       }
       onSearchChange={onSearchChange}
@@ -64,18 +67,18 @@ export function PartnersTable({
         <TableHeader>
           <TableRow className="bg-[#063e8e] hover:bg-[#063e8e]">
             <TableHead className="w-[300px] py-4 text-center text-white">
-              Đối tác
+              {t("columns.partner")}
             </TableHead>
-            <TableHead className="py-4 text-center text-white">Website</TableHead>
-            <TableHead className="py-4 text-center text-white">Điện thoại</TableHead>
+            <TableHead className="py-4 text-center text-white">{t("website")}</TableHead>
+            <TableHead className="py-4 text-center text-white">{t("phone")}</TableHead>
             <TableHead className="w-[110px] py-4 text-center text-white">
-              Đánh giá
+              {t("columns.rating")}
             </TableHead>
             <TableHead className="w-[150px] py-4 text-center text-white">
-              Ngày tạo
+              {tCommon("createdAt")}
             </TableHead>
             <TableHead className="w-[120px] py-4 text-center text-white">
-              Thao tác
+              {tCommon("actions")}
             </TableHead>
           </TableRow>
         </TableHeader>
@@ -93,7 +96,7 @@ export function PartnersTable({
           ) : items.length === 0 ? (
             <TableRow>
               <TableCell colSpan={6} className="py-14 text-center text-gray-700">
-                Không có đối tác nào phù hợp.
+                {t("empty")}
               </TableCell>
             </TableRow>
           ) : (
@@ -161,8 +164,8 @@ export function PartnersTable({
                 <TableCell className="px-4 py-4">
                   <AdminRowActions
                     actions={[
-                      { kind: "edit", label: "Chỉnh sửa", onClick: () => onEdit(item) },
-                      { kind: "delete", label: "Xóa đối tác", onClick: () => onDelete(item) },
+                      { kind: "edit", label: tCommon("edit"), onClick: () => onEdit(item) },
+                      { kind: "delete", label: t("delete"), onClick: () => onDelete(item) },
                     ]}
                   />
                 </TableCell>
@@ -175,8 +178,12 @@ export function PartnersTable({
       {totalPages > 1 ? (
         <div className="flex flex-col gap-3 border-t border-[#063e8e]/10 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="text-sm text-gray-700">
-            Hiển thị {(page - 1) * PAGE_SIZE + 1} đến{" "}
-            {Math.min(page * PAGE_SIZE, total)} của {total} đối tác
+            {tCommon("pageRange", {
+              from: (page - 1) * PAGE_SIZE + 1,
+              to: Math.min(page * PAGE_SIZE, total),
+              total,
+              unit: t("unit"),
+            })}
           </div>
           <Pagination
             page={page}

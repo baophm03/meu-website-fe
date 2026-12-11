@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   getGetApiV10LeaderQueryKey,
@@ -16,6 +17,7 @@ import { LeadersTable } from "./_components/leaders-table";
 import { PAGE_SIZE, type Leader } from "./_components/types";
 
 export default function AdminLeadersPage() {
+  const t = useTranslations("admin.leaders");
   const router = useRouter();
   const queryClient = useQueryClient();
   const [search, setSearch] = useState("");
@@ -55,13 +57,13 @@ export default function AdminLeadersPage() {
 
     try {
       await deleteLeader.mutateAsync({ id: deleteTarget.id });
-      toast.success("Xóa lãnh đạo thành công");
+      toast.success(t("deleted"));
       setDeleteTarget(null);
       await queryClient.invalidateQueries({
         queryKey: getGetApiV10LeaderQueryKey(),
       });
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Không thể xóa lãnh đạo");
+      toast.error(error instanceof Error ? error.message : t("deleteFailed"));
     } finally {
       setIsSubmitting(false);
     }

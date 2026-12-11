@@ -6,6 +6,8 @@
  * chỉ thấy "Request failed with status code 409/400" thay vì lý do thật (ví dụ:
  * "Đường dẫn đã tồn tại").
  */
+import { isUiEnglish } from "@/utils/admin-path";
+
 interface ApiViolation {
 	message?: string;
 	action?: { errors?: Array<{ field?: string; message?: string }> };
@@ -21,6 +23,7 @@ interface ApiErrorBody {
 const messageFromBody = (data: ApiErrorBody | undefined): string | undefined => {
 	const violation = Array.isArray(data?.violations) ? data.violations[0] : undefined;
 	return (
+		(isUiEnglish() ? data?.message_en : undefined) ||
 		violation?.message ||
 		data?.message ||
 		violation?.action?.errors?.[0]?.message ||

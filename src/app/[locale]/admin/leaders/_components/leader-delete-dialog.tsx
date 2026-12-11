@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { AdminDeleteDialog } from "@/components/admin/admin-delete-dialog";
 
 import type { Leader } from "./types";
@@ -16,15 +17,14 @@ export function LeaderDeleteDialog({
   onTargetChange,
   onConfirm,
 }: LeaderDeleteDialogProps) {
+  const t = useTranslations("admin.leaders");
   return (
     <AdminDeleteDialog
       open={!!target}
-      title="Xóa lãnh đạo"
+      title={t("deleteTitle")}
       description={
         target ? (
-          <>
-            Bạn có chắc chắn muốn xóa <strong>{target.name}</strong>?
-          </>
+          t.rich("deleteConfirm", { name: target.name, b: (chunks) => <strong>{chunks}</strong> })
         ) : (
           ""
         )
