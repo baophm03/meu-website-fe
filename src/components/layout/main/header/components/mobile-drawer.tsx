@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { ArrowRight, ChevronDown } from "lucide-react";
@@ -8,8 +9,8 @@ import { cn } from "@/lib/utils";
 export function MobileDrawer({ items, onClose }: { items: NavItem[]; onClose: () => void }) {
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const t = useTranslations();
-  return (
-    <div className="fixed inset-x-0 bottom-0 top-[68px] z-50 overflow-y-auto bg-background lg:hidden">
+  return createPortal(
+    <div className="fixed inset-x-0 bottom-0 top-[var(--header-h)] z-50 overflow-y-auto bg-background lg:hidden">
       <nav aria-label={t("actions.mobileNavigation")} className="px-5 pb-8 pt-2">
         {items.map((item) => {
           const expanded = openGroup === item.label;
@@ -63,6 +64,7 @@ export function MobileDrawer({ items, onClose }: { items: NavItem[]; onClose: ()
         </Link>
         <p className="mt-4 text-center text-[12px] text-muted-foreground">{t("common.hoChiMinhCity")} · {t("common.globalDelivery")}</p>
       </nav>
-    </div>
+    </div>,
+    document.body,
   );
 }

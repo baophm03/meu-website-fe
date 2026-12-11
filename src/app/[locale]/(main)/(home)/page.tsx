@@ -10,6 +10,7 @@ import { Industries } from "./_components/industries";
 import { ClientSuccess } from "./_components/client-success";
 import { Insights } from "./_components/insights";
 import { Feedback } from "./_components/feedback";
+import { fetchTestimonials } from "./_components/testimonials";
 
 type Props = { params: Promise<{ locale: string }>; };
 
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function HomePage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const heroSlides = await fetchHeroBanners(locale);
+  const [heroSlides, testimonials] = await Promise.all([fetchHeroBanners(locale), fetchTestimonials(locale)]);
   return (
     <div className="relative bg-surface-dark text-white">
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -50,7 +51,7 @@ export default async function HomePage({ params }: Props) {
         <ClientSuccess />
         <div className="bg-[linear-gradient(180deg,transparent_0%,#070c26_45%,#070c26_100%)]">
           <Insights />
-          <Feedback />
+          <Feedback items={testimonials} />
         </div>
       </div>
     </div>

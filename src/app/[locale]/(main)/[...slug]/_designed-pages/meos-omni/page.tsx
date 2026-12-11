@@ -28,7 +28,7 @@ export default function Page() {
     return (
         <div>
             {/* 01 - Hero */}
-            <section className="relative -mt-[68px] overflow-hidden pt-[68px] text-white" style={{ backgroundColor: NAVY }}>
+            <section className="relative -mt-[var(--header-h)] overflow-hidden pt-[var(--header-h)] text-white" style={{ backgroundColor: NAVY }}>
                 <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0"

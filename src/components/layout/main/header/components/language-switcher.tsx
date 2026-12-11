@@ -64,7 +64,7 @@ export function LanguageSwitcher({ dark }: { dark: boolean }) {
   };
 
   return (
-    <div ref={ref} className="relative hidden sm:block">
+    <div ref={ref} className="relative">
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}

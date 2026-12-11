@@ -63,6 +63,7 @@
 }
 
 :root {
+  --header-h: 68px;
   --background: 0 0% 100%;
   --foreground: 215 34% 14%;
   --primary-orange: 36 100% 55%;
@@ -157,49 +158,15 @@
   --header-primary: 162 15% 17%;
 }
 
+@keyframes ai-dash {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
 @keyframes marquee {
   to {
     transform: translateX(-50%);
-  }
-}
-
-@keyframes ai-flow-x {
-  0% {
-    left: -6px;
-    opacity: 0;
-  }
-
-  12% {
-    opacity: 1;
-  }
-
-  88% {
-    opacity: 1;
-  }
-
-  100% {
-    left: 100%;
-    opacity: 0;
-  }
-}
-
-@keyframes ai-flow-y {
-  0% {
-    top: -6px;
-    opacity: 0;
-  }
-
-  12% {
-    opacity: 1;
-  }
-
-  88% {
-    opacity: 1;
-  }
-
-  100% {
-    top: 100%;
-    opacity: 0;
   }
 }
 

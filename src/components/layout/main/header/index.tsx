@@ -18,8 +18,21 @@ export default function Header() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const headerRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
   const navItems = useCmsNavigation();
+
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    const root = document.documentElement;
+    const observer = new ResizeObserver(() => root.style.setProperty("--header-h", `${header.offsetHeight}px`));
+    observer.observe(header);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty("--header-h");
+    };
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -68,8 +81,9 @@ export default function Header() {
 
   return (
     <header
+      ref={headerRef}
       className={cn(
-        "sticky top-0 z-50 h-[68px] border-b",
+        "sticky top-0 z-50 min-h-[68px] border-b",
         isHome ? "transition-colors duration-300" : "transition-none",
         fullyTransparent
           ? "border-transparent bg-transparent text-white"
@@ -84,7 +98,7 @@ export default function Header() {
         setOpenMenu(null);
       }}
     >
-      <div className="container flex h-[68px] w-full items-center justify-between gap-4">
+      <div className="container flex min-h-[67px] w-full items-center justify-between gap-4">
         <Link
           href="/"
           aria-label="MeU Solutions - home"

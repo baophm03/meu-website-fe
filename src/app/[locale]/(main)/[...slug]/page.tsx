@@ -61,9 +61,9 @@ const contentPageMetadataOf = async (
 
 const contentPageOf = async (slug: string[], locale: string) => {
   const { pageConfig, posts, total } = await fetchPostsPageBySlugPath(slug, 1, 13);
-  if (pageConfig?.type !== "content" || posts.length === 0) return notFound();
+  if (pageConfig?.type !== "content") return notFound();
 
-  if (total === 1) {
+  if (total === 1 && posts[0]) {
     return <PostDetailFullPage post={apiPostToMockPost(posts[0])} locale={locale} />;
   }
   return <PagePostsSection slug={slug} tone="light" linkSuffix="?type=posts" />;

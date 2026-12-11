@@ -39,7 +39,7 @@ export function PageHero({ eyebrow,
     children?: ReactNode;
   }) {
   return (
-    <section aria-labelledby="page-hero-title" className="relative -mt-[68px] overflow-hidden border-b border-white/[0.06] bg-surface-dark text-white">
+    <section aria-labelledby="page-hero-title" className="relative -mt-[var(--header-h)] overflow-hidden border-b border-white/[0.06] bg-surface-dark text-white">
       {image ? (
         <>
           <Image
@@ -63,7 +63,7 @@ export function PageHero({ eyebrow,
       )}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-[68px] mx-auto h-px max-w-[1320px] bg-white/[0.07]"
+        className="pointer-events-none absolute inset-x-0 top-[var(--header-h)] mx-auto h-px max-w-[1320px] bg-white/[0.07]"
       />
       <Reveal className={cn(shell, "relative")}>
         <div className="flex min-h-[420px] items-end pb-14 pt-32 sm:min-h-[480px] sm:pb-16 lg:min-h-[520px]">
